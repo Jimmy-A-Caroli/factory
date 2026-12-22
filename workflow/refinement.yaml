@@ -1,0 +1,21 @@
+version: 1
+assumptions:
+  - Il repository ospita la configurazione della factory e il futuro codice del progetto.
+  - Un task corrisponde a una issue con criteri verificabili.
+  - I comandi /factory e simili sono convenzioni della chat.
+open_decisions:
+  - id: runtime
+    question: Quale runtime standalone deve eseguire il codice Python?
+    recommendation: Definire il runtime con il responsabile prima di eseguire codice non isolato.
+  - id: automation
+    question: Quale client deve eseguire automaticamente il blueprint?
+    recommendation: Iniziare con il client disponibile e verificare la compatibilità con Open Factory Spec.
+  - id: budget
+    question: Quali soglie di costo e tempo richiedono approvazione?
+    recommendation: Usare inizialmente le fasce di tempo come stime modificabili.
+skills:
+  ambiguous: GrillMe
+  planning: Superpowers writing-plans
+  diagnosis: Superpowers systematic-debugging
+  completion: Superpowers verification-before-completion
+  unavailable: Registra la limitazione e applica il flusso locale pertinente.

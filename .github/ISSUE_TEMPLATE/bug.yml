@@ -1,0 +1,22 @@
+name: "bug"
+description: "Richiesta bug per la factory"
+title: "[bug] "
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Contesto
+      description: Descrivi il problema e i riferimenti.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criteri di accettazione
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impatto e verifica
+      description: Indica impatto visivo, milestone e modalità di verifica.

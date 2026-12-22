@@ -1,0 +1,12 @@
+version: 1
+unit: minutes
+estimate_bands:
+  small: [0, 30]
+  medium: [31, 120]
+  large: [121, null]
+record_when:
+  - Il task supera la stima
+  - Una decisione richiede ricerca aggiuntiva
+  - Un tentativo fallisce o richiede revisione
+  - Fine del task
+record_fields: [task_id, stage, estimated_minutes, actual_minutes, cause, outcome, references]

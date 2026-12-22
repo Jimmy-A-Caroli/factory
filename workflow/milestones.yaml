@@ -1,0 +1,8 @@
+version: 1
+milestones:
+  - id: bootstrap
+    title: Setup della factory
+    exit_criteria:
+      - Configurazione e istruzioni presenti
+      - Verifica locale completata
+      - Stato della board documentato

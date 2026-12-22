@@ -1,0 +1,38 @@
+version: 1
+states: [backlog, ready, in_progress, review, done, blocked]
+types: [bug, feature, hotfix, context]
+task_template:
+  id: null
+  issue: null
+  milestone: null
+  type: null
+  state: backlog
+  stage: intake
+  acceptance: []
+  visual: false
+  effort:
+    estimate: null
+    actual: null
+    unit: minutes
+  memory_refs: []
+  evidence: []
+tasks:
+  - id: bootstrap
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/1
+    milestone: bootstrap
+    type: context
+    state: blocked
+    stage: verify
+    acceptance:
+      - Blueprint e file operativi presenti
+      - Board GitHub collegata
+      - Runtime standalone con isolamento OS da definire
+    visual: false
+    effort:
+      estimate: null
+      actual: null
+      unit: minutes
+    memory_refs:
+      - memory/decisions/0001-environments.yaml
+    evidence:
+      - https://github.com/Jimmy-A-Caroli/factory/issues/1

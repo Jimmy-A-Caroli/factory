@@ -1,0 +1,59 @@
+schemaVersion: "0.2.0"
+name: Factory
+description: Flusso di sviluppo lineare con evidenze e approvazioni.
+repositories:
+  - owner: Jimmy-A-Caroli
+    name: factory
+workerDefaults: {}
+blueprint:
+  worker: foreman
+  start:
+    to: intake
+  stages:
+    intake:
+      worker: foreman
+      prompt: Classifica la richiesta e registra task, milestone, stima e collegamento alla issue. Consulta workflow/.
+      to: design
+    design:
+      worker: foreman
+      prompt: Definisci criteri di accettazione e piano. Per richieste vaghe usa GrillMe se disponibile. Per lavoro complesso usa Superpowers.
+      gates:
+        scope:
+          when: La richiesta contiene decisioni di prodotto irrisolte o cambia contratti pubblici.
+          prompt: Conferma ambito e criteri oppure richiedi revisione.
+          outputs: approved oppure revise con feedback
+      to:
+        - stage: design
+          when: Il gate scope richiede revisione.
+        - stage: preview
+          when: La modifica è visiva.
+        - stage: implement
+          when: Il piano è pronto.
+    preview:
+      worker: foreman
+      prompt: Mostra un mockup nella chat e raccogli il feedback prima di implementare la modifica visiva.
+      gates:
+        visual:
+          prompt: Approva il mockup mostrato oppure richiedi modifiche.
+          outputs: approved oppure revise con feedback
+      to:
+        - stage: preview
+          when: Il mockup richiede revisione.
+        - stage: implement
+          when: Il mockup è approvato.
+    implement:
+      worker: foreman
+      prompt: Usa un ambiente Conda standalone per il task. Implementa per incrementi e registra sforzo ed evidenze.
+      to: verify
+    verify:
+      worker: foreman
+      prompt: Esegui i test pertinenti nell'ambiente del task e registra i risultati.
+      to:
+        - stage: implement
+          when: I controlli falliscono.
+        - stage: handoff
+          when: I controlli passano.
+    handoff:
+      worker: foreman
+      prompt: Aggiorna issue, milestone e memoria con risultati e attività residue.
+      to: end

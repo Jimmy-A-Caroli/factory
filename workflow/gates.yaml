@@ -1,0 +1,16 @@
+version: 1
+gates:
+  - id: scope
+    stage: design
+    required_when: Ambito ambiguo o contratti pubblici modificati
+    outcomes: [approved, revise]
+  - id: visual
+    stage: preview
+    required_when: Modifica visiva
+    evidence: Mockup visibile nella chat
+    outcomes: [approved, revise]
+  - id: verification
+    stage: verify
+    required_when: Sempre
+    evidence: Risultati dei test pertinenti
+    outcomes: [passed, failed]

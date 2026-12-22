@@ -1,0 +1,23 @@
+name: Main
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - seaborn
+  - plotly
+  - beautifulsoup4
+  - requests
+  - lxml
+  - html5lib
+  - flask
+  - jinja2
+  - pillow
+  - svgwrite
+  - streamlit
+  - pytest
+  - pyyaml
+  - jsonschema

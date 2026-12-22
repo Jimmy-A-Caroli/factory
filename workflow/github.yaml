@@ -1,0 +1,17 @@
+version: 1
+repository: Jimmy-A-Caroli/factory
+project:
+  title: Factory Development
+  url: https://github.com/users/Jimmy-A-Caroli/projects/1
+  views: [board]
+  status: [Backlog, Ready, In Progress, Review, Done, Blocked]
+  auto_add_filter: "is:issue is:open"
+  planned_fields:
+    Type: [Bug, Feature, Hotfix, Context]
+    Stage: [Intake, Design, Preview, Implement, Verify, Handoff]
+planned_labels:
+  - type:bug
+  - type:feature
+  - type:hotfix
+  - type:context
+  - gate:review
