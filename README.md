@@ -1,11 +1,66 @@
 # Factory
 
-Factory dichiarativa ispirata a [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
+Factory centrale per avviare e coordinare progetti separati da Codex.
+Il blueprint segue [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
 
-## Avvio
+## Da un'idea a un progetto
+
+Seleziona **Factory** con `@` nella chat che supporta le menzioni delle skill.
+Nella CLI o nell'IDE usa `$factory`. Esempio di richiesta in chat
+
+> @Factory Voglio creare un comparatore di prezzi
+
+Il Foreman chiarisce utenti, fonti, risultato atteso e vincoli. Propone nome,
+percorso e modalità di creazione o adozione. Dopo la conferma prepara nel
+prodotto un brief, l'architettura, le milestone e le issue. La modalità GitHub
+prevede repository e Project privati dedicati. La modalità locale usa il
+backlog YAML come board. Lo sviluppo richiede una conferma distinta.
+
+La [skill](skills/factory/SKILL.md) interpreta le 13 fasi del [blueprint](factory.yaml)
+con i ruoli Foreman, Researcher, Task Worker e Reviewer. In Codex sono ruoli
+procedurali e `codex-local` indica il modello attivo. Per un runtime esterno
+configura modello e runner supportati. Le operazioni GitHub sono eseguite da
+Codex tramite gli strumenti autenticati disponibili.
+
+Per installare la skill personale su un altro Mac, dalla radice della factory
+con una destinazione libera esegui
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+ln -s "$PWD/skills/factory" "$HOME/.agents/skills/factory"
+```
+
+### Piano per prodotto
+
+La procedura è in [workflow/bootstrap.yaml](workflow/bootstrap.yaml).
+Il comando `init` prepara i file mancanti nella directory `.factory/` di una
+repository Git esterna già inizializzata. Compila i quattro file prima di
+eseguire i controlli, usando liste di testo per criteri, flussi e prove.
+
+| File | Contenuto |
+| --- | --- |
+| project.yaml | ID, destinazione local o github-private, URL e adattamenti del blueprint |
+| brief.yaml | Destinatari, problema, primo scenario e criteri di successo |
+| architecture.yaml | Componenti, interfacce, dati, decisioni motivate e prove di revisione |
+| backlog.yaml | Milestone e issue con ID stabili, stato, dipendenze e criteri |
+
+```bash
+ruby scripts/project.rb init /percorso/prodotto
+ruby scripts/project.rb check /percorso/prodotto
+ruby scripts/project.rb delivery /percorso/prodotto
+```
+
+Per un comparatore, ad esempio, il profilo può richiedere una ricerca sulle
+fonti e un controllo su valuta, varianti e freschezza dei prezzi. Il profilo
+estende i controlli del singolo progetto. I gate comuni restano attivi.
+Il comando `delivery` verifica le prove e il formato dei link locali.
+Codex verifica separatamente su GitHub visibilità, board e associazioni.
+
+## Ambiente di sviluppo
 
 Leggi AGENTS.md e factory.yaml. Il flusso locale è descritto in workflow/.
-La memoria accessoria è in memory/.
+La memoria della factory pubblica è in memory/. Idee e contesto riservato
+dei prodotti vanno in un registro privato separato.
 
 Miniforge è installato in `$HOME/miniforge3`. L’ambiente base `Main`
 contiene i pacchetti definiti in environment.yml. Per ciascun task, lo script
@@ -22,7 +77,7 @@ un runtime Open Factory Spec dipende dal client utilizzato.
 
 ## GitHub
 
-La configurazione della board è descritta in workflow/github.yaml.
+La configurazione della board della factory è descritta in workflow/github.yaml.
 I modelli di issue sono in .github/ISSUE_TEMPLATE/.
 
 [Factory Development](https://github.com/users/Jimmy-A-Caroli/projects/1)
@@ -52,10 +107,9 @@ descrivere la documentazione aggiornata.
 
 ## Stato della repository
 
-La configurazione iniziale è nel commit `SETUP`. Include blueprint Warp,
-istruzioni per agenti, template GitHub, memoria YAML, validatore strutturale e
-clonazione Conda dei task a partire da `Main`. L'ambiente Conda è definito in
-environment.yml.
+Il bootstrap parte da chat. Il monitoraggio periodico delle issue e il
+recupero al riavvio del Mac restano da attivare. Per verificare la struttura
+della factory esegui `ruby scripts/validate.rb`.
 
 La board Factory Development ha gli stati Backlog, Ready, In Progress, Review,
 Done e Blocked. L'auto-add è attivo per le issue aperte della repository.
