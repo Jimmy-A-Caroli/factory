@@ -1,16 +1,25 @@
 version: 1
 gates:
-  - id: scope
+  - id: creation
+    stage: discovery
+    required_when: Creazione o adozione ancora da confermare
+    outcomes: [approved, revise, cancel]
+  - id: development
     stage: design
-    required_when: Ambito ambiguo o contratti pubblici modificati
-    outcomes: [approved, revise]
+    required_when: Sviluppo della specifica issue ancora da autorizzare
+    outcomes: [approved, revise, cancel]
   - id: visual
     stage: preview
     required_when: Modifica visiva
     evidence: Mockup visibile nella chat
-    outcomes: [approved, revise]
+    outcomes: [approved, revise, cancel]
+  - id: planning
+    stage: plan_review
+    kind: technical
+    evidence: Piano verificato e profilo applicato
+    outcomes: [passed, failed]
   - id: verification
     stage: verify
-    required_when: Sempre
-    evidence: Risultati dei test pertinenti
-    outcomes: [passed, failed]
+    kind: technical
+    evidence: Risultati dei controlli pertinenti
+    outcomes: [passed, failed, blocked]

@@ -1,0 +1,10 @@
+version: 1
+id: null
+destination: null
+repository: null
+board: null
+blueprint:
+  rationale: null
+  research_questions: []
+  architecture_checks: []
+  verification_checks: []

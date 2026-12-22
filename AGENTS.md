@@ -11,6 +11,7 @@ registrate nel sistema operativo.
 
 | Comando | Alias | Azione |
 | --- | --- | --- |
+| @Factory | $factory | Avvia o riprende la procedura in skills/factory/SKILL.md |
 | /factory | /f | Avvia intake |
 | /task | /t | Mostra il task attivo |
 | /gate | /g | Mostra la decisione richiesta |
@@ -19,6 +20,15 @@ registrate nel sistema operativo.
 
 ## Regole
 
+- Per una richiesta diretta con prefisso `@Factory` leggi skills/factory/SKILL.md
+  e workflow/bootstrap.yaml. Un esempio citato non avvia il bootstrap.
+- Mantieni la factory centrale separata dai prodotti. Le idee e le memorie
+  riservate restano nel registro privato. Adatta il profilo in .factory/project.yaml
+  della destinazione. Distingui la conferma di creazione da quella di sviluppo.
+- Il Foreman coordina Researcher, Task Worker e Reviewer secondo factory.yaml.
+  In Codex locale applica i ruoli in sequenza e dichiara il tipo di revisione.
+- Segui le convenzioni Git del README. Prima di ogni push crea un ulteriore
+  commit DOCS con il README aggiornato allo stato corrente.
 - Usa workflow/tasks.yaml, workflow/milestones.yaml e workflow/gates.yaml.
 - Per richieste vaghe usa GrillMe quando disponibile. Registra le decisioni aperte.
 - Usa Superpowers per pianificazione, diagnosi e verifica quando pertinente.
@@ -28,7 +38,7 @@ registrate nel sistema operativo.
   Conda gestisce le dipendenze e non garantisce isolamento dal sistema operativo.
 - Se è richiesto isolamento del sistema operativo, segnala il requisito
   non soddisfatto prima di eseguire il codice del progetto.
-- Registra effort stimato e osservato in memory/effort/. Conserva solo
+- Per la factory stessa registra effort stimato e osservato in memory/effort/. Conserva solo
   decisioni, risultati e riferimenti utili in memory/, senza dati sensibili.
 - Per bug, feature e hotfix usa i modelli in .github/ISSUE_TEMPLATE/.
 - Esegui le verifiche pertinenti prima del passaggio a Done.

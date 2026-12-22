@@ -1,0 +1,14 @@
+milestones:
+  - id: M1
+    title: null
+    exit_criteria: []
+    url: null
+issues:
+  - id: I1
+    milestone: M1
+    title: null
+    acceptance: []
+    depends_on: []
+    visual: false
+    status: Backlog
+    url: null

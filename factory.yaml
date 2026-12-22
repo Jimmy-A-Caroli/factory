@@ -1,10 +1,16 @@
 schemaVersion: "0.2.0"
 name: Factory
-description: Flusso di sviluppo lineare con evidenze e approvazioni.
+description: Coordinamento locale di più prodotti da Codex.
 repositories:
   - owner: Jimmy-A-Caroli
     name: factory
-workerDefaults: {}
+workerDefaults:
+  model: codex-local
+x-codex:
+  model_alias: Modello della sessione Codex attiva
+  entry: skills/factory/SKILL.md
+  project: .factory/project.yaml
+  bootstrap: workflow/bootstrap.yaml
 blueprint:
   worker: foreman
   start:
@@ -12,48 +18,111 @@ blueprint:
   stages:
     intake:
       worker: foreman
-      prompt: Classifica la richiesta e registra task, milestone, stima e collegamento alla issue. Consulta workflow/.
-      to: design
+      prompt: Classifica l'intento, recupera il contesto privato e individua un eventuale progetto già esistente.
+      to:
+        - stage: research
+          when: La richiesta è informativa o richiede ricerca preliminare.
+        - stage: discovery
+          when: Nuova idea o ripresa del bootstrap di un prodotto.
+        - stage: triage
+          when: Issue o modifica di un prodotto esistente.
+    research:
+      worker: researcher
+      prompt: Analizza in lettura e restituisci al Foreman fonti, vincoli e punti aperti.
+      to:
+        - stage: discovery
+          when: L'utente ha chiesto di avviare un progetto.
+        - stage: triage
+          when: L'utente ha chiesto di intervenire sul prodotto esistente.
+        - stage: end
+          when: Il Foreman ha consegnato la risposta informativa.
+    discovery:
+      worker: foreman
+      prompt: Segui workflow/bootstrap.yaml. Usa GrillMe per colmare le lacune e presenta obiettivo, destinazione e adattamenti.
+      gates:
+        creation:
+          when: La destinazione e la creazione o adozione del progetto non sono già autorizzate.
+          prompt: Confermi nome, percorso, modalità e perimetro del bootstrap?
+          outputs: approved, revise oppure cancel
+      to:
+        - stage: end
+          when: Richiesta annullata.
+        - stage: discovery
+          when: Servono modifiche alla proposta.
+        - stage: provision
+          when: Il bootstrap della destinazione è autorizzato.
+    provision:
+      worker: foreman
+      prompt: Riconcilia il registro. Crea o adotta il repository locale o privato approvato. Inizializza i file di pianificazione.
+      to: plan
+    plan:
+      worker: task-worker
+      prompt: Scrivi brief, architettura, personalizzazioni, milestone e backlog YAML nel prodotto seguendo il contratto di bootstrap.
+      to: plan_review
+    plan_review:
+      worker: reviewer
+      prompt: Controlla copertura del brief, dipendenze, criteri di uscita e coerenza del profilo con il progetto.
+      to:
+        - stage: plan
+          when: Ci sono lacune da correggere.
+        - stage: board
+          when: Piano coerente e verificato.
+    board:
+      worker: foreman
+      prompt: Per GitHub sincronizza board privata, milestone e issue. In locale consegna la board YAML. Verifica gli identificativi e i collegamenti.
+      to: handoff
+    triage:
+      worker: foreman
+      prompt: Recupera issue e piano. Riusa i criteri delle voci generate. Classifica impatto, dipendenze e approvazioni mancanti.
+      to:
+        - stage: handoff
+          when: È richiesto il solo triage oppure l'issue attende l'autorizzazione.
+        - stage: design
+          when: Richiesta di sviluppo da confermare o già autorizzata.
     design:
       worker: foreman
-      prompt: Definisci criteri di accettazione e piano. Per richieste vaghe usa GrillMe se disponibile. Per lavoro complesso usa Superpowers.
+      prompt: Definisci ambito e criteri con GrillMe se necessario. Applica il profilo del prodotto e pianifica con Superpowers.
       gates:
-        scope:
-          when: La richiesta contiene decisioni di prodotto irrisolte o cambia contratti pubblici.
-          prompt: Conferma ambito e criteri oppure richiedi revisione.
-          outputs: approved oppure revise con feedback
+        development:
+          when: Manca una conferma valida per questa specifica modifica.
+          prompt: Autorizzi lo sviluppo di questa issue con i criteri concordati?
+          outputs: approved, revise oppure cancel
       to:
+        - stage: end
+          when: Sviluppo annullato.
         - stage: design
-          when: Il gate scope richiede revisione.
+          when: Richiesta revisione dell'ambito.
         - stage: preview
-          when: La modifica è visiva.
+          when: Sviluppo autorizzato con modifica visiva.
         - stage: implement
-          when: Il piano è pronto.
+          when: Sviluppo autorizzato senza modifiche visive.
     preview:
       worker: foreman
-      prompt: Mostra un mockup nella chat e raccogli il feedback prima di implementare la modifica visiva.
+      prompt: Mostra il mockup direttamente in chat prima di implementare la modifica visiva.
       gates:
         visual:
-          prompt: Approva il mockup mostrato oppure richiedi modifiche.
-          outputs: approved oppure revise con feedback
+          prompt: Approvi il mockup?
+          outputs: approved, revise oppure cancel
       to:
+        - stage: end
+          when: Modifica annullata.
         - stage: preview
-          when: Il mockup richiede revisione.
+          when: Richiesta revisione del mockup.
         - stage: implement
-          when: Il mockup è approvato.
+          when: Mockup approvato.
     implement:
-      worker: foreman
-      prompt: Usa un ambiente Conda standalone per il task. Implementa per incrementi e registra sforzo ed evidenze.
+      worker: task-worker
+      prompt: Lavora su una copia dei sorgenti nella sandbox del task, con clone di Main per Python. Registra evidenze e sforzo.
       to: verify
     verify:
-      worker: foreman
-      prompt: Esegui i test pertinenti nell'ambiente del task e registra i risultati.
+      worker: reviewer
+      prompt: Confronta la modifica con i criteri dell'issue, il mockup applicabile e i controlli del profilo. Registra esiti e impedimenti.
       to:
         - stage: implement
-          when: I controlli falliscono.
+          when: Difetti correggibili nel perimetro autorizzato.
         - stage: handoff
-          when: I controlli passano.
+          when: Controlli superati o blocco esterno da segnalare.
     handoff:
       worker: foreman
-      prompt: Aggiorna issue, milestone e memoria con risultati e attività residue.
+      prompt: Consegna riferimenti, esiti, stato e prossima decisione. Aggiorna il contesto privato. Il bootstrap termina con il piano. Segnala esplicitamente gli elementi bloccati.
       to: end

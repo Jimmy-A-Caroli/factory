@@ -1,18 +1,15 @@
-version: 1
-assumptions:
-  - Il repository ospita la configurazione della factory e il futuro codice del progetto.
-  - Un task corrisponde a una issue con criteri verificabili.
-  - I comandi /factory e simili sono convenzioni della chat.
+version: 2
+decisions:
+  scope: Factory centrale per più repository
+  runtime: Codex locale con sandbox e clone Conda Main per task Python
+  intake: Idee e memoria riservata nel registro privato, issue di sviluppo nei prodotti
+  first_delivery: Brief, architettura, milestone, issue e board
+  automation_target: Controllo periodico delle issue dal Mac e recupero alla riaccensione
+  automation_status: Il controllo periodico non è installato. Avvia il triage da chat.
 open_decisions:
-  - id: runtime
-    question: Quale runtime standalone deve eseguire il codice Python?
-    recommendation: Definire il runtime con il responsabile prima di eseguire codice non isolato.
-  - id: automation
-    question: Quale client deve eseguire automaticamente il blueprint?
-    recommendation: Iniziare con il client disponibile e verificare la compatibilità con Open Factory Spec.
   - id: budget
     question: Quali soglie di costo e tempo richiedono approvazione?
-    recommendation: Usare inizialmente le fasce di tempo come stime modificabili.
+    recommendation: Usa le fasce di tempo come stime modificabili.
 skills:
   ambiguous: GrillMe
   planning: Superpowers writing-plans

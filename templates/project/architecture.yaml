@@ -1,0 +1,10 @@
+components:
+  - name: null
+    responsibility: null
+interfaces: []
+data_flow: []
+decisions:
+  - choice: null
+    reason: null
+risks: []
+review_evidence: []

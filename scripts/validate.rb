@@ -13,7 +13,7 @@ def read_yaml(path)
   YAML.safe_load(File.read(path), aliases: false)
 end
 
-files = Dir.glob('{*.yaml,*.yml,workflow/*.yaml,memory/**/*.yaml,.github/ISSUE_TEMPLATE/*.yml}')
+files = Dir.glob('{*.yaml,*.yml,workflow/*.yaml,memory/**/*.yaml,.github/ISSUE_TEMPLATE/*.yml,templates/project/*.yaml,skills/*/agents/*.yaml}')
 files.each { |path| read_yaml(path) }
 factory = read_yaml('factory.yaml')
 raise 'Versione inattesa' unless factory.fetch('schemaVersion') == '0.2.0'
@@ -21,11 +21,24 @@ graph = factory.fetch('blueprint')
 stages = graph.fetch('stages')
 entry = graph.fetch('start').fetch('to')
 raise 'Ingresso assente' unless stages.key?(entry)
-raise 'Worker radice assente' unless File.file?("workers/#{graph.fetch('worker')}/worker.md")
+workers = Dir.glob('workers/*/worker.md').to_h do |path|
+  front = File.read(path).match(/\A---\n(.*?)\n---\n(.+)\z/m)
+  raise "Worker incompleto: #{path}" unless front && !front[2].strip.empty?
+  [File.basename(File.dirname(path)), YAML.safe_load(front[1])]
+end
+foremen = workers.select { |_, data| data['workerRole'] == 'foreman' }
+raise 'Foreman incoerente' unless foremen.keys == [graph.fetch('worker')]
+factory.fetch('x-codex').values_at('entry', 'bootstrap').each do |path|
+  raise "Riferimento assente: #{path}" unless File.file?(path)
+end
+plan = read_yaml('workflow/bootstrap.yaml').fetch('plan')
+plan.fetch('files').each do |name|
+  raise "Modello assente: #{name}" unless File.file?(File.join(plan.fetch('template'), name))
+end
 edges = {}
 stages.each do |name, stage|
   raise "Prompt assente: #{name}" unless stage['prompt']
-  raise "Worker assente: #{name}" unless File.file?("workers/#{stage.fetch('worker')}/worker.md")
+  raise "Worker assente: #{name}" unless workers.key?(stage.fetch('worker'))
   targets = Array(stage.fetch('to')).map { |edge| edge.is_a?(Hash) ? edge.fetch('stage') : edge }
   targets.each { |target| raise "Destinazione sconosciuta #{target}" unless target == 'end' || stages.key?(target) }
   edges[name] = targets
@@ -47,9 +60,13 @@ loop do
   can_finish = expanded
 end
 raise 'Fase senza percorso di uscita' unless (stages.keys - can_finish).empty?
-read_yaml('workflow/gates.yaml').fetch('gates').each do |gate|
+gates = read_yaml('workflow/gates.yaml').fetch('gates')
+gates.each do |gate|
   raise "Fase gate sconosciuta #{gate['id']}" unless stages.key?(gate.fetch('stage'))
 end
+human = gates.reject { |g| g['kind'] == 'technical' }.map { |g| [g['stage'], g['id']] }
+defined = stages.flat_map { |name, stage| stage.fetch('gates', {}).keys.map { |id| [name, id] } }
+raise 'Gate umani incoerenti' unless human.sort == defined.sort
 read_yaml('workflow/tasks.yaml').fetch('tasks').each do |task|
   raise 'Fase task sconosciuta' unless stages.key?(task.fetch('stage'))
   task.fetch('memory_refs').each { |ref| raise "Memoria assente #{ref}" unless File.file?(ref) }

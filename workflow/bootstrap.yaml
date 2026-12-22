@@ -1,0 +1,40 @@
+version: 1
+trigger: "@Factory"
+scope: Una factory pubblica coordina più progetti indipendenti.
+intake:
+  - Identifica utente finale, problema e risultato osservabile.
+  - Chiarisci primo scenario, dati disponibili, vincoli e funzionalità escluse.
+  - Verifica se esiste già un progetto. Proponi nome, percorso, destinazione e adattamenti.
+  - Chiedi solo le informazioni mancanti che cambiano la decisione. Raggruppa le domande indipendenti.
+  - Riassumi le scelte. Attendi la conferma di creazione o adozione, poi prepara il piano nel prodotto.
+destinations:
+  local: Repository Git locale dedicata con backlog YAML. Registra GitHub come facoltativo e assente.
+  github-private: Repository GitHub privata del proprietario, copia locale, Project privato dedicato e collegato.
+  existing: Riusa la destinazione identificata. Rileva origin e visibilità. Mantieni i file esistenti e segnala eventuali conflitti.
+privacy:
+  registry: Registro privato separato. Usa quello scelto dall'utente, conserva in locale i riferimenti in attesa della sua disponibilità.
+  public_factory: Solo regole ed esempi generici. Nessun dato, URL o record di prodotti riservati.
+  checkpoint: [project_id, target, phase, completed, pending, evidence, approval_scope]
+plan:
+  directory: .factory
+  template: templates/project
+  files: [project.yaml, brief.yaml, architecture.yaml, backlog.yaml]
+  adaptation:
+    - Personalizza research_questions, architecture_checks e verification_checks per il prodotto.
+    - Usa research_questions per orientare la ricerca. Fai verificare ogni architecture_check prima della board e ogni verification_check prima della consegna di codice.
+    - Registra nel profilo le motivazioni. Per cambi di flusso ulteriori descrivi la variante e concordala con il proprietario.
+    - Conserva riservatezza, conferma di sviluppo, mockup visivo e isolamento in ogni variante.
+github:
+  board: Crea o riusa una vista Board privata del prodotto. Configura gli stati di workflow/github.yaml e auto-add limitato alle issue aperte del prodotto.
+  milestones: Riconcilia per repository e ID di piano nel titolo. Registra URL e criteri di uscita.
+  issues: Riconcilia per repository e ID stabile nel corpo, includendo le issue chiuse. Registra milestone, criteri, dipendenze e URL.
+  marker: "<!-- factory:PROJECT_ID:ISSUE_ID -->"
+  recovery: Rileggi GitHub e i riferimenti locali prima di ogni tentativo. Se esistono più corrispondenze segnala il conflitto.
+  triage: Riusa il piano per le issue generate. Ogni sviluppo attende la propria autorizzazione.
+  confirmation: Verifica la conferma personale in chat o l'autore dell'evento GitHub di applicazione dell'etichetta concordata per la modifica corrente.
+  delivery: Prima di ogni push aggiorna il README in un ulteriore commit DOCS. Controlla visibilità, board, associazione delle issue e URL dopo la pubblicazione.
+completion:
+  - Brief, architettura e personalizzazioni motivati e coerenti con il primo scenario.
+  - Ogni milestone ha criteri di uscita e issue con criteri verificabili e dipendenze risolte nel piano.
+  - Consegna percorsi e collegamenti reali, limiti residui e prima issue candidata. Fermati prima dello sviluppo.
+  - In caso di impedimento registra blocked, fase di ripresa e azione mancante. Riparti dal primo punto incompleto.

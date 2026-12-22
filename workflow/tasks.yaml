@@ -34,5 +34,6 @@ tasks:
       unit: minutes
     memory_refs:
       - memory/decisions/0001-environments.yaml
+      - memory/effort/bootstrap.yaml
     evidence:
       - https://github.com/Jimmy-A-Caroli/factory/issues/1
