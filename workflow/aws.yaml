@@ -1,0 +1,55 @@
+---
+status: proposed
+milestone: M9
+scope: >-
+  Centralizzare i servizi della factory su AWS. GitHub resta il punto di collaborazione. Valutare separatamente
+  il trasferimento del codice e del tracker se richiesto.
+architecture:
+  ingress: >-
+    Ricezione autenticata degli eventi GitHub, coda SQS con deduplicazione applicativa e coda errori.
+    Riconciliazione periodica per eventi mancanti.
+  orchestration: >-
+    Step Functions Standard coordina le fasi. Il Foreman salva la decisione umana e lega la ripresa alla
+    versione approvata. Verificare timeout e compatibilità di Codex con il runtime scelto.
+  state: >-
+    DynamoDB per registro, checkpoint e idempotenza con scritture condizionali. S3 privato cifrato per
+    prove e memoria versionata con scadenza.
+  execution: >-
+    Task ECS su Fargate per carichi Linux compatibili. Immagini ECR versionate e clone Conda per task.
+    Verificare separatamente dipendenze macOS e modelli di licenza.
+  monitoring: >-
+    CloudWatch per durata, code e anomalie. CloudTrail per audit degli accessi. Budget per progetto e
+    soglia applicativa di arresto del lavoro.
+secrets:
+  service: >-
+    AWS Secrets Manager centralizzato. Un manifest per richiesta associa solo i riferimenti necessari
+    a uno specifico ruolo temporaneo.
+  shared_scope: factory/<project_id>/<environment>/<purpose>
+  request_scope: factory/<project_id>/<environment>/requests/<request_id>/<purpose>
+  identity: >-
+    L’orchestratore fidato convalida progetto, ambiente, richiesta e ruolo. Usa ARN espliciti e condizioni
+    IAM sui tag. Impedisci al worker di cambiare i tag o le policy.
+  access: >-
+    Recupero al momento dell’uso nel processo autorizzato. Escludere valori da prompt, variabili di pipeline,
+    log, repository e artefatti. Per accesso tra account coordinare policy della risorsa, ruolo IAM e
+    chiave KMS gestita dal cliente.
+  lifecycle: >-
+    Riutilizzare i riferimenti durevoli entro il progetto. Per credenziali temporanee preferire ruoli
+    a breve durata. Se serve un segreto dedicato, registrare scadenza, revocare alla fonte e programmare
+    la cancellazione con recupero. Provare la rotazione e il rinnovo della cache.
+  negative_cases:
+  - progetto differente
+  - ambiente differente
+  - richiesta scaduta
+  - ruolo non autorizzato
+  - revoca durante il run
+gates:
+- Architettura e budget prima di creare risorse
+- Pilota con dati sintetici e scritture uniche
+- Prova di revoca, ripristino, deduplicazione e rispetto dei costi
+- Approvazione per ogni gruppo migrato e verifica finale prima della dismissione locale
+sources:
+- https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
+- https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access-abac.html
+- https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html
+- https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html

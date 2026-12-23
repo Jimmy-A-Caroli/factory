@@ -19,7 +19,7 @@ task_template:
 tasks:
   - id: bootstrap
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/1
-    milestone: bootstrap
+    milestone: M5
     type: context
     state: blocked
     stage: verify
@@ -37,3 +37,4 @@ tasks:
       - memory/effort/bootstrap.yaml
     evidence:
       - https://github.com/Jimmy-A-Caroli/factory/issues/1
+      - https://github.com/Jimmy-A-Caroli/factory/issues/7

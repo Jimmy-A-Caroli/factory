@@ -1,8 +1,688 @@
-version: 1
+---
+version: 2
+repository: Jimmy-A-Caroli/factory
+board: https://github.com/users/Jimmy-A-Caroli/projects/1
+scope: Roadmap della factory. Il piano di ogni prodotto rimane separato.
+tracking:
+  source: GitHub Issues per stato, prove e decisioni. Questo file definisce il piano di riferimento.
+  bootstrap: 'La issue #1 resta legata a M5 per il requisito di isolamento. M0 riconcilia la checklist
+    iniziale.'
+  priority:
+    P0: Fondazione o requisito per eseguire codice
+    P1: Automazione, qualità e riuso
+    Futuro: Opzione soggetta a decisione separata
+  statuses:
+    Backlog: In attesa di dipendenze o decisione
+    Ready: Dipendenze soddisfatte e gate A approvato
+    In Progress: Sotto-milestone attiva
+    Review: Prove disponibili per il gate B
+    Blocked: Impedimento documentato con responsabile e fase di ripresa
+    Done: Criteri soddisfatti e gate B approvato
+approval:
+  A: >-
+    Il proprietario conferma ambito e avvio in chat oppure tramite l’etichetta concordata e applicata
+    personalmente. Verificare autore e perimetro.
+  B: Il Reviewer collega le prove ai criteri. Il proprietario accetta la revisione o richiede modifiche.
+  record:
+  - id
+  - actor
+  - timestamp
+  - scope
+  - revision
+  - decision
+  - evidence
+  outcomes:
+    approved: Procedere entro il perimetro approvato.
+    revise: Tornare alla prima sotto-milestone coinvolta e ripresentare le prove.
+    cancel: Fermare il lavoro, registrare il motivo e non marcare Done.
+  privacy: Conservare prove sensibili nel registro privato. Pubblicare solo riferimenti e sintesi divulgabili.
+  invariants: >-
+    La pianificazione non autorizza lo sviluppo. Ogni modifica visiva richiede mockup in chat e approvazione.
+    Una modifica sostanziale dell’ambito richiede nuova decisione.
+capacity:
+  unit: giorni persona indicativi, esclusi attese, acquisizione di accessi e approvazioni
+  method: >-
+    Intervalli iniziali per progettazione, realizzazione e verifica dei piloti. Somma degli estremi per
+    lo sforzo. Ricalibrare dopo M3 e M6. La migrazione di un parco prodotti esistente richiede una stima
+    per gruppo.
+  waves:
+  - ids:
+    - M0
+    goal: Rendere verificabile la base
+  - ids:
+    - M1
+    - M2
+    goal: Conduzione dei worker e registro privato in parallelo
+  - ids:
+    - M3
+    goal: Prima consegna autonoma di un piano prodotto
+  - ids:
+    - M4
+    - M5
+    - M6
+    - M8
+    goal: Avviare triage, isolamento, memoria e contratto del catalogo. M8 può generare codice solo dopo
+      M5.
+  - ids:
+    - M7
+    goal: Rilasciare la factory locale, poi completare la validazione di M8
+  - ids:
+    - M9
+    goal: Pilotare AWS dopo una decisione dedicata
+  first_delivery:
+    through: M3
+    effort_days:
+    - 13
+    - 22
+    parallel_workdays:
+    - 10
+    - 17
+  local_release:
+    through: M7
+    effort_days:
+    - 27
+    - 45
+    parallel_workdays:
+    - 18
+    - 30
+  with_catalog:
+    through: M8
+    effort_days:
+    - 35
+    - 59
+  with_aws_pilot:
+    through: M9
+    effort_days:
+    - 45
+    - 77
+  critical_path: >-
+    M0 → il più lungo tra M1 e M2 → M3 → il più lungo tra M4, M5 e M6 → M7. Durate teoriche con capacità
+    indipendente per ramo. Un solo esecutore segue lo sforzo cumulato.
 milestones:
-  - id: bootstrap
-    title: Setup della factory
-    exit_criteria:
-      - Configurazione e istruzioni presenti
-      - Verifica locale completata
-      - Stato della board documentato
+- id: M0
+  title: Consolidare il blueprint e i controlli della factory
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+  priority: P0
+  depends_on: []
+  effort_days:
+  - 2
+  - 4
+  baseline: >-
+    Il blueprint contiene 13 fasi e quattro ruoli. Il validatore locale copre il grafo piatto. La #1 conserva
+    il blocco sull’isolamento, assegnato a M5.
+  goal: >-
+    Rendere ogni modifica al processo verificabile da un checkout pulito e distinguere le regole comuni
+    dalle varianti dei prodotti.
+  entry_gate:
+    id: M0-A
+    decision: Confermare la specifica 0.2.0 e il perimetro del validatore locale.
+  submilestones:
+  - id: M0.1
+    title: Inventario e versioni
+    task: >-
+      Censire factory.yaml, workers/, workflow/, skill e profili. Fissare versione e provenienza degli
+      schemi Open Factory Spec e documentare l’alias codex-local.
+    proof: Matrice dei file con schema, autore delle modifiche e regole di compatibilità.
+  - id: M0.2
+    title: Controlli incrociati
+    task: >-
+      Estendere scripts/validate.rb ai riferimenti task, milestone, gate, worker e memoria. Rifiutare
+      ID duplicati, fasi senza uscita e criteri mancanti.
+    proof: Esempi validi e negativi con diagnostica che identifica file e riferimento.
+  - id: M0.3
+    title: Varianti e regressioni
+    task: >-
+      Definire quali parti si possono adattare per prodotto. Eseguire i controlli su una modifica isolata
+      e predisporre un controllo CI su pull request.
+    proof: Una variante aggiunge una verifica e una seconda che rimuove un gate obbligatorio viene respinta.
+  - id: M0.4
+    title: Stato di partenza
+    task: >-
+      Riconciliare la checklist della #1 con le prove sulla board. Lasciare aperto il requisito di isolamento
+      fino alla prova di M5.
+    proof: Collegamenti verificabili tra evidenze, stato GitHub e registro YAML.
+  exit_criteria:
+  - >-
+    Un grafo valido passa e il controllo segnala almeno un errore per ogni classe di riferimento non valido.
+  - La roadmap si legge senza dati privati e ogni ID rimanda alla relativa issue.
+  - La documentazione distingue i ruoli procedurali dalle esecuzioni autonome.
+  exit_gate:
+    id: M0-B
+    decision: Approvare la matrice di compatibilità e il rapporto CI su un checkout pulito.
+  recovery: >-
+    Bloccare la modifica incompatibile e ripristinare l’ultima versione approvata del blueprint e dei
+    suoi schemi.
+- id: M1
+  title: Coordinare Foreman, Researcher, Task Worker e Reviewer
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/3
+  priority: P0
+  depends_on:
+  - M0
+  effort_days:
+  - 3
+  - 5
+  baseline: >-
+    I quattro worker sono descritti in workers/ e oggi operano come ruoli della sessione Codex. La ricerca
+    è separata dallo sviluppo nel blueprint.
+  goal: >-
+    Instradare ogni richiesta con contesto minimo, permessi espliciti e una ripresa affidabile. Rendere
+    distinguibile una revisione nella stessa sessione da una indipendente.
+  entry_gate:
+    id: M1-A
+    decision: Approvare la matrice delle responsabilità e le azioni consentite per ogni ruolo.
+  submilestones:
+  - id: M1.1
+    title: Contratto di esecuzione
+    task: >-
+      Definire project_id, request_id, run_id, parent_run, intento, input, output, riferimenti e costo
+      massimo per ruolo.
+    proof: Un esempio YAML di passaggio di consegne per ognuno dei quattro ruoli.
+  - id: M1.2
+    title: Instradamento
+    task: >-
+      Il Foreman distingue domanda, idea, ripresa e modifica. Il Researcher consulta fonti in lettura
+      e restituisce evidenze e incertezze. Richieste ambigue passano a GrillMe.
+    proof: Una domanda termina con una risposta senza scritture. Una citazione di @Factory rimane testo.
+  - id: M1.3
+    title: Delega e continuità
+    task: >-
+      Il Task Worker conserva revisione e obiettivo. Riutilizzare le decisioni già confermate. Arrestare
+      cicli eccessivi e propagare errori al Foreman.
+    proof: Una ripresa ricostruisce la stessa richiesta senza ripetere una domanda risolta.
+  - id: M1.4
+    title: Revisione
+    task: >-
+      Passare al Reviewer obiettivo, artefatti e criteri. Restituire difetti riproducibili, esiti e tipo
+      di revisione. Riservare il dialogo al Foreman.
+    proof: Traccia di un difetto corretto e di un impedimento esterno trasmesso come blocked.
+  exit_criteria:
+  - Ogni esecuzione è riconducibile a un’unica richiesta e a un progetto.
+  - Il Researcher non scrive file o issue. Il Reviewer distingue prove mancanti ed errori.
+  - Nessun percorso informativo avvia il lavoro di sviluppo.
+  exit_gate:
+    id: M1-B
+    decision: Confermare le tracce di domanda, idea, modifica, revisione e ripresa.
+  recovery: >-
+    Tornare al coordinamento sequenziale del Foreman, mantenendo identificativi e decisioni già registrate.
+- id: M2
+  title: Separare il registro privato dai prodotti e dalla factory pubblica
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
+  priority: P0
+  depends_on:
+  - M0
+  effort_days:
+  - 3
+  - 5
+  baseline: >-
+    La factory è pubblica. workflow/bootstrap.yaml definisce privacy e checkpoint. Il registro privato
+    separato deve ancora essere predisposto.
+  goal: >-
+    Gestire più progetti senza esporre nomi, idee, collegamenti privati o memoria operativa nella repository
+    pubblica.
+  entry_gate:
+    id: M2-A
+    decision: Confermare sede del registro, accessi, durata di conservazione e procedura di recupero.
+  submilestones:
+  - id: M2.1
+    title: Identità e perimetro
+    task: >-
+      Scegliere posizione privata e proprietario. Usare identificativi stabili distinti per progetto,
+      richiesta ed esecuzione. Definire chi può leggere e aggiornare ogni record.
+    proof: Schema del registro e esempio sintetico con due progetti omonimi.
+  - id: M2.2
+    title: Registrazione e adozione
+    task: >-
+      Riconciliare percorso, identificativo GitHub, origin e visibilità. Trattare rinomina, trasferimento,
+      adozione e archiviazione senza cambiare l’identità logica.
+    proof: Una rinomina mantiene i collegamenti. Un origin incompatibile produce un blocco esplicito.
+  - id: M2.3
+    title: Ripresa e concorrenza
+    task: >-
+      Salvare fase, revisione, effetti completati, prove, decisioni e passo successivo. Proteggere gli
+      aggiornamenti concorrenti con versioni e scritture atomiche.
+    proof: Dopo un’interruzione si recupera l’ultimo checkpoint, senza duplicare il progetto.
+  - id: M2.4
+    title: Riservatezza e recupero
+    task: >-
+      Definire retention, cancellazione e ripristino. Conservare solo riferimenti ai segreti. Se il registro
+      è indisponibile mantenere una coda locale privata.
+    proof: >-
+      Prova di ripristino e verifica che nel diff pubblico non compaiano dati sintetici marcati come privati.
+  exit_criteria:
+  - La lettura di un progetto non include dati di un altro.
+  - Una seconda registrazione con lo stesso ID riusa la voce esistente.
+  - Un registro irraggiungibile impedisce la pubblicazione accidentale nella factory.
+  exit_gate:
+    id: M2-B
+    decision: Approvare l’isolamento tra due progetti e il recupero dei checkpoint dopo un’interruzione.
+  recovery: >-
+    Sospendere le scritture, ripristinare l’ultima copia verificata e riconciliare gli eventi locali prima
+    di riattivare il registro.
+- id: M3
+  title: Portare @Factory dall’idea alla repository con piano e board
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
+  priority: P0
+  depends_on:
+  - M1
+  - M2
+  effort_days:
+  - 5
+  - 8
+  baseline: >-
+    La skill e scripts/project.rb inizializzano quattro file YAML. La creazione e la verifica delle risorse
+    GitHub sono ancora procedure guidate.
+  goal: >-
+    Consegnare il primo progetto pianificato e riprendibile, locale o GitHub privato, fermandosi prima
+    della prima feature.
+  entry_gate:
+    id: M3-A
+    decision: Approvare i due scenari pilota e la destinazione autorizzata per la prova privata.
+  submilestones:
+  - id: M3.1
+    title: Scoperta
+    task: >-
+      Raccogliere utente, problema, primo scenario, dati, esclusioni e vincoli con GrillMe. Proporre nome,
+      destinazione e adattamenti al blueprint.
+    proof: Brief sintetico per un comparatore di prezzi con varianti, valuta e frequenza da chiarire.
+  - id: M3.2
+    title: Gate di creazione
+    task: >-
+      Registrare la conferma della destinazione. Creare o adottare il checkout, verificare proprietario
+      e visibilità. Rispettare annullamento e revisione.
+    proof: Con cancel non compaiono risorse. Una repository già presente mantiene i suoi file.
+  - id: M3.3
+    title: Piano eseguibile
+    task: >-
+      Compilare project, brief, architecture e backlog in .factory/. Motivare componenti e interfacce.
+      Controllare milestone, dipendenze, criteri e varianti del profilo.
+    proof: Esito di check e plan_review con un ciclo di dipendenze respinto.
+  - id: M3.4
+    title: Consegna e ripresa
+    task: >-
+      Per GitHub riconciliare Project privato, milestone e issue tramite ID, anche tra le chiuse. In locale
+      usare il backlog YAML. Prima del push aggiornare il README con DOCS.
+    proof: >-
+      Interrompere dopo due issue su tre. Alla ripresa compare solo la terza e delivery restituisce i
+      riferimenti corretti.
+  exit_criteria:
+  - Il secondo avvio non duplica repository, board, milestone o issue.
+  - Ogni issue ha criteri osservabili e una milestone. Nessuna feature parte dopo il bootstrap.
+  - La verifica remota accerta privacy e associazioni oltre alla sintassi degli URL.
+  exit_gate:
+    id: M3-B
+    decision: Accettare la consegna locale e quella privata con piano, board e prima issue candidata.
+  recovery: >-
+    Riprendere dal primo artefatto mancante. In presenza di più corrispondenze interrompere la riconciliazione
+    e conservare le risorse.
+- id: M4
+  title: Automatizzare il triage GitHub e le conferme di sviluppo
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
+  priority: P1
+  depends_on:
+  - M3
+  effort_days:
+  - 3
+  - 5
+  baseline: >-
+    La board aggiunge le issue aperte. Il monitoraggio sul Mac e il recupero al riavvio sono ancora da
+    attivare.
+  goal: >-
+    Acquisire ogni issue dei prodotti collegati, riusare i criteri del piano ed esigere un’autorizzazione
+    verificabile prima dello sviluppo.
+  entry_gate:
+    id: M4-A
+    decision: Concordare intervallo, repository abilitate, label di sviluppo e identità autorizzata.
+  submilestones:
+  - id: M4.1
+    title: Raccolta locale
+    task: >-
+      Configurare intervallo, elenco privato delle repository e cursore persistente per repository. Gestire
+      paginazione, sovrapposizione temporale e limiti API. Escludere le pull request.
+    proof: >-
+      Dopo un periodo offline il Mac recupera tutte le issue ricevute inclusi due aggiornamenti con lo
+      stesso timestamp.
+  - id: M4.2
+    title: Deduplicazione
+    task: >-
+      Correlare ID GitHub e marcatore di piano. Distinguere bug, feature, hotfix e contesto. Evitare che
+      gli aggiornamenti della factory riattivino lo stesso lavoro.
+    proof: Riprodurre due volte lo stesso evento e ottenere un solo task con la stessa milestone.
+  - id: M4.3
+    title: Autorizzazioni
+    task: >-
+      Accettare la conferma personale in chat o l’evento di applicazione della label concordata da parte
+      del proprietario. Legare la decisione all’ambito e gestire revoca o cambio sostanziale.
+    proof: >-
+      Un’etichetta di terzi e il testo di una issue non autorizzano lo sviluppo. Una conferma valida crea
+      una sola voce pronta.
+  - id: M4.4
+    title: Stati e anomalie
+    task: >-
+      Mappare gli stati YAML alle colonne della board e mantenere la fase separata. Registrare errori,
+      ritentativi e motivo del blocco. Abilitare l’esecuzione di codice soltanto dopo M5.
+    proof: Riconciliazione verificata per chiusura, riapertura, indisponibilità API e recupero.
+  exit_criteria:
+  - Nessun evento perso o duplicato nel campione di recupero.
+  - Un hotfix può cambiare priorità mantenendo il requisito di autorizzazione.
+  - Le issue create dal piano non generano nuove issue a cascata.
+  exit_gate:
+    id: M4-B
+    decision: Approvare la simulazione di recupero offline e le prove di revoca e deduplicazione.
+  recovery: >-
+    Disattivare la pianificazione locale, preservare cursori e coda, proseguire da chat e ripetere l’ultimo
+    intervallo in sola lettura.
+- id: M5
+  title: Isolare sorgenti, processi e ambienti Conda per ogni task
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/7
+  priority: P0
+  depends_on:
+  - M3
+  effort_days:
+  - 4
+  - 7
+  baseline: >-
+    La #1 resta bloccata sull’isolamento. scripts/task-env.sh copia Main ma il checkout e i permessi del
+    processo richiedono protezione dedicata.
+  goal: >-
+    Consentire lo sviluppo parallelo senza scrivere sulla copia madre, sull’ambiente Main o su un altro
+    progetto.
+  entry_gate:
+    id: M5-A
+    decision: Approvare i confini di esecuzione e i casi in cui fermare il processo.
+  submilestones:
+  - id: M5.1
+    title: Confini del task
+    task: >-
+      Definire directory consentite, rete, variabili, limiti di CPU, memoria e durata. Distinguere i permessi
+      per ricerca, lavoro e review.
+    proof: Matrice azioni consentite e negate con profilo esplicito per codice non fidato.
+  - id: M5.2
+    title: Sorgenti e Python
+    task: >-
+      Creare checkout separato alla revisione registrata e clone Main con --copy per ogni task Python.
+      Registrare versione, piattaforma e impronta delle dipendenze.
+    proof: Due task omonimi su due prodotti usano percorsi diversi. Una dipendenza locale non cambia Main.
+  - id: M5.3
+    title: Isolamento del processo
+    task: >-
+      Applicare la sandbox locale e verificare gli accessi reali. Per carichi che richiedono un confine
+      più forte usare un ambiente dedicato o bloccare l’avvio.
+    proof: >-
+      Scritture di prova su percorsi sentinella fuori dal task negate, inclusi percorsi indiretti. Il
+      checkout madre rimane invariato.
+  - id: M5.4
+    title: Consegna e pulizia
+    task: >-
+      Esportare solo patch e prove autorizzate. Conservare il lavoro non consegnato in caso di crash.
+      Eliminare soltanto risorse attribuite al task terminato.
+    proof: 'Registro di allocazione e rilascio, ripresa dopo interruzione e prove collegate alla #1.'
+  exit_criteria:
+  - I due task di prova restano indipendenti e Main mantiene la stessa impronta.
+  - La mancanza di isolamento richiesto produce blocked prima dell’esecuzione.
+  - La pulizia conserva tutte le modifiche ancora da consegnare.
+  exit_gate:
+    id: M5-B
+    decision: >-
+      Accettare la prova di isolamento, aggiornare la #1 e chiuderla solo se tutti i suoi criteri sono
+      soddisfatti.
+  recovery: >-
+    Fermare i worker di sviluppo, preservare patch e log depurati. Tornare alla sola pianificazione finché
+    il profilo non supera le prove.
+- id: M6
+  title: Misurare sforzo, calcolo e riuso della memoria privata
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/8
+  priority: P1
+  depends_on:
+  - M2
+  - M3
+  effort_days:
+  - 3
+  - 5
+  baseline: >-
+    workflow/effort.yaml misura minuti. Il record bootstrap non ha durata osservata e memory/runs è vuota.
+  goal: >-
+    Capire quali fasi assorbono più tempo o risorse e quali decisioni si possono riusare senza trasferire
+    dati tra prodotti.
+  entry_gate:
+    id: M6-A
+    decision: Approvare unità, soglie di conservazione, accessi e dati che possono essere aggregati.
+  submilestones:
+  - id: M6.1
+    title: Eventi misurabili
+    task: >-
+      Registrare richiesta, run, fase, worker, revisione, inizio e fine. Separare tempo attivo, coda e
+      attesa umana. Tracciare tentativi, CPU, memoria di picco, token e costo se disponibili.
+    proof: Esempio con attesa umana, due tentativi e costo sconosciuto indicato con null.
+  - id: M6.2
+    title: Memoria selettiva
+    task: >-
+      Conservare nel registro privato causa, esito, alternative escluse, versione e riferimenti per attività
+      costose, errori o scostamenti. Definire soglie e scadenza.
+    proof: Un secondo task recupera una decisione valida e scarta una decisione superata.
+  - id: M6.3
+    title: Rendiconto
+    task: >-
+      Aggregare per progetto, fase e versione del blueprint. Ordinare per tempo e consumo, distinguere
+      osservazioni e stime e mostrare la copertura del campione.
+    proof: Report di confronto riproducibile con tempi per fase, quota di rilavorazione e campi mancanti.
+  - id: M6.4
+    title: Tutela dei dati
+    task: >-
+      Filtrare valori sensibili e contenuto grezzo. Verificare cancellazione, isolamento e riuso solo
+      di conclusioni generiche autorizzate.
+    proof: Nessun identificativo privato nel riepilogo pubblico. Un record rimosso non è più recuperabile.
+  exit_criteria:
+  - Tempo attivo e attese non sono conteggiati due volte.
+  - Un costo mancante non diventa zero e i tentativi hanno ID distinti.
+  - Ogni suggerimento riutilizzato ha origine e revisione verificabili.
+  exit_gate:
+    id: M6-B
+    decision: Verificare il rapporto su due esecuzioni confrontabili e la separazione tra progetti.
+  recovery: >-
+    Disabilitare il riuso automatico, isolare i record dubbi e rigenerare gli aggregati dalle misure consentite.
+- id: M7
+  title: Verificare il ciclo di sviluppo, la review e la consegna Git
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/9
+  priority: P1
+  depends_on:
+  - M4
+  - M5
+  - M6
+  effort_days:
+  - 4
+  - 6
+  baseline: >-
+    Il gate visivo e le convenzioni di commit sono dichiarati. Serve una prova completa che includa errori,
+    approvazioni e ripresa.
+  goal: >-
+    Portare una issue autorizzata alla consegna verificata, con evidenze separate per sviluppo, review
+    e pubblicazione.
+  entry_gate:
+    id: M7-A
+    decision: Approvare la matrice di prova, la politica di pubblicazione e le responsabilità della review.
+  submilestones:
+  - id: M7.1
+    title: Contratto di modifica
+    task: >-
+      Vincolare branch, task, criteri e prove alla revisione corrente. Applicare BUGFIX, FEATURE, SETUP,
+      DOCS o UPDATE e riferimenti alle issue pertinenti.
+    proof: Un bugfix senza issue è respinto. Una feature può citare più issue.
+  - id: M7.2
+    title: Approvazione visiva
+    task: >-
+      Mostrare il mockup in chat prima di intervenire sulla UI. Registrare decisione e versione, poi confrontare
+      il risultato su viewport e stati rilevanti.
+    proof: Un mockup respinto torna a preview. Quello approvato ha prove di confronto e accessibilità.
+  - id: M7.3
+    title: Revisione e correzione
+    task: >-
+      Eseguire controlli del profilo su una revisione identificabile. Distinguerne l’indipendenza. Ripetere
+      solo i controlli pertinenti dopo una correzione e bloccare in assenza di prove.
+    proof: Traccia di un difetto rilevato, corretto e rivalutato sul nuovo commit.
+  - id: M7.4
+    title: Rilascio
+    task: >-
+      Preparare il commit DOCS aggiuntivo con README effettivamente aggiornato prima di ogni push. Verificare
+      destinazione e autorizzazione. Riconciliare PR, merge, issue, board e memoria.
+    proof: Simulazione con push fallito e ripresa. Nessuna issue chiusa prematuramente.
+  - id: M7.5
+    title: Prova generale
+    task: >-
+      Riprodurre domanda di ricerca, bootstrap locale e privato, bug, feature visiva e hotfix. Confrontare
+      errori e consumi con la base M6.
+    proof: Rapporto per scenario con esito, limiti, costo e decisione di rilascio.
+  exit_criteria:
+  - Nessuna modifica visiva viene implementata senza approvazione del mockup mostrato.
+  - Un controllo fallito blocca la consegna e una decisione annullata non viene riutilizzata.
+  - L’ultimo commit prima del push è DOCS e modifica il README. La board riflette l’esito reale.
+  exit_gate:
+    id: M7-B
+    decision: Autorizzare il primo rilascio operativo locale dopo la verifica di tutti gli scenari obbligatori.
+  recovery: >-
+    Sospendere la pubblicazione, conservare il ramo di lavoro e ripristinare la precedente procedura di
+    consegna manuale.
+- id: M8
+  title: Costruire il catalogo aziendale dei template software e AI
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/10
+  priority: P1
+  depends_on:
+  - M3
+  code_requires:
+  - M5
+  exit_requires:
+  - M7
+  catalog: templates/catalog.yaml
+  effort_days:
+  - 8
+  - 14
+  baseline: >-
+    templates/project contiene quattro modelli per il piano. I componenti eseguibili e il catalogo di
+    compatibilità sono da progettare e collaudare.
+  goal: >-
+    Comporre profili di progetto ripetibili con versioni, responsabilità e prove esplicite. La scelta
+    dei template avviene nel piano. La generazione di codice richiede il gate di sviluppo e M5.
+  entry_gate:
+    id: M8-A
+    decision: >-
+      Concordare i profili prioritari e i responsabili del catalogo. Approvare il perimetro di sviluppo
+      separatamente dalla selezione.
+  submilestones:
+  - id: M8.1
+    title: Contratto comune
+    task: >-
+      Definire ID, versione, responsabile, parametri, prerequisiti, dipendenze, conflitti, licenza, permessi,
+      prove e migrazione. Fissare le versioni nel profilo del prodotto.
+    proof: Un piano risolve le dipendenze, spiega i conflitti e mostra in anteprima i file interessati.
+  - id: M8.2
+    title: Esperienza web
+    task: >-
+      Preparare frontend, backend, web app e design system componibili. Coordinare API, identità, stati
+      di errore, accessibilità e mockup.
+    proof: >-
+      Un prodotto web combina i moduli senza duplicare autenticazione o configurazione. Il gate visivo
+      resta attivo.
+  - id: M8.3
+    title: Strumenti per agenti
+    task: >-
+      Preparare skill, server MCP, worker, prompt e orchestrazione. Descrivere i contratti degli strumenti
+      e differenziare lettura e mutazioni.
+    proof: Una skill usa un server MCP simulato con permessi minimi. Una richiesta non autorizzata è respinta.
+  - id: M8.4
+    title: Dati e qualità AI
+    task: >-
+      Preparare ingestione, ricerca documentale, gateway modelli, valutazioni e controlli di sicurezza.
+      Collegare qualità, costi e fonti.
+    proof: Un assistente cita un documento consentito e segnala l’assenza di prove in un secondo scenario.
+  - id: M8.5
+    title: Esercizio e aggiornamento
+    task: >-
+      Preparare CI, infrastruttura, osservabilità e runbook. Dimostrare aggiornamento di versione in anteprima
+      e ripristino conservando il lavoro del prodotto.
+    proof: Due prodotti pilota restano riproducibili dopo una nuova versione del catalogo.
+  exit_criteria:
+  - Ogni famiglia del catalogo ha un risultato minimo, una prova e un responsabile.
+  - Sono riproducibili almeno una web app e un assistente con skill e MCP.
+  - La rigenerazione conserva i file modificati e non contiene segreti.
+  exit_gate:
+    id: M8-B
+    decision: Accettare la matrice di compatibilità e le prove dei due piloti dopo M5 e M7.
+  recovery: >-
+    Ritirare la versione difettosa dal catalogo, bloccare nuove adozioni e ripristinare le versioni fissate
+    dai progetti.
+- id: M9
+  title: Future improvements · Migrare la factory su AWS e centralizzare i segreti
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/11
+  priority: Futuro
+  depends_on:
+  - M7
+  - M8
+  design: workflow/aws.yaml
+  effort_days:
+  - 10
+  - 18
+  baseline: >-
+    La factory è locale. La migrazione è una proposta futura. Regione, costi, account e autorizzazioni
+    vanno deliberati prima del pilota.
+  goal: >-
+    Trasferire orchestrazione, registro, worker, memoria e osservabilità su AWS con un contratto unico
+    per i segreti e accesso distinto per progetto, ambiente e richiesta. GitHub resta la sorgente di codice
+    e issue nella proposta.
+  entry_gate:
+    id: M9-A
+    decision: >-
+      Autorizzare separatamente progetto pilota, budget e trattamento dei dati prima di creare risorse.
+      Richiedere una nuova decisione per il passaggio in produzione.
+  submilestones:
+  - id: M9.1
+    title: Disegno e budget
+    task: >-
+      Inventariare dipendenze locali, connettori e dati. Confrontare alternative di esecuzione, costi
+      per run, residenza dei dati, RPO e RTO. Concordare cosa mantenere su GitHub.
+    proof: Decisione architetturale, stima per volumi e soglie di arresto approvate.
+  - id: M9.2
+    title: Fondazione riproducibile
+    task: >-
+      Definire rete, ruoli temporanei, cifratura e audit come codice. Separare ambienti e responsabilità
+      di amministrazione, esecuzione e rotazione.
+    proof: >-
+      Piano infrastrutturale revisionato e ambiente pilota eliminabile senza conseguenze sugli altri progetti.
+  - id: M9.3
+    title: Secrets Manager centralizzato
+    task: >-
+      Associare ogni richiesta a un manifest di riferimenti. Separare segreti durevoli per progetto e
+      ambiente da quelli effettivamente temporanei. Limitare accesso, rotazione, revoca e registrazione.
+    proof: >-
+      Due progetti e due ambienti. La richiesta autorizzata legge solo il necessario. Letture incrociate
+      e dopo la revoca negate.
+  - id: M9.4
+    title: Esecuzione e memoria
+    task: >-
+      Accodare eventi, conservare checkpoint, isolare worker effimeri e archiviare prove cifrate. Ricostruire
+      Main per la piattaforma target e mantenere i gate umani.
+    proof: >-
+      Un evento ripetuto e un worker interrotto producono una sola consegna. L’attesa di approvazione
+      sopravvive al riavvio.
+  - id: M9.5
+    title: Pilota e passaggio graduale
+    task: >-
+      Confrontare il flusso locale e quello remoto su dati sintetici con un solo sistema autorizzato a
+      scrivere. Provare recupero, rotazione, costi e ritorno in locale.
+    proof: Rapporto comparativo con perdita dati, tempi di ripristino, costi e assenza di duplicati.
+  - id: M9.6
+    title: Migrazione per gruppi
+    task: >-
+      Approvare ogni gruppo di progetti prima del passaggio. Dismettere il monitoraggio locale solo dopo
+      la finestra concordata e l’ultima riconciliazione.
+    proof: Inventario finale di servizi, segreti, proprietari, scadenze e procedure di emergenza.
+  exit_criteria:
+  - Nessun valore di segreto in Git, prompt, log, issue, artefatti o stato del workflow.
+  - >-
+    Ogni richiesta ha un’identità e un insieme esplicito di riferimenti consentiti, verificabili in audit.
+  - Il recupero entro RPO e RTO concordati non produce due sistemi di scrittura contemporanei.
+  exit_gate:
+    id: M9-B
+    decision: >-
+      Confermare obiettivi di ripristino, segregazione, costi e riconciliazione per ciascun gruppo migrato.
+  recovery: >-
+    Arrestare i consumatori AWS, riconciliare il cursore, revocare i permessi temporanei e riattivare
+    un solo consumatore locale. Conservare prove e dati secondo retention.
