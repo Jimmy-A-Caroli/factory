@@ -3,6 +3,91 @@
 Factory centrale per avviare e coordinare progetti separati da Codex.
 Il blueprint segue [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
 
+## Roadmap della factory
+
+Il primo obiettivo è **M3**. Una richiesta in chat deve produrre una repository
+con piano e board, anche se la creazione si interrompe e riprende. **M7** è la
+prima consegna che include lo sviluppo autorizzato in sandbox e la review.
+
+La [roadmap YAML](workflow/milestones.yaml) definisce le dipendenze, le 44
+sotto-milestone, le prove e le procedure di recupero. Ogni riga corrisponde
+a una issue della [board Factory Development](https://github.com/users/Jimmy-A-Caroli/projects/1).
+Le issue registrano lo stato corrente e le decisioni. Le stime sono in giorni
+persona e vanno ricalibrate dopo M3 e M6.
+
+| Milestone | Risultato da approvare | Ingresso | Stima |
+|---|---|---|---:|
+| [M0 · #2](https://github.com/Jimmy-A-Caroli/factory/issues/2) | Blueprint e controlli riproducibili | Avvio | 2–4 |
+| [M1 · #3](https://github.com/Jimmy-A-Caroli/factory/issues/3) | Contratti e passaggi tra worker | M0 | 3–5 |
+| [M2 · #4](https://github.com/Jimmy-A-Caroli/factory/issues/4) | Registro privato e ripresa per progetto | M0 | 3–5 |
+| [M3 · #5](https://github.com/Jimmy-A-Caroli/factory/issues/5) | Dall’idea alla repository con board | M1, M2 | 5–8 |
+| [M4 · #6](https://github.com/Jimmy-A-Caroli/factory/issues/6) | Triage automatico e conferme verificabili | M3 | 3–5 |
+| [M5 · #7](https://github.com/Jimmy-A-Caroli/factory/issues/7) | Isolamento dei task e risoluzione del blocco della #1 | M3 | 4–7 |
+| [M6 · #8](https://github.com/Jimmy-A-Caroli/factory/issues/8) | Memoria selettiva e misure dei consumi | M2, M3 | 3–5 |
+| [M7 · #9](https://github.com/Jimmy-A-Caroli/factory/issues/9) | Sviluppo, gate visivo, review e consegna Git | M4, M5, M6 | 4–6 |
+| [M8 · #10](https://github.com/Jimmy-A-Caroli/factory/issues/10) | Catalogo aziendale e due prodotti pilota | M3, codice dopo M5, uscita dopo M7 | 8–14 |
+| [M9 · #11](https://github.com/Jimmy-A-Caroli/factory/issues/11) | Pilota AWS con ripristino provato | M7, M8 e budget approvato | 10–18 |
+
+### Sequenza e approvazioni
+
+M1 e M2 possono procedere insieme. Dopo M3 si possono avviare in parallelo
+M4, M5, M6 e la progettazione del catalogo. M5 condiziona l'esecuzione di
+codice. Se la capacità è limitata, darle precedenza. M7 richiede la chiusura
+di tutti e tre i rami operativi.
+
+Lo sforzo cumulato è **13–22** giorni persona fino a M3, **27–45** fino a
+M7 e **35–59** includendo M8. Con capacità indipendente per ramo il percorso
+più lungo fino a M7 richiede circa 18–30 giorni lavorativi, escluse le attese.
+La disponibilità effettiva del team e le date di consegna restano da definire.
+
+1. **Gate A**. Il proprietario conferma l’ambito prima di avviare la milestone.
+2. **Esecuzione**. Spuntare ogni sotto-milestone solo con la prova indicata.
+   In caso di blocco annotare causa, responsabile e punto di ripresa.
+3. **Gate B**. Il Reviewer verifica i criteri. Il proprietario registra
+   `approved`, `revise` o `cancel` con data, revisione e prove divulgabili.
+   Solo `approved` consente di chiudere la milestone come completata.
+
+Questi gate governano la roadmap. Per i prodotti restano distinti i permessi
+di creazione, sviluppo e approvazione del mockup.
+
+## Template aziendali per software e AI
+
+Sono già disponibili i [quattro modelli di pianificazione](templates/project).
+Il [catalogo M8](templates/catalog.yaml) specifica 22 famiglie da realizzare.
+Per ciascuna indica il ruolo responsabile proposto, il risultato minimo e una
+prova di accettazione.
+
+| Area | Template previsti |
+|---|---|
+| Prodotto web | Frontend, backend e API, web app completa, design system |
+| Agenti e strumenti | Skill Codex, server MCP, worker, blueprint, prompt, gateway per modelli |
+| Dati e integrazioni | Pipeline dati, RAG, connettori, job asincroni |
+| Qualità e sicurezza | Valutazioni e benchmark, controlli per dati e azioni degli agenti |
+| Esercizio | Sandbox, CI e rilascio, infrastruttura come codice, osservabilità e costi, runbook, documentazione architetturale |
+
+I primi due piloti sono un comparatore web e un assistente interno con fonti
+autorizzate, skill e MCP. Il profilo fissa le versioni. Prima di applicare un
+aggiornamento occorre mostrare conflitti, file interessati e piano di ripristino.
+
+## Future improvements · AWS
+
+La [proposta M9](workflow/aws.yaml) sposta su AWS la ricezione degli eventi,
+l’orchestrazione, il registro, le sandbox, la memoria e l’osservabilità.
+GitHub resta il punto di collaborazione per codice, issue e board. Per il
+pilota sono stimati altri 10–18 giorni persona. La migrazione dei prodotti
+esistenti si stima separatamente per gruppo.
+
+**AWS Secrets Manager** centralizza la gestione. Ogni richiesta ottiene un
+elenco di riferimenti autorizzati per progetto, ambiente e ruolo. Le credenziali
+specifiche di una richiesta hanno un ambito dedicato e una scadenza. I valori
+restano fuori da Git, prompt, log e prove. Il piano include rotazione, revoca
+e prove di accesso negato tra progetti.
+
+Prima di creare risorse servono decisioni su account, regione, budget, dati
+ammessi e obiettivi di ripristino. Il pilota usa dati sintetici e un solo
+sistema di scrittura alla volta. Il passaggio in produzione richiede
+un’approvazione distinta per ogni gruppo di progetti.
+
 ## Da un'idea a un progetto
 
 Seleziona **Factory** con `@` nella chat che supporta le menzioni delle skill.
