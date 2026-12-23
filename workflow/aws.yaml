@@ -1,6 +1,11 @@
 ---
 status: proposed
 milestone: M9
+optional_extensions:
+  - milestone: M10
+    design: workflow/chat.yaml
+    after: M9-B
+    scope: Ingressi Slack e Teams separati dal flusso GitHub. Nessun requisito aggiuntivo per chiudere M9.
 scope: >-
   Centralizzare i servizi della factory su AWS. GitHub resta il punto di collaborazione. Valutare separatamente
   il trasferimento del codice e del tracker se richiesto.

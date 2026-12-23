@@ -1,0 +1,14 @@
+task_id: m10-roadmap
+stage: design
+estimated_minutes: null
+actual_minutes: 3
+cause: >-
+  Redazione e verifica del piano M10 dopo la ricerca dei plugin. La pubblicazione
+  della issue ha richiesto il modulo GitHub per un errore 403 del connettore.
+outcome: >-
+  Distinti accesso da Codex e ricezione delle menzioni. Definite prove separate
+  per Slack e Teams. Il tempo osservato riguarda la pianificazione, con pilota da eseguire.
+references:
+  - workflow/chat.yaml
+  - workflow/milestones.yaml
+  - https://github.com/Jimmy-A-Caroli/factory/issues/12

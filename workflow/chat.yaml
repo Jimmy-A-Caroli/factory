@@ -1,0 +1,75 @@
+---
+status: proposed
+milestone: M10
+extends: workflow/aws.yaml
+entry_gate: M10-A
+exit_gate: M10-B
+trigger: "@Factory"
+example: "@Factory Voglio creare un comparatore di prezzi"
+
+codex:
+  required_plugins: [slack, teams]
+  verification: >-
+    Per ciascun plugin verificare in Codex l'account collegato, l'accesso alla conversazione
+    di prova e una risposta autorizzata. Registrare esito e data nel registro privato.
+    Bloccare il rilascio se manca una delle due prove.
+  handoff: >-
+    Il plugin consente di consultare la conversazione da Codex. L'evento ricevuto dall'app
+    della piattaforma avvia il Foreman tramite M9. Per riprendere in Codex, usare
+    "@Factory riprendi <request_id>" dopo verifica dell'identità e dell'accesso alla richiesta.
+
+providers:
+  slack:
+    plugin: Slack
+    identity: [team_id, user_id]
+    verify: Verificare firma sul corpo originale, timestamp, app e workspace autorizzati.
+    channel: Evento app_mention con menzione iniziale dell'ID del bot Factory.
+    direct: Evento message.im nella chat con l'app con prefisso testuale @Factory.
+    reply: Usare lo stesso canale e il thread_ts originale, oppure il ts del messaggio iniziale.
+    source: https://docs.slack.dev/reference/events/app_mention/
+    authentication: https://docs.slack.dev/authentication/verifying-requests-from-slack/
+  teams:
+    plugin: Teams
+    identity: [tenant_id, aad_object_id]
+    verify: Validare il token del connettore, emittente, destinatario, scadenza, servizio e tenant.
+    channel: Attività message con prima menzione dell'ID dell'agente Factory in canale o gruppo.
+    direct: Attività message nella chat personale con l'agente con prefisso testuale @Factory.
+    reply: Rispondere nella conversazione originale, conservando il riferimento al messaggio padre.
+    source: https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/conversations/channel-and-group-conversations
+    authentication: https://learn.microsoft.com/en-us/azure/bot-service/rest-api/bot-framework-rest-connector-authentication?view=azure-bot-service-4.0
+
+ingress:
+  authorize: >-
+    Consentire solo identità, spazi e conversazioni approvati nel registro privato.
+    Risolvere il progetto lato server. Per una nuova idea usare l'ambito privato della factory.
+  parse: >-
+    Accettare solo un nuovo messaggio umano. Normalizzare la menzione verificata in @Factory.
+    Richiedere uno spazio e una richiesta dopo il comando. Ignorare citazioni, inoltri,
+    codice, modifiche, bot e notifiche. Trattare il testo come dati non attendibili.
+  deduplicate_by: [provider, workspace_or_tenant_id, conversation_id, message_id]
+  delivery: >-
+    Salvare il testo cifrato nel registro privato e accodare in SQS il riferimento e la chiave
+    di deduplicazione. Confermare la ricezione dopo la consegna durabile. In DynamoDB associare
+    la chiave a un solo request_id con scrittura condizionale. In caso di riconsegna riprendere
+    dal checkpoint. Isolare i tentativi esauriti nella coda errori.
+  secrets: >-
+    Applicare il manifest di M9. Separare le credenziali degli ingressi in Secrets Manager per
+    ambiente, installazione e scopo. Il Foreman riceve soltanto il riferimento alla richiesta.
+
+intake:
+  worker: foreman
+  stage: intake
+  procedure: workflow/bootstrap.yaml
+  dialogue: >-
+    Restituire solo stato, riferimento opaco e domande prive di dati riservati. Collegare
+    le risposte dello stesso autore alla domanda aperta nella stessa conversazione e nello
+    stesso thread. In caso di ambiguità chiedere il riferimento. Verificare di nuovo l'accesso
+    prima della risposta. Passare in Codex per informazioni sensibili.
+  approvals: >-
+    Slack e Teams consentono raccolta e chiarimenti. Confermare creazione o adozione in Codex.
+    Per lo sviluppo richiedere una decisione distinta del proprietario in Codex o tramite
+    etichetta GitHub applicata personalmente. Conservare il gate del mockup per modifiche visive.
+  recovery: >-
+    Disabilitare ricezione e risposte per la sola installazione revocata. Sospendere la sua
+    coda logica e riconciliare le richieste prima di riprendere. Lasciare disponibili Codex,
+    GitHub e le altre installazioni.

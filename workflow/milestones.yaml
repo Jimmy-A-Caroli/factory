@@ -69,6 +69,9 @@ capacity:
   - ids:
     - M9
     goal: Pilotare AWS dopo una decisione dedicata
+  - ids:
+    - M10
+    goal: Estendere il pilota AWS alle chat Slack e Teams dopo M9-B
   first_delivery:
     through: M3
     effort_days:
@@ -95,6 +98,11 @@ capacity:
     effort_days:
     - 45
     - 77
+  with_chat_pilot:
+    through: M10
+    effort_days:
+    - 53
+    - 91
   critical_path: >-
     M0 → il più lungo tra M1 e M2 → M3 → il più lungo tra M4, M5 e M6 → M7. Durate teoriche con capacità
     indipendente per ramo. Un solo esecutore segue lo sforzo cumulato.
@@ -686,3 +694,93 @@ milestones:
   recovery: >-
     Arrestare i consumatori AWS, riconciliare il cursore, revocare i permessi temporanei e riattivare
     un solo consumatore locale. Conservare prove e dati secondo retention.
+- id: M10
+  title: Avviare @Factory da Slack e Microsoft Teams tramite Codex e AWS
+  issue: https://github.com/Jimmy-A-Caroli/factory/issues/12
+  priority: Futuro
+  depends_on:
+  - M9
+  design: workflow/chat.yaml
+  effort_days:
+  - 8
+  - 14
+  baseline: >-
+    Il comando diretto in Codex è il riferimento. I due plugin offrono accesso alle conversazioni. Per
+    ricevere le menzioni serve anche un ingresso autenticato per ciascuna piattaforma. M10 è facoltativa
+    per la chiusura di M9.
+  goal: >-
+    Consentire a un utente autorizzato di menzionare Factory in Slack o Teams per avviare un solo intake
+    del Foreman, ricevere le domande nella stessa conversazione e riprendere la richiesta in Codex. Richiedere
+    entrambi i plugin collegati prima del rilascio.
+  entry_gate:
+    id: M10-A
+    decision: >-
+      Verificare M9-B e approvare account, workspace Slack, tenant Teams, conversazioni pilota, identità,
+      permessi minimi, costi e conservazione dei dati.
+  submilestones:
+  - id: M10.1
+    title: Collegamenti Codex
+    task: >-
+      Installare e collegare entrambi i plugin in Codex. Associare gli account alle identità del pilota
+      e verificare lettura e risposta sulla destinazione consentita.
+    proof: >-
+      Due verifiche indipendenti in chat di prova, con permessi e identità documentati nel registro privato.
+  - id: M10.2
+    title: Slack
+    task: >-
+      Registrare l’app Factory. Verificare firma e data degli eventi, menzione iniziale in canale o comando
+      esplicito in chat diretta.
+    proof: >-
+      Una richiesta valida per modalità. Firma errata, evento scaduto, citazione e canale escluso non
+      avviano nulla.
+  - id: M10.3
+    title: Microsoft Teams
+    task: >-
+      Registrare l’agente Factory. Validare l’attività, il tenant e la menzione iniziale nelle chat di
+      gruppo e nei canali. Supportare il prefisso esplicito nella chat personale.
+    proof: Prova per ogni modalità. Rifiutare identità esterne, destinatari errati e menzioni simulate.
+  - id: M10.4
+    title: Consegna al Foreman
+    task: >-
+      Normalizzare gli eventi e riusare coda, registro e Secrets Manager di M9. Associare la richiesta
+      alla conversazione e riprendere il checkpoint dopo un’interruzione.
+    proof: >-
+      Ripetere ciascun evento e riavviare il worker. Una sola richiesta per messaggio, senza scambi tra
+      progetti.
+  - id: M10.5
+    title: Dialogo e conferme
+    task: >-
+      Restituire domande e stato nella conversazione autorizzata. Aprire in Codex il contesto privato
+      tramite riferimento opaco. Separare le conferme di creazione e sviluppo.
+    proof: >-
+      Un messaggio di conferma in Slack o Teams non crea repository e non avvia sviluppo. Il proprietario
+      riprende la pratica corretta in Codex.
+  - id: M10.6
+    title: Pilota e revoca
+    task: >-
+      Eseguire lo stesso scenario sintetico su entrambe le piattaforme. Simulare una disconnessione, revocare
+      gli accessi e ripristinare separatamente ogni ingresso.
+    proof: >-
+      Rapporto per piattaforma con tempi, costi, tentativi e prova che l’altro canale e Codex locale restano
+      operativi.
+  exit_criteria:
+  - >-
+    Entrambi i plugin risultano collegati in Codex e verificati sugli account autorizzati. Un solo connettore
+    funzionante lascia M10 aperta.
+  - >-
+    Una menzione valida per piattaforma raggiunge il Foreman una volta sola. Eventi duplicati, modifiche,
+    bot e richieste fuori perimetro non creano nuovi intake.
+  - >-
+    Le risposte restano nella conversazione di origine. Segreti e contenuti privati restano fuori da log,
+    issue pubbliche e link.
+  - >-
+    La revoca blocca le nuove richieste della sola integrazione interessata. Restano validi i gate del
+    flusso locale.
+  exit_gate:
+    id: M10-B
+    decision: >-
+      Approvare separatamente le prove Slack e Teams e il perimetro del rilascio. Estendere l’accesso
+      ad altri spazi solo dopo una nuova decisione.
+  recovery: >-
+    Sospendere l’ingresso e le risposte interessate, revocare le credenziali e isolare gli eventi pendenti.
+    Riconciliare i checkpoint prima della riattivazione. Proseguire in Codex con lo stesso identificativo.
