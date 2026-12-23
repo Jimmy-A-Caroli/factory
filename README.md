@@ -9,7 +9,7 @@ Il primo obiettivo è **M3**. Una richiesta in chat deve produrre una repository
 con piano e board, anche se la creazione si interrompe e riprende. **M7** è la
 prima consegna che include lo sviluppo autorizzato in sandbox e la review.
 
-La [roadmap YAML](workflow/milestones.yaml) definisce le dipendenze, le 44
+La [roadmap YAML](workflow/milestones.yaml) definisce le dipendenze, le 50
 sotto-milestone, le prove e le procedure di recupero. Ogni riga corrisponde
 a una issue della [board Factory Development](https://github.com/users/Jimmy-A-Caroli/projects/1).
 Le issue registrano lo stato corrente e le decisioni. Le stime sono in giorni
@@ -27,6 +27,7 @@ persona e vanno ricalibrate dopo M3 e M6.
 | [M7 · #9](https://github.com/Jimmy-A-Caroli/factory/issues/9) | Sviluppo, gate visivo, review e consegna Git | M4, M5, M6 | 4–6 |
 | [M8 · #10](https://github.com/Jimmy-A-Caroli/factory/issues/10) | Catalogo aziendale e due prodotti pilota | M3, codice dopo M5, uscita dopo M7 | 8–14 |
 | [M9 · #11](https://github.com/Jimmy-A-Caroli/factory/issues/11) | Pilota AWS con ripristino provato | M7, M8 e budget approvato | 10–18 |
+| [M10 · #12](https://github.com/Jimmy-A-Caroli/factory/issues/12) | Avvio di `@Factory` da Slack e Microsoft Teams | M9-B e autorizzazioni del pilota | 8–14 |
 
 ### Sequenza e approvazioni
 
@@ -87,6 +88,24 @@ Prima di creare risorse servono decisioni su account, regione, budget, dati
 ammessi e obiettivi di ripristino. Il pilota usa dati sintetici e un solo
 sistema di scrittura alla volta. Il passaggio in produzione richiede
 un’approvazione distinta per ogni gruppo di progetti.
+
+### M10 · Avvio da Slack e Microsoft Teams
+
+La [proposta M10](workflow/chat.yaml) è un’estensione facoltativa di M9.
+Il trigger remoto **non è ancora attivo**. Il pilota richiede entrambi i
+plugin collegati in Codex e la ricezione autenticata degli eventi delle due
+piattaforme. La stima cumulata fino a M10 è di **53–91 giorni persona**.
+
+Nel pilota, seleziona la menzione dell’app Factory in un canale autorizzato
+oppure scrivi nella chat diretta con l’app.
+
+> @Factory Voglio creare un comparatore di prezzi
+
+Il Foreman restituisce la prima domanda nella stessa conversazione.
+Per continuare in privato usa `@Factory riprendi <request_id>` in Codex.
+Le risposte in Slack e Teams servono a chiarire l’idea. Creazione della
+repository e sviluppo richiedono due approvazioni distinte. M10 si chiude
+solo dopo aver verificato il flusso completo e la revoca su entrambe le piattaforme.
 
 ## Da un'idea a un progetto
 
