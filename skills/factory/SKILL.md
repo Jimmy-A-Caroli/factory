@@ -59,6 +59,8 @@ Usa le istruzioni della factory come procedura per la sola richiesta attiva.
 ## Sviluppo successivo
 
 Per l'issue richiesta recupera il profilo e il piano. Segui triage e design.
+Segui workflow/branching.yaml e OPERATIONS.md per ramo, PR e rilascio.
+Usa BUGFIX o il ramo della feature verso dev. Riserva main alle PR di dev verificate.
 Verifica la conferma personale o l'evento di applicazione della label concordata
 da parte del proprietario. Per modifiche visive mostra il mockup in chat e
 attendi approvazione. Lavora in sandbox su un checkout separato del prodotto.

@@ -12,9 +12,10 @@ outcome: >-
   Cache Python separata per ogni esecuzione e filtri addopts azzerati. Nel clone
   Conda di Main i due file mirati e la suite di 18 pytest sono verdi. Promozione
   provata su una repository temporanea. Revisione nella stessa sessione.
-  M0-A e M0-B aperti. Da verificare il run CI su PR. Aggiornamento remoto della
-  issue #2 bloccato dal connettore GitHub con HTTP 403.
+  Il blocco iniziale HTTP 403 è stato risolto. M0-A e M0-B approvati, PR 13 integrata,
+  issue 2 completata e 78 test superati su main.
 references:
+  - memory/runs/m0.yaml
   - workflow/m0-prompt.yaml
   - workflow/baseline.yaml
   - scripts/baseline.py

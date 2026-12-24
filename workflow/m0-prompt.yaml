@@ -1,5 +1,7 @@
 version: 1
 milestone: M0
+status: completed
+assessment: memory/runs/m0.yaml
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
 spec: workflow/milestones.yaml
 context:

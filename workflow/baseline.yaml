@@ -7,7 +7,9 @@ changes: [bug, feature, hotfix, refactor, setup, update]
 suite:
   root: tests
   pattern: "test_*.py"
-  reference: Revisione Git accettata prima della proposta, fornita dal Foreman o dall'evento CI.
+  reference: >-
+    Usare origin/dev per feature e BUGFIX, origin/main per il rilascio da dev.
+    In CI usare la base della PR o lo SHA precedente del push su dev o main.
   candidate: Aggiungere un nuovo file per ciascun gruppo di casi. Conservare intatti i test accettati.
   runner: scripts/baseline.py
   command: bash scripts/task-env.sh TASK_ID run python scripts/baseline.py BASE_SHA

@@ -108,6 +108,8 @@ capacity:
     indipendente per ramo. Un solo esecutore segue lo sforzo cumulato.
 milestones:
 - id: M0
+  status: Done
+  assessment: memory/runs/m0.yaml
   title: Consolidare il blueprint e i controlli della factory
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
   design: workflow/m0-prompt.yaml
@@ -125,6 +127,8 @@ milestones:
     dalle varianti dei prodotti.
   entry_gate:
     id: M0-A
+    result: approved
+    record: memory/decisions/0002-m0-a.yaml
     decision: Confermare la specifica 0.2.0 e il perimetro del validatore locale.
   submilestones:
   - id: M0.1
@@ -161,11 +165,15 @@ milestones:
   - Baseline è obbligatoria tra implement e verify. Il rapporto distingue test mirati e suite cumulativa.
   exit_gate:
     id: M0-B
+    result: approved
+    record: memory/decisions/0003-m0-b.yaml
     decision: Approvare la matrice di compatibilità e il rapporto CI su un checkout pulito.
   recovery: >-
     Bloccare la modifica incompatibile e ripristinare l’ultima versione approvata del blueprint e dei
     suoi schemi.
 - id: M1
+  status: Backlog
+  next_gate: M1-A
   title: Coordinare Foreman, Researcher, Task Worker e Reviewer
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/3
   priority: P0
@@ -218,6 +226,8 @@ milestones:
   recovery: >-
     Tornare al coordinamento sequenziale del Foreman, mantenendo identificativi e decisioni già registrate.
 - id: M2
+  status: Backlog
+  next_gate: M2-A
   title: Separare il registro privato dai prodotti e dalla factory pubblica
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
   priority: P0
@@ -494,6 +504,7 @@ milestones:
   recovery: >-
     Disabilitare il riuso automatico, isolare i record dubbi e rigenerare gli aggregati dalle misure consentite.
 - id: M7
+  branching: workflow/branching.yaml
   title: Verificare il ciclo di sviluppo, la review e la consegna Git
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/9
   priority: P1
@@ -519,7 +530,9 @@ milestones:
     task: >-
       Vincolare branch, task, criteri e prove alla revisione corrente. Applicare BUGFIX, FEATURE, SETUP,
       DOCS o UPDATE e riferimenti alle issue pertinenti.
-    proof: Un bugfix senza issue è respinto. Una feature può citare più issue.
+    proof: >-
+      BUGFIX viene riallineato a dev prima di ogni fix. La feature usa nome-feature-numero,
+      è tracciata su GitHub e viene eliminata solo dopo il merge in dev.
   - id: M7.2
     title: Approvazione visiva
     task: >-
@@ -537,7 +550,9 @@ milestones:
     task: >-
       Preparare il commit DOCS aggiuntivo con README effettivamente aggiornato prima di ogni push. Verificare
       destinazione e autorizzazione. Riconciliare PR, merge, issue, board e memoria.
-    proof: Simulazione con push fallito e ripresa. Nessuna issue chiusa prematuramente.
+    proof: >-
+      Simulazione con push fallito e ripresa. Solo dev con tutti i gate e la CI verdi
+      sulla stessa revisione può entrare in main. Nessuna issue chiusa prematuramente.
   - id: M7.5
     title: Prova generale
     task: >-

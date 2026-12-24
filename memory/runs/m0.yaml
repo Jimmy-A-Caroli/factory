@@ -1,8 +1,10 @@
 milestone: M0
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
-approval: memory/decisions/0002-m0-a.yaml
+state: done
+entry_approval: memory/decisions/0002-m0-a.yaml
+exit_approval: memory/decisions/0003-m0-b.yaml
 base: 4fe6ebb3bce8c2e559e544c76163fa4604c3ba6f
-revision: 3faf4c666568aa8bbec8a6a87615092a29e44e99
+revision: add64940ca906edd43c8af98275519ea91bdbfab
 pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/13
 clean_checkout: Secondo clone Git e Conda. Suite finale di 78 test superata con stato Git pulito.
 review:
@@ -53,7 +55,7 @@ assessment:
     positive: Esecuzione Baseline della PR 13 su Ubuntu, con creazione di Main e clone per il job
     negative: Nessuna chiusura senza run verde verificabile
     outcome: passed
-    evidence: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51655673946
+    evidence: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51656250765
     results: Cinque gruppi mirati superati e 78 test cumulativi verdi sul runner GitHub
     limit: Il rapporto riguarda la revisione indicata. Verificare sempre lo stato dell'ultimo commit della PR.
   - id: M0.4
@@ -73,4 +75,9 @@ assessment:
       La cronologia API conferma le transizioni, senza indicare il nome corrente della colonna.
       Il bootstrap rimane bloccato dall'isolamento OS in #7.
 privacy: Esaminato il diff pubblicabile per percorsi locali, credenziali e dati prodotto. Fixture sintetiche.
-approval_pending: M0-B
+delivery:
+  decision: approved
+  merge_commit: 611a949754a16008cdddfefae17e50f999f919f8
+  issue_status: completed
+  post_merge_ci: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51666498920
+  result: 78 test superati su main. Baseline integrata.

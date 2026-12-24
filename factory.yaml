@@ -112,7 +112,7 @@ blueprint:
           when: Mockup approvato.
     implement:
       worker: task-worker
-      prompt: Lavora su una copia dei sorgenti nella sandbox del task, con clone di Main per Python. Registra evidenze e sforzo.
+      prompt: Segui workflow/branching.yaml. Lavora da dev nella sandbox del task con clone di Main per Python. Registra ramo, issue, evidenze e sforzo.
       to: baseline
     baseline:
       worker: reviewer
