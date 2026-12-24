@@ -1,4 +1,5 @@
 require 'yaml'
+require 'digest'
 
 def read_yaml(path)
   document = Psych.parse_file(path)
@@ -16,7 +17,15 @@ end
 files = Dir.glob('{*.yaml,*.yml,workflow/*.yaml,memory/**/*.yaml,.github/ISSUE_TEMPLATE/*.yml,templates/project/*.yaml,skills/*/agents/*.yaml}')
 files.each { |path| read_yaml(path) }
 factory = read_yaml('factory.yaml')
-raise 'Versione inattesa' unless factory.fetch('schemaVersion') == '0.2.0'
+contract = 'workflow/compatibility.yaml'
+upstream = read_yaml(contract).fetch('upstream')
+abort "factory.yaml: schemaVersion #{factory['schemaVersion']}" unless factory['schemaVersion'] == '0.2.0'
+abort "#{contract}: versione o revisione" unless upstream['version'] == '0.2.0' && upstream['revision'].to_s.match?(/\A[0-9a-f]{40}\z/)
+%w[LICENSE factory.schema.json worker.schema.json common.schema.json import.schema.json].each do |name|
+  path = "vendor/warp/#{name}"
+  abort "#{contract}: #{path} assente o alterato" unless File.file?(path) && !File.symlink?(path) &&
+    Digest::SHA256.file(path).hexdigest == upstream.fetch('sha256')[path]
+end
 graph = factory.fetch('blueprint')
 stages = graph.fetch('stages')
 entry = graph.fetch('start').fetch('to')

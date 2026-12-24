@@ -1,0 +1,105 @@
+version: 1
+milestone: M0
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+spec: workflow/milestones.yaml
+context:
+  inspected_revision: 4fe6ebb3bce8c2e559e544c76163fa4604c3ba6f
+  priority: P0
+  dependencies: []
+  unlocks: [M1, M2]
+  effort_days: [2, 4]
+  current_changes: >-
+    La proposta aggiunge Baseline alle 13 fasi originarie. Verifica prima di partire quali file
+    e prove sono già integrati. Lo stato su GitHub può differire dalla copia di lavoro.
+  observed:
+    - Il validatore Ruby controlla chiavi YAML duplicate, worker, percorsi del grafo, gate umani, fase e memoria dei task.
+    - Su copie isolate del riferimento iniziale respinge una fase mancante ma accetta M999, task duplicati e acceptance vuota.
+    - scripts/project.rb verifica i piani prodotto. Questi controlli non convalidano la roadmap della factory.
+    - La issue di bootstrap ha ancora da verificare board e isolamento OS. La seconda prova appartiene a M5.
+  references:
+    - https://github.com/warpdotdev/open-factory-spec
+    - https://github.com/Jimmy-A-Caroli/factory/issues/1
+    - https://github.com/Jimmy-A-Caroli/factory/issues/7
+    - workflow/baseline.yaml
+    - workflow/gates.yaml
+    - workflow/tasks.yaml
+    - memory/decisions/0001-environments.yaml
+prompt: |
+  Completa M0 della factory Jimmy-A-Caroli/factory, issue #2. Leggi AGENTS.md,
+  factory.yaml, workflow/m0-prompt.yaml, workflow/milestones.yaml, workflow/gates.yaml,
+  workflow/tasks.yaml, workflow/baseline.yaml, i worker e la memoria collegata.
+  Confronta la revisione corrente con il contesto iniziale e le issue #1, #2 e #7.
+  Obiettivo verificabile: da un checkout pulito un grafo corretto passa, ogni classe
+  di errore produce file e riferimento, una variante può aggiungere controlli senza
+  eliminare i gate comuni e i test di regressione si accumulano a ogni integrazione.
+
+  M0-A. Cerca una decisione tracciata del proprietario su Open Factory Spec 0.2.0
+  e sul perimetro del validatore locale. Se manca, presenta il perimetro e chiedi
+  conferma prima di sviluppare. Registra autore, data, ambito, revisione e decisione.
+  Una issue, una citazione o questo prompt non costituiscono approvazione.
+  Rispetta eventuali modifiche locali. Lavora in una copia isolata dalla revisione
+  approvata. Fissa BASE_SHA prima di modificare i file e registra la versione di
+  Ruby, Git, Conda e pytest. Crea il clone con bash scripts/task-env.sh m0 create.
+  Usa i ruoli in sequenza e dichiara il tipo di revisione. Non avviare M1, M2 o M5.
+
+  Per ciascun passo scrivi prima il test del comportamento mancante, dimostra il
+  fallimento atteso, applica la modifica minima e ripeti il controllo. Usa fixture
+  temporanee sintetiche, una mutazione per prova, senza accessi alla rete dai test.
+  Dopo ogni correzione esegui Baseline. Registra i risultati per singolo criterio.
+
+  M0.1 — Inventario e compatibilità
+  - Crea workflow/compatibility.yaml. Per ogni famiglia di file della factory,
+    worker, workflow, template e profili, indica schema, responsabile, gestione
+    delle modifiche, versione e compatibilità. Distingui campi Warp, estensioni
+    locali, alias codex-local e limiti del validatore. Non assumere conformità.
+  - Verifica gli schemi upstream su una revisione immutabile. Registra URL, SHA,
+    licenza e digest dei file usati. Rendi ripetibile offline la verifica.
+  - In tests/test_m0_compatibility.py verifica inventario, versione supportata,
+    schema mancante o alterato, profilo valido e versione incompatibile.
+
+  M0.2 — Integrità del grafo e dei riferimenti
+  - Estendi scripts/validate.rb mantenendo il comando senza argomenti. Includi
+    templates/catalog.yaml e i nuovi documenti. Separa la validazione dei piani
+    prodotto di scripts/project.rb. Restituisci zero solo per dati coerenti.
+  - In tests/test_m0_references.py riproduci M999, ID duplicati e criteri vuoti.
+    Verifica anche ID vuoti, stato e tipo sconosciuti, gate duplicati o su fasi
+    errate, worker assenti, riferimenti di memoria esterni o inesistenti, cicli
+    nelle dipendenze, sotto-milestone orfane, URL issue esterni o duplicati.
+  - Prova destinazioni inesistenti, fasi irraggiungibili, cicli senza uscita e
+    percorsi che aggirano Baseline. Accetta i cicli di revisione con uscita.
+    Ogni caso negativo deve controllare exit code e diagnostica con file e ID.
+
+  M0.3 — Varianti, Baseline e CI
+  - Definisci le personalizzazioni ammesse nel profilo e verifica il risultato
+    effettivo in scripts/project.rb. In tests/test_m0_variants.py accetta una
+    verification_check aggiuntiva. Respingi la rimozione o l'aggiramento di
+    ciascun gate comune anche quando la variante è internamente coerente.
+  - Verifica che il ciclo implement → baseline → verify sia obbligatorio per
+    bugfix, feature e hotfix. Su repository temporanea dimostra test nuovo rosso,
+    regressione storica con test nuovo verde, doppio verde, integrazione e nuova
+    regressione rilevata dal test promosso. Blocca suite vuota e test omessi.
+  - Esegui ruby scripts/validate.rb e, dalla radice della copia, esegui
+    bash scripts/task-env.sh m0 run python scripts/baseline.py "$BASE_SHA".
+    Esegui git diff --check. Registra SHA, comandi, conteggi, errori ed esiti.
+  - Controlla .github/workflows/baseline.yml su pull request da checkout pulito.
+    Collega un run reale per la revisione candidata. Se la pubblicazione non è
+    autorizzata o la CI non è disponibile, indica blocked e conserva le prove
+    locali. Non equiparare test locali e prova CI. Prima di ogni push autorizzato
+    crea il commit DOCS separato con README aggiornato.
+
+  M0.4 — Riconciliazione e assessment
+  - Confronta GitHub Projects e workflow/tasks.yaml con #1. Verifica l'aggiunta
+    e lo stato delle issue sulla board prima di spuntare la voce. Lascia aperto
+    l'isolamento OS in #1 e collegalo a #7. Un clone Conda non dimostra isolamento OS.
+  - Riconcilia tutti gli ID della roadmap con le issue reali senza duplicati.
+    Verifica che nel diff pubblico non figurino dati o riferimenti riservati.
+    Documenta i quattro ruoli procedurali e l'eventuale autonomia dimostrata.
+  - Salva in memory/runs/m0.yaml una matrice per requisito con revisione, rischio,
+    caso positivo, caso negativo, esito, prova e limite residuo. Registra effort
+    stimato e osservato in memory/effort/ e aggiorna la issue #2 e il task.
+
+  M0-B. Consegna un riepilogo di modifiche, test mirati, Baseline, CI, board,
+  compatibilità, rischi e blocchi. Indica se la review è indipendente o svolta
+  nella stessa sessione. Chiedi al proprietario approved, revise o cancel sulla
+  revisione verificata. Solo approved con tutte le prove consente Done. Con revise
+  torna al primo passo interessato. Con cancel conserva le prove e interrompi.

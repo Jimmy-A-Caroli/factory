@@ -110,13 +110,15 @@ milestones:
 - id: M0
   title: Consolidare il blueprint e i controlli della factory
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+  design: workflow/m0-prompt.yaml
   priority: P0
   depends_on: []
   effort_days:
   - 2
   - 4
   baseline: >-
-    Il blueprint contiene 13 fasi e quattro ruoli. Il validatore locale copre il grafo piatto. La #1 conserva
+    All'avvio di M0 il blueprint contava 13 fasi e quattro ruoli. Baseline aggiunge la quattordicesima
+    fase. Il validatore locale copre il grafo piatto. La #1 conserva
     il blocco sull’isolamento, assegnato a M5.
   goal: >-
     Rendere ogni modifica al processo verificabile da un checkout pulito e distinguere le regole comuni
@@ -140,9 +142,11 @@ milestones:
   - id: M0.3
     title: Varianti e regressioni
     task: >-
-      Definire quali parti si possono adattare per prodotto. Eseguire i controlli su una modifica isolata
-      e predisporre un controllo CI su pull request.
-    proof: Una variante aggiunge una verifica e una seconda che rimuove un gate obbligatorio viene respinta.
+      Definire quali parti si possono adattare per prodotto. Verificare su pull request il gate
+      Baseline di workflow/baseline.yaml e la promozione dei nuovi pytest all'integrazione.
+    proof: >-
+      Una variante aggiunge una verifica. Una seconda che rimuove un gate obbligatorio viene respinta.
+      Un test promosso rileva una regressione successiva anche se i nuovi test sono verdi.
   - id: M0.4
     title: Stato di partenza
     task: >-
@@ -154,6 +158,7 @@ milestones:
     Un grafo valido passa e il controllo segnala almeno un errore per ogni classe di riferimento non valido.
   - La roadmap si legge senza dati privati e ogni ID rimanda alla relativa issue.
   - La documentazione distingue i ruoli procedurali dalle esecuzioni autonome.
+  - Baseline è obbligatoria tra implement e verify. Il rapporto distingue test mirati e suite cumulativa.
   exit_gate:
     id: M0-B
     decision: Approvare la matrice di compatibilità e il rapporto CI su un checkout pulito.
@@ -525,7 +530,7 @@ milestones:
     title: Revisione e correzione
     task: >-
       Eseguire controlli del profilo su una revisione identificabile. Distinguerne l’indipendenza. Ripetere
-      solo i controlli pertinenti dopo una correzione e bloccare in assenza di prove.
+      Baseline per intero e i controlli pertinenti dopo una correzione. Bloccare in assenza di prove.
     proof: Traccia di un difetto rilevato, corretto e rivalutato sul nuovo commit.
   - id: M7.4
     title: Rilascio

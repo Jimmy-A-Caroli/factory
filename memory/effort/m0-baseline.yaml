@@ -1,0 +1,22 @@
+task_id: m0-baseline
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+stage: verify
+estimated_minutes: 10
+actual_minutes: 7
+cause: >-
+  Analisi di M0 e implementazione del gate Baseline. Su copie della revisione 4fe6ebb
+  il validatore ha accettato milestone assente, ID task duplicato e criteri vuoti.
+  Un test di regressione ha evidenziato il riuso di bytecode obsoleto e un altro
+  ha riprodotto l'esclusione di test storici tramite addopts.
+outcome: >-
+  Cache Python separata per ogni esecuzione e filtri addopts azzerati. Nel clone
+  Conda di Main i due file mirati e la suite di 18 pytest sono verdi. Promozione
+  provata su una repository temporanea. Revisione nella stessa sessione.
+  M0-A e M0-B aperti. Da verificare il run CI su PR. Aggiornamento remoto della
+  issue #2 bloccato dal connettore GitHub con HTTP 403.
+references:
+  - workflow/m0-prompt.yaml
+  - workflow/baseline.yaml
+  - scripts/baseline.py
+  - tests/test_baseline.py
+  - tests/test_factory.py

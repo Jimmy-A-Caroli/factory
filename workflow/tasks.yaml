@@ -17,6 +17,29 @@ task_template:
   memory_refs: []
   evidence: []
 tasks:
+  - id: m0-baseline
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+    milestone: M0
+    type: feature
+    state: review
+    stage: verify
+    acceptance:
+      - Prompt M0 con contesto, prove e gate del proprietario
+      - Baseline obbligatoria con test mirati e suite cumulativa
+      - Prova locale di promozione e rilevamento della regressione successiva
+    visual: false
+    effort:
+      estimate: 10
+      actual: 7
+      unit: minutes
+    memory_refs:
+      - memory/effort/m0-baseline.yaml
+    evidence:
+      - workflow/m0-prompt.yaml
+      - workflow/baseline.yaml
+      - tests/test_baseline.py
+      - tests/test_factory.py
+      - .github/workflows/baseline.yml
   - id: bootstrap
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/1
     milestone: M5
