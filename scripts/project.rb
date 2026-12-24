@@ -4,13 +4,15 @@ require 'yaml'
 require 'pathname'
 require 'open3'
 require 'tsort'
+require_relative 'contracts'
+include Contracts
 
 FACTORY = Pathname.new(__dir__).parent.realpath
 TEMPLATE = FACTORY / 'templates/project'
 
 def document(path)
   abort "File assente o collegamento simbolico: #{path}" unless path.file? && !path.symlink?
-  value = YAML.safe_load(path.read, aliases: false)
+  value = read_yaml(path.to_s)
   abort "Attesa una mappa YAML in #{path}" unless value.is_a?(Hash)
   value
 end
@@ -43,16 +45,32 @@ def index_by_id(plan, key)
   end
 end
 
+def check_variant(profile)
+  check_gates((FACTORY / 'workflow/gates.yaml').to_s)
+  abort 'project.yaml: version non supportata' unless profile['version'] == 1
+  extra = profile.keys - %w[version id destination repository board blueprint]
+  abort "project.yaml: campi non ammessi #{extra}" unless extra.empty?
+  variant = profile['blueprint']
+  abort 'project.yaml: blueprint assente' unless variant.is_a?(Hash)
+  extra = variant.keys - %w[rationale research_questions architecture_checks verification_checks required_gates]
+  abort "project.yaml: override non ammessi #{extra}" unless extra.empty?
+  # Older v1 profiles inherit the same gates. An explicit list is an assertion, never an override.
+  required = variant.fetch('required_gates', GATES.keys)
+  unless required.is_a?(Array) && required.all? { |id| id.is_a?(String) } && required.sort == GATES.keys.sort
+    abort "project.yaml: required_gates #{required.inspect}, attesi #{GATES.keys}"
+  end
+  required_text(variant, 'rationale')
+  texts(variant, 'research_questions', empty: true)
+  texts(variant, 'architecture_checks')
+  texts(variant, 'verification_checks')
+end
+
 def check_plan(dir, delivered)
   profile = document(dir / 'project.yaml')
   required_text(profile, 'id', 'destination')
   abort 'ID progetto non valido' unless profile['id'].match?(/\A[a-zA-Z0-9][a-zA-Z0-9_-]*\z/)
   abort 'Destinazione non valida' unless %w[local github-private].include?(profile['destination'])
-  variant = profile.fetch('blueprint')
-  required_text(variant, 'rationale')
-  texts(variant, 'research_questions', empty: true)
-  texts(variant, 'architecture_checks')
-  texts(variant, 'verification_checks')
+  check_variant(profile)
   brief = document(dir / 'brief.yaml')
   required_text(brief, 'audience', 'problem', 'first_scenario')
   texts(brief, 'success_criteria')
