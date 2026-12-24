@@ -1,0 +1,60 @@
+milestone: M0
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+approval: memory/decisions/0002-m0-a.yaml
+base: 4fe6ebb3bce8c2e559e544c76163fa4604c3ba6f
+revision: 970adcf35da36ba4a2c2cc2fe65339e146ce2b32
+clean_checkout: Clone Git senza modifiche, secondo ambiente m0 creato da Main, 74 test superati e stato Git pulito.
+environment:
+  git: 2.52.0
+  ruby: 2.6.10
+  conda: 26.11.0
+  pytest: 9.2.0
+  isolation: Copia Git dedicata e clone di Main per task. Isolamento OS da verificare in M5.
+commands:
+  - bash scripts/task-env.sh m0 create
+  - ruby scripts/validate.rb
+  - bash scripts/task-env.sh m0 run python scripts/baseline.py "$BASE_SHA"
+  - git diff --check 4fe6ebb
+assessment:
+  - id: M0.1
+    risk: Deriva degli schemi o dipendenza dalla rete
+    positive: Factory e metadati dei quattro worker con schemi 0.2.0 risolti offline
+    negative: Schema assente, alterato e versione incompatibile
+    outcome: passed
+    evidence: tests/test_m0_compatibility.py
+    results: 5 test superati
+    limit: Compatibilità di formato, esecuzione Warp esterna non verificata
+  - id: M0.2
+    risk: Riferimenti errati o percorsi senza controllo
+    positive: Grafo di 14 fasi con cicli di revisione e vie di uscita
+    negative: M999, task duplicato, criteri vuoti, ciclo, memoria esterna e bypass di Baseline
+    outcome: passed
+    evidence: tests/test_m0_references.py
+    results: 27 test superati
+    limit: Le condizioni di routing in linguaggio naturale richiedono review
+  - id: M0.3
+    risk: Indebolimento dei gate e perdita di regressioni
+    positive: Controlli aggiuntivi, profili v1 e test integrati su repository temporanea
+    negative: Rimozione e sostituzione dei sei gate, test saltati e regressione dopo promozione
+    outcome: passed
+    evidence: [tests/test_m0_variants.py, tests/test_baseline.py, tests/test_factory.py]
+    results: 24 prove di variante, 10 di Baseline e 8 di struttura. Suite cumulativa di 74 test superata.
+    limit: Il verde locale non certifica la PR
+  - id: M0.3-ci
+    risk: Differenza tra checkout locale e runner GitHub
+    positive: Richiedere run Baseline sulla revisione proposta
+    negative: Nessuna chiusura senza run verde verificabile
+    outcome: blocked
+    evidence: .github/workflows/baseline.yml
+    limit: Al momento della rilevazione locale manca il run della PR
+  - id: M0.4
+    risk: Stato GitHub non riconciliato
+    positive: Undici coppie ID, titolo e URL verificate su GitHub per M0–M10, nessun duplicato
+    negative: Accesso pubblico alla board non disponibile, scrittura sulla issue negata
+    outcome: blocked
+    evidence: [workflow/tasks.yaml, workflow/milestones.yaml, workflow/github.yaml]
+    limit: >-
+      Board da verificare in sessione autenticata. Conservare aperte le due voci residue della
+      issue #1 e il riferimento all'isolamento OS in #7. Il connettore ha restituito HTTP 403 sulla #2.
+privacy: Esaminato il diff pubblicabile per percorsi locali, credenziali e dati prodotto. Fixture sintetiche.
+approval_pending: M0-B

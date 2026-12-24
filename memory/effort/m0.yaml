@@ -1,0 +1,17 @@
+task_id: m0
+stage: verify
+estimated_minutes: 960
+actual_minutes: 8
+unit: minutes
+scope: >-
+  Stima minima di roadmap per due giornate da otto ore. Tempo osservato fino alla prima
+  verifica locale, esclusi approvazioni, pubblicazione, CI e revisione finale.
+cause: >-
+  Controlli del grafo e della compatibilità. Prima correzione troppo restrittiva
+  sulla revisione del mockup. Il ciclo preview deve poter tornare alla stessa fase.
+outcome: >-
+  Ripristinato il ciclo valido con percorso di uscita. Test mirati e cumulativi
+  superati in locale. Prove GitHub da completare.
+references:
+  - memory/runs/m0.yaml
+  - https://github.com/Jimmy-A-Caroli/factory/issues/2
