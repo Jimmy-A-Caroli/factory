@@ -2,8 +2,15 @@ milestone: M0
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
 approval: memory/decisions/0002-m0-a.yaml
 base: 4fe6ebb3bce8c2e559e544c76163fa4604c3ba6f
-revision: 970adcf35da36ba4a2c2cc2fe65339e146ce2b32
-clean_checkout: Clone Git senza modifiche, secondo ambiente m0 creato da Main, 74 test superati e stato Git pulito.
+revision: f33dffbe6e980ae7b17376d29e6a2b995136862c
+clean_checkout: Prima prova su 970adcf in un secondo clone Git e Conda, 74 test superati e stato Git pulito.
+review:
+  type: Revisione statica indipendente di 4fe6ebb..5d7813c, correzioni e test in sessione di sviluppo
+  findings:
+    - Ricercare le fixture per ID dopo il riordino dei task
+    - Respingere scorciatoie da intake a plan
+    - Rilevare filtri sulle classi, deselezioni silenziose e XPASS non rigorosi
+  results: Riprodotti i difetti e ripetuti tutti i test dopo la correzione.
 environment:
   git: 2.52.0
   ruby: 2.6.10
@@ -30,7 +37,7 @@ assessment:
     negative: M999, task duplicato, criteri vuoti, ciclo, memoria esterna e bypass di Baseline
     outcome: passed
     evidence: tests/test_m0_references.py
-    results: 27 test superati
+    results: 28 test superati
     limit: Le condizioni di routing in linguaggio naturale richiedono review
   - id: M0.3
     risk: Indebolimento dei gate e perdita di regressioni
@@ -38,7 +45,7 @@ assessment:
     negative: Rimozione e sostituzione dei sei gate, test saltati e regressione dopo promozione
     outcome: passed
     evidence: [tests/test_m0_variants.py, tests/test_baseline.py, tests/test_factory.py]
-    results: 24 prove di variante, 10 di Baseline e 8 di struttura. Suite cumulativa di 74 test superata.
+    results: 24 prove di variante, 13 di Baseline e 8 di struttura. Suite cumulativa di 78 test superata.
     limit: Il verde locale non certifica la PR
   - id: M0.3-ci
     risk: Differenza tra checkout locale e runner GitHub

@@ -197,7 +197,10 @@ bash scripts/task-env.sh esempio run python scripts/baseline.py "$BASE_SHA"
 
 Il [controllo](scripts/baseline.py) esegue ogni nuovo file da solo e poi
 l'intera suite sulla proposta. Rifiuta modifiche ai file già accettati in
-`tests/`, test mancanti per codice nuovo, suite vuote, skip e xfail.
+`tests/`, test mancanti per codice nuovo, suite vuote, skip, xfail e xpass.
+Il [controllo di raccolta](scripts/run_pytest.py) confronta i casi raccolti
+prima dei filtri con quelli superati e richiede prove per ogni file.
+La suite M0 comprende 78 casi dopo la revisione indipendente.
 I test verdi entrano nella Baseline di riferimento quando la revisione
 viene integrata. Un fallimento lascia intatta la base precedente.
 
