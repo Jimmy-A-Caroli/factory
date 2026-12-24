@@ -164,8 +164,10 @@ Codex verifica separatamente su GitHub visibilità, board e associazioni.
 
 Il [prompt M0](workflow/m0-prompt.yaml) definisce le prove per M0.1–M0.4.
 Il proprietario ha [approvato M0-A](memory/decisions/0002-m0-a.yaml).
-L’[assessment](memory/runs/m0.yaml) separa le prove locali dalle verifiche
-su GitHub ancora necessarie per M0-B. L’isolamento OS resta in M5.
+L’[assessment](memory/runs/m0.yaml) collega le prove locali al
+[run CI con 78 test superati](https://github.com/Jimmy-A-Caroli/factory/actions/runs/51655673946).
+La [PR #13](https://github.com/Jimmy-A-Caroli/factory/pull/13) attende la
+decisione M0-B del proprietario. L’isolamento OS resta in M5.
 
 La [matrice di compatibilità](workflow/compatibility.yaml) fissa la revisione
 Warp 0.2.0 e i digest degli [schemi MIT](vendor/warp/). Il validatore Ruby
