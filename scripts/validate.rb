@@ -51,7 +51,8 @@ stages.each do |name, stage|
 end
 
 # Explicit predecessors prevent shortcuts even when all stages remain reachable.
-{ 'provision' => %w[discovery], 'plan_review' => %w[plan], 'board' => %w[plan_review],
+{ 'provision' => %w[discovery], 'plan' => %w[provision plan_review],
+  'plan_review' => %w[plan], 'board' => %w[plan_review],
   'preview' => %w[design preview], 'implement' => %w[design preview baseline verify],
   'baseline' => %w[implement], 'verify' => %w[baseline] }.each do |target, required|
   actual = edges.select { |_, targets| targets.include?(target) }.keys

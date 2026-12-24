@@ -4,7 +4,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 
 
 def git(*args):
@@ -22,18 +21,13 @@ def is_test(path):
 def run_tests(label, targets):
     print(f"--- {label}", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
-        report = Path(tmp) / "results.xml"
         result = subprocess.run(
-            [sys.executable, "-X", f"pycache_prefix={tmp}/cache", "-m", "pytest",
-             "-q", "--strict-markers", "-o", "addopts=", "-o", "python_functions=test_*",
-             "-o", "xfail_strict=true", "--junitxml", str(report), *targets],
+            [sys.executable, "-X", f"pycache_prefix={tmp}/cache",
+             Path(__file__).with_name("run_pytest.py"), *targets],
             env={**os.environ, "PYTEST_ADDOPTS": "", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
         )
-        if result.returncode or not report.is_file():
+        if result.returncode:
             raise ValueError(f"{label} fallita o senza test")
-        cases = ET.parse(report).findall(".//testcase")
-        if not cases or any(case.find("skipped") is not None for case in cases):
-            raise ValueError(f"{label} incompleta, test saltati o xfail")
 
 
 def check(base):
@@ -66,5 +60,5 @@ if __name__ == "__main__":
         sys.exit("Uso: python scripts/baseline.py REVISIONE_BASE")
     try:
         check(sys.argv[1])
-    except (OSError, ValueError, subprocess.CalledProcessError, ET.ParseError) as error:
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         sys.exit(f"Baseline bloccata: {error}")

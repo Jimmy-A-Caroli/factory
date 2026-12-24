@@ -86,3 +86,28 @@ def test_empty_suite_is_not_green(repo):
     git(repo, "rm", "-q", "tests/test_old.py")
     git(repo, "commit", "-qm", "SETUP: fixture vuota")
     run(repo, False)
+
+
+def test_class_filter_cannot_hide_previous_test(repo):
+    (repo / "tests/test_class.py").write_text(
+        "class TestOld:\n    def test_value(self):\n        import app\n        assert not hasattr(app, 'bug')\n")
+    git(repo, "add", "tests/test_class.py")
+    git(repo, "commit", "-qm", "SETUP: prova classe")
+    (repo / "pytest.ini").write_text("[pytest]\npython_classes = Never\n")
+    (repo / "tests/test_new.py").write_text("def test_new(): pass\n")
+    (repo / "app.py").write_text("value = 1\nbug = True\n")
+    run(repo, False)
+
+
+def test_silent_deselection(repo):
+    (repo / "tests/test_new.py").write_text("def test_new(): pass\n")
+    (repo / "tests/conftest.py").write_text(
+        "def pytest_collection_modifyitems(items):\n"
+        "    items[:] = [item for item in items if item.name != 'test_old']\n")
+    run(repo, False)
+
+
+def test_non_strict_xpass(repo):
+    (repo / "tests/test_new.py").write_text(
+        "import pytest\n@pytest.mark.xfail(strict=False)\ndef test_new(): pass\n")
+    run(repo, False)
