@@ -2,8 +2,9 @@ milestone: M0
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
 approval: memory/decisions/0002-m0-a.yaml
 base: 4fe6ebb3bce8c2e559e544c76163fa4604c3ba6f
-revision: f33dffbe6e980ae7b17376d29e6a2b995136862c
-clean_checkout: Prima prova su 970adcf in un secondo clone Git e Conda, 74 test superati e stato Git pulito.
+revision: 3faf4c666568aa8bbec8a6a87615092a29e44e99
+pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/13
+clean_checkout: Secondo clone Git e Conda. Suite finale di 78 test superata con stato Git pulito.
 review:
   type: Revisione statica indipendente di 4fe6ebb..5d7813c, correzioni e test in sessione di sviluppo
   findings:
@@ -46,22 +47,30 @@ assessment:
     outcome: passed
     evidence: [tests/test_m0_variants.py, tests/test_baseline.py, tests/test_factory.py]
     results: 24 prove di variante, 13 di Baseline e 8 di struttura. Suite cumulativa di 78 test superata.
-    limit: Il verde locale non certifica la PR
+    limit: La pertinenza delle asserzioni richiede revisione
   - id: M0.3-ci
     risk: Differenza tra checkout locale e runner GitHub
-    positive: Richiedere run Baseline sulla revisione proposta
+    positive: Esecuzione Baseline della PR 13 su Ubuntu, con creazione di Main e clone per il job
     negative: Nessuna chiusura senza run verde verificabile
-    outcome: blocked
-    evidence: .github/workflows/baseline.yml
-    limit: Al momento della rilevazione locale manca il run della PR
+    outcome: passed
+    evidence: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51655673946
+    results: Cinque gruppi mirati superati e 78 test cumulativi verdi sul runner GitHub
+    limit: Il rapporto riguarda la revisione indicata. Verificare sempre lo stato dell'ultimo commit della PR.
   - id: M0.4
     risk: Stato GitHub non riconciliato
     positive: Undici coppie ID, titolo e URL verificate su GitHub per M0–M10, nessun duplicato
-    negative: Accesso pubblico alla board non disponibile, scrittura sulla issue negata
-    outcome: blocked
-    evidence: [workflow/tasks.yaml, workflow/milestones.yaml, workflow/github.yaml]
+    negative: Nessuna chiusura del bootstrap prima della verifica di isolamento OS
+    outcome: passed
+    evidence:
+      - https://github.com/users/Jimmy-A-Caroli/projects/1
+      - https://github.com/Jimmy-A-Caroli/factory/issues/1
+      - https://github.com/Jimmy-A-Caroli/factory/issues/2#issuecomment-8044467685
+      - https://github.com/Jimmy-A-Caroli/factory/issues/7
+    results: >-
+      Accertate 12 issue aperte con il filtro project:Jimmy-A-Caroli/1. Ogni cronologia
+      riporta aggiunta e variazione di stato. Checklist board della #1 aggiornata dopo la verifica.
     limit: >-
-      Board da verificare in sessione autenticata. Conservare aperte le due voci residue della
-      issue #1 e il riferimento all'isolamento OS in #7. Il connettore ha restituito HTTP 403 sulla #2.
+      La cronologia API conferma le transizioni, senza indicare il nome corrente della colonna.
+      Il bootstrap rimane bloccato dall'isolamento OS in #7.
 privacy: Esaminato il diff pubblicabile per percorsi locali, credenziali e dati prodotto. Fixture sintetiche.
 approval_pending: M0-B

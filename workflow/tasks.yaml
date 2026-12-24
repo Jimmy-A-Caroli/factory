@@ -21,7 +21,7 @@ tasks:
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
     milestone: M0
     type: context
-    state: blocked
+    state: review
     stage: verify
     acceptance:
       - Matrice di compatibilità e verifica degli schemi offline
@@ -29,7 +29,7 @@ tasks:
       - Gate comuni preservati e Baseline verde sulla PR
       - Board verificata e decisione M0-B registrata
     visual: false
-    effort: {estimate: 960, actual: 8, unit: minutes}
+    effort: {estimate: 960, actual: 14, unit: minutes}
     memory_refs:
       - memory/decisions/0002-m0-a.yaml
       - memory/effort/m0.yaml
@@ -39,7 +39,9 @@ tasks:
       - workflow/m0-prompt.yaml
       - https://github.com/Jimmy-A-Caroli/factory/issues/1
       - https://github.com/Jimmy-A-Caroli/factory/issues/7
-    resume: Verificare CI e board, aggiornare la issue e richiedere M0-B.
+      - https://github.com/Jimmy-A-Caroli/factory/pull/13
+      - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51655673946
+    resume: Verificare la revisione finale della PR e registrare la decisione M0-B del proprietario.
   - id: m0-baseline
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
     milestone: M0
