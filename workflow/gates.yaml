@@ -18,6 +18,12 @@ gates:
     kind: technical
     evidence: Piano verificato e profilo applicato
     outcomes: [passed, failed]
+  - id: baseline
+    stage: baseline
+    kind: technical
+    required_when: Ogni proposta di codice, inclusa ogni correzione successiva
+    evidence: Revisione base, revisione candidata, test nuovi e risultato della suite cumulativa
+    outcomes: [passed, failed, blocked]
   - id: verification
     stage: verify
     kind: technical

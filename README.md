@@ -120,7 +120,7 @@ prodotto un brief, l'architettura, le milestone e le issue. La modalità GitHub
 prevede repository e Project privati dedicati. La modalità locale usa il
 backlog YAML come board. Lo sviluppo richiede una conferma distinta.
 
-La [skill](skills/factory/SKILL.md) interpreta le 13 fasi del [blueprint](factory.yaml)
+La [skill](skills/factory/SKILL.md) interpreta le 14 fasi del [blueprint](factory.yaml)
 con i ruoli Foreman, Researcher, Task Worker e Reviewer. In Codex sono ruoli
 procedurali e `codex-local` indica il modello attivo. Per un runtime esterno
 configura modello e runner supportati. Le operazioni GitHub sono eseguite da
@@ -159,6 +159,57 @@ fonti e un controllo su valuta, varianti e freschezza dei prezzi. Il profilo
 estende i controlli del singolo progetto. I gate comuni restano attivi.
 Il comando `delivery` verifica le prove e il formato dei link locali.
 Codex verifica separatamente su GitHub visibilità, board e associazioni.
+
+## M0 e Baseline
+
+Il [prompt M0](workflow/m0-prompt.yaml) definisce le prove per M0.1–M0.4.
+Il proprietario ha [approvato M0-A](memory/decisions/0002-m0-a.yaml).
+L’[assessment](memory/runs/m0.yaml) collega le prove locali al
+[run CI con 78 test superati](https://github.com/Jimmy-A-Caroli/factory/actions/runs/51655673946).
+La [PR #13](https://github.com/Jimmy-A-Caroli/factory/pull/13) attende la
+decisione M0-B del proprietario. L’isolamento OS resta in M5.
+
+La [matrice di compatibilità](workflow/compatibility.yaml) fissa la revisione
+Warp 0.2.0 e i digest degli [schemi MIT](vendor/warp/). Il validatore Ruby
+verifica i digest, i riferimenti tra file e le regole del grafo locale.
+Baseline aggiunge la validazione JSON Schema offline della factory e dei
+metadati dei worker. Il profilo locale richiede un grafo piatto, raggiungibile
+e con un percorso di uscita per ogni fase. Le condizioni testuali restano
+oggetto di revisione. Queste prove non certificano un runtime remoto.
+
+Nel profilo v1 del prodotto si possono adattare le domande di ricerca e i
+controlli di architettura e verifica. Il campo `required_gates` elenca i sei
+gate ereditati. Se manca, restano tutti obbligatori. Le sostituzioni di
+gate o transizioni sono respinte da `scripts/project.rb check` e `delivery`.
+
+Ogni proposta di codice segue `implement → baseline → verify`. Aggiungi i
+pytest mirati in un nuovo file `tests/test_<task>.py`. Riproduci il difetto
+prima del fix o definisci il comportamento atteso della feature. Il Reviewer
+controlla la pertinenza delle asserzioni e le prove dei due passaggi.
+
+Da un checkout separato, prima di iniziare la modifica, fissa la revisione
+accettata e crea il clone Conda. Sostituisci `esempio` con l’ID del task.
+
+```bash
+BASE_SHA=$(git rev-parse HEAD)
+bash scripts/task-env.sh esempio create
+# Dopo la modifica, ripeti il controllo a ogni revisione
+bash scripts/task-env.sh esempio run python scripts/baseline.py "$BASE_SHA"
+```
+
+Il [controllo](scripts/baseline.py) esegue ogni nuovo file da solo e poi
+l'intera suite sulla proposta. Rifiuta modifiche ai file già accettati in
+`tests/`, test mancanti per codice nuovo, suite vuote, skip, xfail e xpass.
+Il [controllo di raccolta](scripts/run_pytest.py) confronta i casi raccolti
+prima dei filtri con quelli superati e richiede prove per ogni file.
+La suite M0 comprende 78 casi dopo la revisione indipendente.
+I test verdi entrano nella Baseline di riferimento quando la revisione
+viene integrata. Un fallimento lascia intatta la base precedente.
+
+Il [workflow CI](.github/workflows/baseline.yml) verifica le pull request
+rispetto alla loro base e i push su `main` rispetto alla revisione precedente.
+Per impedire merge con esito rosso serve il controllo obbligatorio nelle
+regole del ramo. Ogni prodotto mantiene la propria [Baseline](workflow/baseline.yaml).
 
 ## Ambiente di sviluppo
 

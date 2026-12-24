@@ -17,6 +17,54 @@ task_template:
   memory_refs: []
   evidence: []
 tasks:
+  - id: m0
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+    milestone: M0
+    type: context
+    state: review
+    stage: verify
+    acceptance:
+      - Matrice di compatibilità e verifica degli schemi offline
+      - Diagnostica dei riferimenti con file e identificativo
+      - Gate comuni preservati e Baseline verde sulla PR
+      - Board verificata e decisione M0-B registrata
+    visual: false
+    effort: {estimate: 960, actual: 14, unit: minutes}
+    memory_refs:
+      - memory/decisions/0002-m0-a.yaml
+      - memory/effort/m0.yaml
+      - memory/runs/m0.yaml
+    evidence:
+      - workflow/compatibility.yaml
+      - workflow/m0-prompt.yaml
+      - https://github.com/Jimmy-A-Caroli/factory/issues/1
+      - https://github.com/Jimmy-A-Caroli/factory/issues/7
+      - https://github.com/Jimmy-A-Caroli/factory/pull/13
+      - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51655673946
+    resume: Verificare la revisione finale della PR e registrare la decisione M0-B del proprietario.
+  - id: m0-baseline
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
+    milestone: M0
+    type: feature
+    state: review
+    stage: verify
+    acceptance:
+      - Prompt M0 con contesto, prove e gate del proprietario
+      - Baseline obbligatoria con test mirati e suite cumulativa
+      - Prova locale di promozione e rilevamento della regressione successiva
+    visual: false
+    effort:
+      estimate: 10
+      actual: 7
+      unit: minutes
+    memory_refs:
+      - memory/effort/m0-baseline.yaml
+    evidence:
+      - workflow/m0-prompt.yaml
+      - workflow/baseline.yaml
+      - tests/test_baseline.py
+      - tests/test_factory.py
+      - .github/workflows/baseline.yml
   - id: bootstrap
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/1
     milestone: M5

@@ -42,3 +42,7 @@ registrate nel sistema operativo.
   decisioni, risultati e riferimenti utili in memory/, senza dati sensibili.
 - Per bug, feature e hotfix usa i modelli in .github/ISSUE_TEMPLATE/.
 - Esegui le verifiche pertinenti prima del passaggio a Done.
+- Ogni proposta di codice passa da Baseline tra implement e verify. Segui
+  workflow/baseline.yaml. Aggiungi pytest mirati in nuovi file, conserva i test
+  accettati e ripeti la suite completa dopo ogni correzione. Con esito rosso
+  o prove mancanti ferma la consegna. L'integrazione promuove i test verdi.

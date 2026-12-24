@@ -4,6 +4,7 @@ destination: null
 repository: null
 board: null
 blueprint:
+  required_gates: [creation, development, visual, planning, baseline, verification]
   rationale: null
   research_questions: []
   architecture_checks: []

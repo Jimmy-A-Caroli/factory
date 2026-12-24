@@ -63,5 +63,6 @@ Verifica la conferma personale o l'evento di applicazione della label concordata
 da parte del proprietario. Per modifiche visive mostra il mockup in chat e
 attendi approvazione. Lavora in sandbox su un checkout separato del prodotto.
 Esegui lo script task-env.sh della factory dalla radice di quel checkout per
-clonare Main per Python. Riporta risultati, effort, riferimenti e blocchi nel
+clonare Main per Python. Applica workflow/baseline.yaml a ogni proposta di codice
+prima della verifica finale. Riporta risultati, effort, riferimenti e blocchi nel
 contesto privato. Mantieni l'interazione diretta e concisa.

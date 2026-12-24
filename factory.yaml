@@ -113,7 +113,17 @@ blueprint:
     implement:
       worker: task-worker
       prompt: Lavora su una copia dei sorgenti nella sandbox del task, con clone di Main per Python. Registra evidenze e sforzo.
-      to: verify
+      to: baseline
+    baseline:
+      worker: reviewer
+      prompt: Esegui workflow/baseline.yaml sulla proposta. Registra base, revisione, test mirati e suite completa.
+      to:
+        - stage: implement
+          when: Test mancanti, regressione o modifica dei test protetti.
+        - stage: handoff
+          when: Controllo impossibile. Registra blocked senza autorizzare consegna o promozione.
+        - stage: verify
+          when: Tutti i test richiesti sono verdi sulla stessa revisione.
     verify:
       worker: reviewer
       prompt: Confronta la modifica con i criteri dell'issue, il mockup applicabile e i controlli del profilo. Registra esiti e impedimenti.

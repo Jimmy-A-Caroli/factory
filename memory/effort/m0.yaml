@@ -1,0 +1,18 @@
+task_id: m0
+stage: verify
+estimated_minutes: 960
+actual_minutes: 14
+unit: minutes
+scope: >-
+  Stima minima di roadmap per due giornate da otto ore. Tempo di sessione fino al primo
+  run verde su GitHub, inclusa la revisione e l'attesa della CI. Non equivale a giorni persona.
+cause: >-
+  Controlli del grafo e della compatibilità. Prima correzione troppo restrittiva
+  sulla revisione del mockup. Il ciclo preview deve poter tornare alla stessa fase.
+outcome: >-
+  Ripristinato il ciclo valido con percorso di uscita. Dopo la revisione indipendente
+  sono stati corretti i filtri pytest, i riferimenti per ID e la protezione del piano.
+  Tutti i 78 casi passano in locale e in CI. Verificati gli eventi della board.
+references:
+  - memory/runs/m0.yaml
+  - https://github.com/Jimmy-A-Caroli/factory/issues/2

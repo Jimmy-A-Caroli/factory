@@ -20,10 +20,12 @@ plan:
   template: templates/project
   files: [project.yaml, brief.yaml, architecture.yaml, backlog.yaml]
   adaptation:
+    - Il profilo v1 eredita i gate comuni. required_gates li elenca per verifica. Non sostituire fasi o transizioni.
     - Personalizza research_questions, architecture_checks e verification_checks per il prodotto.
     - Usa research_questions per orientare la ricerca. Fai verificare ogni architecture_check prima della board e ogni verification_check prima della consegna di codice.
     - Registra nel profilo le motivazioni. Per cambi di flusso ulteriori descrivi la variante e concordala con il proprietario.
     - Conserva riservatezza, conferma di sviluppo, mockup visivo e isolamento in ogni variante.
+    - Prima dello sviluppo predisponi Baseline secondo workflow/baseline.yaml. Il piano descrive i test essenziali del prodotto, la loro implementazione richiede la conferma di sviluppo.
 github:
   board: Crea o riusa una vista Board privata del prodotto. Configura gli stati di workflow/github.yaml e auto-add limitato alle issue aperte del prodotto.
   milestones: Riconcilia per repository e ID di piano nel titolo. Registra URL e criteri di uscita.

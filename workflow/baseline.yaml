@@ -1,0 +1,32 @@
+version: 1
+stage: baseline
+gate: baseline
+owner: reviewer
+scope: Ogni proposta di codice nella factory e nei prodotti, anche dopo una correzione.
+changes: [bug, feature, hotfix, refactor, setup, update]
+suite:
+  root: tests
+  pattern: "test_*.py"
+  reference: Revisione Git accettata prima della proposta, fornita dal Foreman o dall'evento CI.
+  candidate: Aggiungere un nuovo file per ciascun gruppo di casi. Conservare intatti i test accettati.
+  runner: scripts/baseline.py
+  command: bash scripts/task-env.sh TASK_ID run python scripts/baseline.py BASE_SHA
+  initial: Se il riferimento non contiene test, avviare con una suite di contratti essenziali non vuota.
+  product: >-
+    Prima dello sviluppo predisporre nel prodotto una suite pytest propria e un esecutore equivalente.
+    Riutilizzare i criteri del profilo. Tenere separati i test dei prodotti e quelli della factory.
+    Finché mancano ambiente, riferimento Git o suite, registrare blocked.
+sequence:
+  - Per un bug riprodurre il difetto. Per una feature specificare il comportamento atteso e i limiti.
+  - Verificare che il test fallisca per la causa attesa prima della modifica, quando applicabile.
+  - Eseguire ogni nuovo file sulla proposta e poi tutti i test preesistenti e nuovi insieme.
+  - Verificare che i casi nuovi coprano i criteri della issue. Rifiutare test vacui o non pertinenti.
+outcomes:
+  passed: Passare a verify. Ripetere su ogni revisione e su ogni aggiornamento della base.
+  failed: Tornare a implement per regressioni, test mancanti, skip, xfail, suite vuota o test protetti alterati.
+  blocked: Fermarsi senza consegna per ambiente o revisione non disponibili.
+promotion: >-
+  Il verde rende i test candidati alla promozione. Dopo verifica e integrazione della revisione
+  approvata, Git include i file nella base del controllo successivo. Nessuna riscrittura automatica
+  del ramo principale. Una modifica dei test storici richiede una migrazione separata e approvata.
+evidence: [issue, base_sha, revision, candidate_tests, suite_result, review_type, outcome]

@@ -1,0 +1,12 @@
+id: M0-A
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-24T19:35:32Z"
+time_basis: Prima osservazione della conferma in questa sessione, UTC
+scope: >-
+  Open Factory Spec 0.2.0 e validatore locale per schemi, grafo, riferimenti, gate,
+  varianti e Baseline. Conservare la proposta Baseline locale.
+revision: 4fe6ebb3bce8c2e559e544c76163fa4604c3ba6f
+decision: approved
+evidence: Conferma esplicita del proprietario in chat per M0-A e il perimetro proposto.
+delivery: Commit e push su un ramo dedicato, pull request aperta senza merge.
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/2

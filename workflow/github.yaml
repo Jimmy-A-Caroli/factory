@@ -8,7 +8,7 @@ project:
   auto_add_filter: "is:issue is:open"
   planned_fields:
     Type: [Bug, Feature, Hotfix, Context]
-    Stage: [Intake, Research, Discovery, Provision, Plan, Plan Review, Board, Triage, Design, Preview, Implement, Verify, Handoff]
+    Stage: [Intake, Research, Discovery, Provision, Plan, Plan Review, Board, Triage, Design, Preview, Implement, Baseline, Verify, Handoff]
 planned_labels:
   - type:bug
   - type:feature
