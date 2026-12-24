@@ -1,20 +1,10 @@
-require 'yaml'
+# frozen_string_literal: true
+
 require 'digest'
+require_relative 'contracts'
+include Contracts
 
-def read_yaml(path)
-  document = Psych.parse_file(path)
-  visit = lambda do |node|
-    if node.is_a?(Psych::Nodes::Mapping)
-      keys = node.children.each_slice(2).map { |key, _| key.value }
-      raise "Chiavi duplicate in #{path}" unless keys.uniq == keys
-    end
-    Array(node.children).each { |child| visit.call(child) } if node.respond_to?(:children)
-  end
-  visit.call(document)
-  YAML.safe_load(File.read(path), aliases: false)
-end
-
-files = Dir.glob('{*.yaml,*.yml,workflow/*.yaml,memory/**/*.yaml,.github/ISSUE_TEMPLATE/*.yml,templates/project/*.yaml,skills/*/agents/*.yaml}')
+files = Dir.glob('{*.yaml,*.yml,workflow/*.yaml,memory/**/*.yaml,.github/ISSUE_TEMPLATE/*.yml,templates/**/*.yaml,.github/workflows/*.yml,skills/*/agents/*.yaml}')
 files.each { |path| read_yaml(path) }
 factory = read_yaml('factory.yaml')
 contract = 'workflow/compatibility.yaml'
@@ -29,55 +19,73 @@ end
 graph = factory.fetch('blueprint')
 stages = graph.fetch('stages')
 entry = graph.fetch('start').fetch('to')
-raise 'Ingresso assente' unless stages.key?(entry)
+abort "factory.yaml: ingresso #{entry}" unless entry == 'intake' && stages.key?(entry)
 workers = Dir.glob('workers/*/worker.md').to_h do |path|
   front = File.read(path).match(/\A---\n(.*?)\n---\n(.+)\z/m)
-  raise "Worker incompleto: #{path}" unless front && !front[2].strip.empty?
+  abort "Worker incompleto: #{path}" unless front && !front[2].strip.empty?
   [File.basename(File.dirname(path)), YAML.safe_load(front[1])]
 end
 foremen = workers.select { |_, data| data['workerRole'] == 'foreman' }
-raise 'Foreman incoerente' unless foremen.keys == [graph.fetch('worker')]
+abort "factory.yaml: foreman #{graph['worker']}" unless foremen.keys == [graph.fetch('worker')]
 factory.fetch('x-codex').values_at('entry', 'bootstrap').each do |path|
-  raise "Riferimento assente: #{path}" unless File.file?(path)
+  abort "factory.yaml: riferimento assente: #{path}" unless File.file?(path)
 end
 plan = read_yaml('workflow/bootstrap.yaml').fetch('plan')
 plan.fetch('files').each do |name|
-  raise "Modello assente: #{name}" unless File.file?(File.join(plan.fetch('template'), name))
+  abort "workflow/bootstrap.yaml: modello assente: #{name}" unless File.file?(File.join(plan.fetch('template'), name))
 end
+
+check_gates('workflow/gates.yaml')
+human = stages.flat_map { |stage, row| row.fetch('gates', {}).keys.map { |id| [id, stage] } }
+abort "factory.yaml: gate umani #{human.inspect}, richiesti #{HUMAN.keys}" unless human.sort == HUMAN.sort
+
 edges = {}
 stages.each do |name, stage|
-  raise "Prompt assente: #{name}" unless stage['prompt']
-  raise "Worker assente: #{name}" unless workers.key?(stage.fetch('worker'))
-  targets = Array(stage.fetch('to')).map { |edge| edge.is_a?(Hash) ? edge.fetch('stage') : edge }
-  targets.each { |target| raise "Destinazione sconosciuta #{target}" unless target == 'end' || stages.key?(target) }
+  abort "factory.yaml: prompt #{name}" unless present?(stage['prompt'])
+  abort "factory.yaml: #{name} worker #{stage['worker']}" unless workers.key?(stage['worker'])
+  targets = Array(stage['to']).map { |edge| edge.is_a?(Hash) ? edge['stage'] : edge }
+  targets.each do |target|
+    abort "factory.yaml: #{name} → #{target}" unless target == 'end' || stages.key?(target)
+  end
   edges[name] = targets
 end
-seen = []
-pending = [entry]
-until pending.empty?
-  current = pending.pop
-  next if seen.include?(current)
-  seen << current
-  pending.concat(edges.fetch(current, []))
+
+# Explicit predecessors prevent shortcuts even when all stages remain reachable.
+{ 'provision' => %w[discovery], 'plan_review' => %w[plan], 'board' => %w[plan_review],
+  'preview' => %w[design preview], 'implement' => %w[design preview baseline verify],
+  'baseline' => %w[implement], 'verify' => %w[baseline] }.each do |target, required|
+  actual = edges.select { |_, targets| targets.include?(target) }.keys
+  abort "factory.yaml: #{target} ingressi #{actual}, attesi #{required}" unless actual.sort == required.sort
 end
-raise 'Fine irraggiungibile' unless seen.include?('end')
-raise 'Fasi non raggiungibili' unless (stages.keys - seen).empty?
-can_finish = ['end']
-loop do
-  expanded = can_finish | edges.select { |_, targets| (targets & can_finish).any? }.keys
-  break if expanded == can_finish
-  can_finish = expanded
+{ 'implement' => %w[baseline], 'baseline' => %w[implement handoff verify],
+  'verify' => %w[implement handoff] }.each do |source, required|
+  abort "factory.yaml: #{source} uscite #{edges[source]}" unless edges[source]&.sort == required.sort
 end
-raise 'Fase senza percorso di uscita' unless (stages.keys - can_finish).empty?
-gates = read_yaml('workflow/gates.yaml').fetch('gates')
-gates.each do |gate|
-  raise "Fase gate sconosciuta #{gate['id']}" unless stages.key?(gate.fetch('stage'))
+abort 'factory.yaml: baseline worker' unless stages['baseline']['worker'] == 'reviewer'
+policy = read_yaml('workflow/baseline.yaml')
+%w[stage gate].each { |key| abort "workflow/baseline.yaml: #{key}" unless policy[key] == 'baseline' }
+
+def reachable(start, edges)
+  seen = []
+  pending = [start]
+  until pending.empty?
+    current = pending.pop
+    next if seen.include?(current)
+    seen << current
+    pending.concat(edges.fetch(current, []))
+  end
+  seen
 end
-human = gates.reject { |g| g['kind'] == 'technical' }.map { |g| [g['stage'], g['id']] }
-defined = stages.flat_map { |name, stage| stage.fetch('gates', {}).keys.map { |id| [name, id] } }
-raise 'Gate umani incoerenti' unless human.sort == defined.sort
-read_yaml('workflow/tasks.yaml').fetch('tasks').each do |task|
-  raise 'Fase task sconosciuta' unless stages.key?(task.fetch('stage'))
-  task.fetch('memory_refs').each { |ref| raise "Memoria assente #{ref}" unless File.file?(ref) }
-end
-puts "OK: #{files.size} file YAML, #{stages.size} fasi e riferimenti locali"
+
+unreachable = stages.keys - reachable(entry, edges)
+abort "factory.yaml: fasi irraggiungibili #{unreachable}" unless unreachable.empty?
+reverse = Hash.new { |hash, key| hash[key] = [] }
+edges.each { |from, targets| targets.each { |target| reverse[target] << from } }
+trapped = stages.keys - reachable('end', reverse)
+abort "factory.yaml: fasi senza uscita #{trapped}" unless trapped.empty?
+
+repo = read_yaml('workflow/github.yaml').fetch('repository')
+milestones = check_roadmap(repo)
+check_tasks(repo, milestones, stages)
+check_catalog(milestones)
+puts "OK: #{files.size} file YAML, #{stages.size} fasi, #{milestones.size} milestone e riferimenti locali"
