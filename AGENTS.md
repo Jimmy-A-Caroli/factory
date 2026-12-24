@@ -27,8 +27,14 @@ registrate nel sistema operativo.
   della destinazione. Distingui la conferma di creazione da quella di sviluppo.
 - Il Foreman coordina Researcher, Task Worker e Reviewer secondo factory.yaml.
   In Codex locale applica i ruoli in sequenza e dichiara il tipo di revisione.
-- Segui le convenzioni Git del README. Prima di ogni push crea un ulteriore
-  commit DOCS con il README aggiornato allo stato corrente.
+- Segui la [guida operativa](OPERATIONS.md) e [le regole Git](workflow/branching.yaml).
+  Parti da `dev`. Usa il ramo permanente `BUGFIX` per una correzione alla volta,
+  oppure `nome-feature-<numero-issue>` per una feature. Pubblica il ramo e collega
+  la PR alla issue. Integra in `dev` solo con tutti i controlli verdi.
+  Ritira solo i rami feature già integrati. Solo `dev` può entrare in `main`
+  dopo la verifica della revisione di rilascio e di tutti i gate applicabili.
+- Prima di ogni push crea un ulteriore commit DOCS con il README aggiornato.
+  Conserva le istruzioni tecniche nella guida operativa.
 - Usa workflow/tasks.yaml, workflow/milestones.yaml e workflow/gates.yaml.
 - Per richieste vaghe usa GrillMe quando disponibile. Registra le decisioni aperte.
 - Usa Superpowers per pianificazione, diagnosi e verifica quando pertinente.

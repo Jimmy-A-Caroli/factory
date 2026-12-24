@@ -1,5 +1,7 @@
 version: 1
 repository: Jimmy-A-Caroli/factory
+branching: workflow/branching.yaml
+guide: OPERATIONS.md
 project:
   title: Factory Development
   url: https://github.com/users/Jimmy-A-Caroli/projects/1

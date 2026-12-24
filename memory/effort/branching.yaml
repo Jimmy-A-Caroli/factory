@@ -1,0 +1,15 @@
+task_id: branching
+stage: verify
+estimated_minutes: 10
+actual_minutes: 5
+scope: Prima verifica locale della politica dei rami e trasferimento della guida, esclusa la CI remota.
+cause: >-
+  Il rilascio deve distinguere un run verde sul commit di dev proposto da un esito
+  obsoleto o relativo a un altro ramo.
+outcome: >-
+  Controlli su provenienza e destinazione, riferimento alla issue e SHA del run.
+  Prove locali con eventi sintetici. Le regole amministrative GitHub restano separate.
+references:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/14
+  - workflow/branching.yaml
+  - tests/test_branching.py

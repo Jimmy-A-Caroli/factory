@@ -27,6 +27,10 @@ plan:
     - Conserva riservatezza, conferma di sviluppo, mockup visivo e isolamento in ogni variante.
     - Prima dello sviluppo predisponi Baseline secondo workflow/baseline.yaml. Il piano descrive i test essenziali del prodotto, la loro implementazione richiede la conferma di sviluppo.
 github:
+  branching: >-
+    Per nuove repository, inizializzare main con il piano approvato. Creare dev da main e BUGFIX da dev.
+    Per repository esistenti verificare prima rami, regole e lavoro attivo. Applicare workflow/branching.yaml
+    ai successivi sviluppi senza riscrivere la storia.
   board: Crea o riusa una vista Board privata del prodotto. Configura gli stati di workflow/github.yaml e auto-add limitato alle issue aperte del prodotto.
   milestones: Riconcilia per repository e ID di piano nel titolo. Registra URL e criteri di uscita.
   issues: Riconcilia per repository e ID stabile nel corpo, includendo le issue chiuse. Registra milestone, criteri, dipendenze e URL.

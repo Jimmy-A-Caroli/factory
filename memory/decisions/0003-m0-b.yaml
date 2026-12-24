@@ -1,0 +1,20 @@
+id: M0-B
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-24T21:02:16Z"
+time_basis: Prima osservazione della conferma in chat, UTC
+scope: Matrice di compatibilità M0, validatore, varianti, Baseline, merge della PR 13 e chiusura della issue 2
+revision: add64940ca906edd43c8af98275519ea91bdbfab
+decision: approved
+evidence:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/2
+  - https://github.com/Jimmy-A-Caroli/factory/pull/13
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51656250765
+  - memory/runs/m0.yaml
+merge:
+  branch: main
+  revision: 611a949754a16008cdddfefae17e50f999f919f8
+  merged_at: "2026-12-24T21:02:51Z"
+  issue_closed_at: "2026-12-24T21:03:07Z"
+  verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51666498920
+  tests_passed: 78
+limits: L'approvazione riguarda solo M0. L'isolamento OS rimane in M5. M1 e M2 richiedono i rispettivi gate A.
