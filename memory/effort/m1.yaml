@@ -33,3 +33,15 @@ usage_estimate:
     in cache e in uscita, ciascuno moltiplicato per la tariffa della sua categoria e diviso
     per un milione. Non contare due volte gli input in cache. Altrimenti usare il consuntivo del piano.
   controls: [Passare solo riferimenti e delta, Riprendere dal checkpoint, Riassumere log verdi, Espandere solo errori]
+  forecast:
+    horizon: month
+    mix: {question: 40, discovery: 20, change_to_design: 20, resume_one_step: 10, review_with_fix: 10}
+    monthly_tokens:
+      1: [143800, 381200]
+      25: [3595000, 9530000]
+      250: [35950000, 95300000]
+    per_person_input: [119000, 301000]
+    per_person_output: [24800, 80200]
+    sensitivity: Sostituendo dieci domande con dieci revisioni con correzione si ottengono 199000–534100 token a persona.
+    analysis: docs/m1/README.md
+    limits: Stima sintetica. I contatori privati della sessione di sviluppo restano fuori dalla repository pubblica.
