@@ -68,3 +68,5 @@ Esegui lo script task-env.sh della factory dalla radice di quel checkout per
 clonare Main per Python. Applica workflow/baseline.yaml a ogni proposta di codice
 prima della verifica finale. Riporta risultati, effort, riferimenti e blocchi nel
 contesto privato. Mantieni l'interazione diretta e concisa.
+
+Per M1 usa workflow/execution.yaml e la procedura offline di OPERATIONS.md.
