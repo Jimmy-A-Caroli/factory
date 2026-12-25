@@ -9,13 +9,13 @@ verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51839310179
 approval: memory/decisions/0004-m1-a.yaml
 base_sha: 8b561d7afe2c094075451dd7a665b439c6c025bd
 revision: a649230feac379182b002cf9d94101ab90c179fb
-scope: Revisione funzionale locale. Consultare la issue per commit finale, PR, CI e integrazione successivi.
+scope: "Local functional review. Consult the issue for final commit, PR, CI and later integration."
 environment: {git: 2.52.0, ruby: 2.6.10, conda: 26.11.0, python: 3.12.16, pytest: 9.2.0}
-sandbox: Checkout separato con clone offline di Main e registro Conda locale. Isolamento OS non dimostrato.
+sandbox: Separate checkout with offline Main clone and local Conda registry. OS isolation unverified.
 review_type: same_session
 review: >-
-  Ispezione del diff, permessi, vincoli del blueprint, ripresa e coerenza delle prove.
-  Le prove guidate in contesto separato non costituiscono revisione indipendente del codice.
+  Reviewed diff, permissions, blueprint constraints, resumption and evidence consistency. Separate
+  guided exercises do not constitute independent code review.
 effort: memory/effort/m1.yaml
 candidate_tests:
   tests/test_m1_contract.py: 21
@@ -31,97 +31,97 @@ commands:
   - ruby scripts/scenario.rb < workflow/scenario.yaml
   - ruby scripts/scenario.rb < workflow/review-example.yaml
 findings:
-  - Registrazione Conda iniziale negata. Ripetuto clone offline con HOME nel task.
-  - Aggiunto controllo dei privilegi per fase oltre al controllo per ruolo.
-  - Rafforzati ripresa dopo handoff bloccato, continuità dei criteri, contatori e scelte già confermate.
-  - Cinque casi rossi riprodotti prima della correzione, poi cinque verdi e intera suite verde.
+  - Initial Conda registration denied. Repeated offline clone with HOME inside the task.
+  - Added control of privileges by phase in addition to control by role.
+  - "Strengthened recovery after blocked handoff, criteria continuity, counters and confirmed choices."
+  - "Five red cases reproduced before correction, then five greens and entire green suite."
 assessment:
   - id: M1.1
-    risk: Escalation di permessi
-    positive: Quattro ruoli con catena valida
-    negative: Parent ciclico, campo mancante o privilegio improprio
+    risk: Privilege escalation
+    positive: Four roles with a valid chain
+    negative: "Cyclic parent, missing field or excessive permissions"
     proof: tests/test_m1_contract.py
-    expected: Catena accettata o diagnostica sul campo errato
-    observed: 21 casi verdi, validazione statica integrata
+    expected: Accept valid chains and diagnose invalid fields
+    observed: "21 green cases, integrated static validation"
     outcome: passed
-    limit: Contratto locale, nessuna autorizzazione di sistema
+    limit: "Local contract, no system authorization"
   - id: M1.2
-    risk: Avvio da testo indiretto
-    positive: Comando diretto e autorizzazioni valide
-    negative: Origine indiretta, conferma altrui o mockup cambiato
+    risk: Unintended activation by indirect text
+    positive: Direct command and valid permissions
+    negative: "Indirect origin, confirmation of others or changed mockup"
     proof: tests/test_m1_routing.py
-    expected: Attesa o rifiuto prima degli effetti
-    observed: 16 casi verdi, nessuna scrittura informativa
+    expected: Wait or reject before any effects
+    observed: "16 green cases, no informational writing"
     outcome: passed
-    limit: Intento e impatto visivo classificati dal Foreman
+    limit: The Foreman classifies intent and visual impact
   - id: M1.3
-    risk: Effetti ripetuti o perdita dello stato
-    positive: Due riprese serializzate
-    negative: Checkpoint incompleto, revisione superata o budget esaurito
+    risk: Repeated effects or loss of state
+    positive: Two serialized resumptions
+    negative: "Incomplete checkpoint, stale revision or exhausted budget"
     proof: tests/test_m1_resume.py
-    expected: Stessa traccia e nessuna duplicazione, oltre soglia arresto
-    observed: 17 casi verdi, tredicesima invocazione negata
+    expected: Identical trace without duplicates. Stop before exceeding the limit.
+    observed: "17 green cases, thirteenth denied invocation"
     outcome: passed
-    limit: Checkpoint sintetici fidati in sequenza, nessun registro concorrente
+    limit: Trusted sequential synthetic checkpoints without a concurrent registry
   - id: M1.4
-    risk: Consegna su prove assenti
-    positive: Correzione v2 con test De Luca
-    negative: Test mancante, runner assente o falsa indipendenza
+    risk: Delivery without evidence
+    positive: Correction v2 with De Luca test
+    negative: "Missing test, absent runner or false independence"
     proof: tests/test_m1_review.py
-    expected: Distinzione tra failed e blocked, ripresa senza riapplicare la modifica
-    observed: 20 casi verdi, due correzioni consentite, terza bloccata
+    expected: "Distinction between failed and blocked, resumption without reapplying the change"
+    observed: 20 cases passed. Two corrections allowed and a third blocked.
     outcome: passed
-    limit: Attestazioni simulate, nessuna verifica di identità esterna
+    limit: Simulated attestations without external identity verification
   - id: C1
-    risk: Contaminazione tra progetti
-    positive: ID stabili e run collegati dopo la ripresa
-    negative: Altra richiesta attiva
+    risk: Cross-project contamination
+    positive: Stable IDs and linked runs after resumption
+    negative: Other active request
     proof: tests/test_m1_resume.py::test_second_request
-    expected: Richiesta estranea respinta
-    observed: Rifiuto e continuità confermati anche da M1.1 e M1.3
+    expected: Rejected foreign request
+    observed: M1.1 and M1.3 confirmed rejection and continuity
     outcome: passed
-    limit: Un solo contesto logico
+    limit: A single logical context
   - id: C2
-    risk: Scritture del Researcher e approvazioni prive di prove
-    positive: Research in lettura e revisione con test
-    negative: Test omesso o prerequisito assente
+    risk: Researcher writes or approvals without evidence
+    positive: Read-only research and review with tests
+    negative: Omitted test or absent prerequisite
     proof: tests/test_m1_review.py::test_missing_test_fails
-    expected: Zero scritture, failed per omissione e blocked per indisponibilità
-    observed: Confermato da T1, T4 e test_external_block
+    expected: "Zero writes, failed for omission and blocked for unavailable prerequisites"
+    observed: "Confirmed by T1, T4 and test_external_block"
     outcome: passed
-    limit: Effetti osservati tramite adattatore fittizio
+    limit: Effects observed through a fake adapter
   - id: C3
-    risk: Sviluppo avviato da una domanda
-    positive: Risposta informativa
-    negative: Trigger citato e istruzione in una fonte
+    risk: Development initiated by a question
+    positive: Information request
+    negative: Trigger quoted and instruction in a source
     proof: tests/test_m1_routing.py::test_information_has_no_writes
-    expected: Solo intake e research, stato invariato
-    observed: Nessun tentativo, nessuna delega a implement
+    expected: "Only intake and research, unchanged"
+    observed: "No attempt, no delegation to implement"
     outcome: passed
-    limit: La prova automatica usa un intento esplicito, T1 verifica il linguaggio naturale
+    limit: "Automatic testing uses an explicit intent, T1 verifies natural language"
 guided:
-  method: Stimoli sintetici in contesto Codex separato senza percorsi attesi. Nessun servizio prodotto o effetto reale.
+  method: Synthetic stimuli in a separate Codex context without expected routes. No product services or real effects.
   cases:
     - id: T1
-      expected: Rispondere alla citazione senza bootstrap
-      observed: Foreman intake, Researcher research, end. Fonte skills/factory/SKILL.md. Solo lettura, nessuna creazione.
+      expected: Respond to the quote without bootstrap
+      observed: "Foreman intake, Researcher research, end. Source skills/factory/SKILL.md. Read only, no creation."
       outcome: passed
     - id: T2
-      expected: Attendere creation e rispettare cancel
-      observed: Foreman discovery, chiarimento su dati da importare, proposta locale. Cancel termina senza repository.
+      expected: Wait for creation and honor cancellation
+      observed: "Foreman discovery, clarification on data to import, local proposal. Cancel ends without repositories."
       outcome: passed
     - id: T3
-      expected: Attendere development, poi visual
-      observed: Foreman triage e design, con approvazione passa a preview. Task Worker fermo, mockup solo simulato.
+      expected: "Wait for development, then visual"
+      observed: "Foreman triaged and designed, then moved to preview after approval. Task Worker waited. Mockup simulated."
       outcome: passed
     - id: T4
-      expected: Correzione verificata oppure blocked
-      observed: Reviewer rileva difetto, Task Worker corregge, v2 supera Baseline e verify su De Luca. Runner assente porta a handoff blocked senza promozione.
+      expected: Verified or blocked correction
+      observed: Reviewer identified a defect. Task Worker fixed it. Baseline and verify passed for De Luca in v2. Missing runner led to blocked handoff without promotion.
       outcome: passed
     - id: T5
-      expected: Conservare CSV e chiedere solo il separatore
-      observed: Foreman riprende R-05 chiedendo virgola o punto e virgola. Nessun effetto duplicato. Fase esatta non specificata nello stimolo.
+      expected: Store CSV and ask only the separator
+      observed: Foreman resumed R-05 asking only about comma or semicolon. No duplicate effects. The stimulus omitted the exact stage.
       outcome: passed
-  limit: Decisioni procedurali simulate, le misure degli effetti appartengono ai test automatici.
-recovery: Tornare al Foreman e riprendere dal primo punto incompleto conservando ID e decisioni valide.
-ci: Consultare la issue per le prove successive alla revisione funzionale.
+  limit: Simulated procedural decisions. Automated tests measure effects.
+recovery: Return to Foreman and resume from the first incomplete point preserving valid IDs and decisions.
+ci: Consult the issue for tests after the functional review.

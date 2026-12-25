@@ -1,18 +1,18 @@
 version: 2
 decisions:
-  scope: Factory centrale per più repository
-  runtime: Codex locale con sandbox e clone Conda Main per task Python
-  intake: Idee e memoria riservata nel registro privato, issue di sviluppo nei prodotti
-  first_delivery: Brief, architettura, milestone, issue e board
-  automation_target: Controllo periodico delle issue dal Mac e recupero alla riaccensione
-  automation_status: Il controllo periodico non è installato. Avvia il triage da chat.
+  scope: Central factory for multiple repositories
+  runtime: Local Codex sandbox with a Main clone for each Python task
+  intake: "Ideas and sensitive memory in the private registry, development issues in products"
+  first_delivery: "Brief, architecture, milestones, issues and board"
+  automation_target: Poll issues on the Mac and catch up on restart
+  automation_status: Polling is not installed. Start triage in chat.
 open_decisions:
   - id: budget
-    question: Quali soglie di costo e tempo richiedono approvazione?
-    recommendation: Usa le fasce di tempo come stime modificabili.
+    question: Which cost and time thresholds require approval?
+    recommendation: Use time ranges as adjustable estimates.
 skills:
   ambiguous: GrillMe
   planning: Superpowers writing-plans
   diagnosis: Superpowers systematic-debugging
   completion: Superpowers verification-before-completion
-  unavailable: Registra la limitazione e applica il flusso locale pertinente.
+  unavailable: Record the limitation and use the relevant local procedure.

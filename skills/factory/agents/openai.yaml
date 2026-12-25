@@ -1,4 +1,4 @@
 interface:
   display_name: "Factory"
-  short_description: "Da idea a repository, architettura e board"
-  default_prompt: "Usa $factory per definire e avviare un nuovo progetto dalla mia idea."
+  short_description: "From idea to repository, architecture and board"
+  default_prompt: "Use $factory to define and start a new project from my idea."

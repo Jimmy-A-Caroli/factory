@@ -2,18 +2,18 @@ task_id: m1
 stage: verify
 estimated_minutes: 1440
 actual_minutes: 11
-scope: Dal primo riscontro di M1-A alla verifica funzionale locale, esclusi dossier, CI e tempi successivi.
+scope: "From observing M1-A through local functional verification, excluding reporting, CI and later steps."
 roadmap_person_days: [3, 5]
-cause: Verifica di permessi, autorizzazioni e continuità con revisione locale e prove guidate.
-outcome: 174 test superati inclusi 74 nuovi. Cinque casi di regressione aggiunti in review.
+cause: "Checked permissions, approvals and continuity with local review and guided exercises."
+outcome: 174 tests passed including 74 new ones. Five regression cases added in review.
 references:
   - memory/runs/m1.yaml
   - https://github.com/Jimmy-A-Caroli/factory/issues/3
 usage_estimate:
-  scope: Una richiesta sintetica M1 in contesto minimo. Esclude sviluppo della factory, contesto fisso e ritrasmissioni.
+  scope: "A synthetic M1 request in a minimum context. Excludes factory development, fixed context and retransmission."
   method: >-
-    Stima di pianificazione per invocazione con estratti mirati. Sommare gli intervalli di input
-    e output di ciascun ruolo moltiplicati per le invocazioni osservate. Nessuna chiamata AI nella CLI Ruby.
+    Multiply each role’s input and output ranges by its observed calls and sum the results. The Ruby CLI
+    makes no AI calls.
   unit: tokens
   assumptions_per_call:
     foreman: {input: [300, 700], output: [60, 180]}
@@ -29,10 +29,9 @@ usage_estimate:
   credits: null
   actual_tokens: null
   conversion: >-
-    Solo se il piano pubblica tariffe per milione, sommare per modello i token in ingresso,
-    in cache e in uscita, ciascuno moltiplicato per la tariffa della sua categoria e diviso
-    per un milione. Non contare due volte gli input in cache. Altrimenti usare il consuntivo del piano.
-  controls: [Passare solo riferimenti e delta, Riprendere dal checkpoint, Riassumere log verdi, Espandere solo errori]
+    Multiply fresh input, cached input and output by their respective model rates per million, sum and
+    divide by one million. Count cached input once. Otherwise use reported plan usage.
+  controls: [Pass only references and delta, Resume from checkpoint, Summarize successful logs, Expand only errors]
   forecast:
     horizon: month
     mix: {question: 40, discovery: 20, change_to_design: 20, resume_one_step: 10, review_with_fix: 10}
@@ -42,6 +41,6 @@ usage_estimate:
       250: [35950000, 95300000]
     per_person_input: [119000, 301000]
     per_person_output: [24800, 80200]
-    sensitivity: Sostituendo dieci domande con dieci revisioni con correzione si ottengono 199000–534100 token a persona.
+    sensitivity: "Replacing ten questions with ten reviews requiring fixes yields 199,000–534,100 tokens per person."
     analysis: docs/m1/README.md
-    limits: Stima sintetica. I contatori privati della sessione di sviluppo restano fuori dalla repository pubblica.
+    limits: Synthetic estimate. Private development counters stay outside the public repository.

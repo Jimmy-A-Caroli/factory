@@ -1,0 +1,15 @@
+task_id: english-workflow
+stage: verify
+estimated_minutes: 30
+actual_minutes: 22
+scope: Initial translation, source review and local verification for issue 20. Excludes remote CI and pending approvals.
+cause: Repeated context and release work fall outside the minimal role estimates.
+outcome: >-
+  Report aggregate counters locally and publish only scenarios. Seven candidate tests and
+  185 full-suite tests passed against a6349e9. Same-session review without independent sign-off.
+  Preserve protected test text and presentation assets until separately approved.
+references:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/20
+  - docs/token-efficiency.md
+  - workflow/usage.yaml
+  - tests/test_usage.py

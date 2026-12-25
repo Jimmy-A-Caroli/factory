@@ -33,8 +33,8 @@ def main(files):
         return status
     absent = {Path(file).resolve() for file in files} - audit.files
     if absent or not audit.collected or audit.passed != audit.collected:
-        print("File senza prove:", sorted(map(str, absent)))
-        print("Test omessi o non verdi:", sorted(audit.collected - audit.passed))
+        print("Files without tests:", sorted(map(str, absent)))
+        print("Omitted or unsuccessful tests:", sorted(audit.collected - audit.passed))
         return 1
     return 0
 

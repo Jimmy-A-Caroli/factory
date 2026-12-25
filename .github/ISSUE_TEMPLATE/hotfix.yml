@@ -1,22 +1,22 @@
 name: "hotfix"
-description: "Richiesta hotfix per la factory"
+description: "Factory request for hotfix"
 title: "[hotfix] "
 body:
   - type: textarea
     id: context
     attributes:
-      label: Contesto
-      description: Descrivi il problema e i riferimenti.
+      label: Context
+      description: Describe the problem and provide references.
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
-      label: Criteri di accettazione
+      label: Acceptance criteria
     validations:
       required: true
   - type: textarea
     id: impact
     attributes:
-      label: Impatto e verifica
-      description: Indica impatto visivo, milestone e modalità di verifica.
+      label: Impact and verification
+      description: Specify visual impact, milestone and verification steps.

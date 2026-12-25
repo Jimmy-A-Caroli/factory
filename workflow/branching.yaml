@@ -7,17 +7,16 @@ bugfix:
   issue_required: true
   max_active: 1
   sync: >-
-    Prima di ogni correzione recuperare origin/dev, verificare che il fix precedente
-    sia integrato e avanzare BUGFIX fino a dev. In caso di divergenza riconciliare
-    i commit senza reset o push forzati. Rieseguire i controlli sulla versione aggiornata.
+    Fetch origin/dev before each fix. Verify integration of the previous fix and advance BUGFIX to dev.
+    Reconcile divergence without resets or force pushes. Rerun checks on the updated revision.
   merge_method: merge
   delete_after_merge: false
 feature:
   base: dev
   target: dev
-  name: nome-feature-issue-number
+  name: feature-name-issue-number
   pattern: '\A[a-z0-9]+(?:-[a-z0-9]+)*-([1-9][0-9]*)\z'
-  example: flusso-rami-14
+  example: branch-policy-14
   publish: true
   tracking: [issue, branch, pull_request, revision, checks]
   delete_after_merge: true
@@ -27,16 +26,16 @@ integration:
   direct_push: false
   required: [issue, development, baseline, verification, review]
   visual_when_applicable: true
-  after_merge: Eseguire nuovamente Baseline sul commit integrato in dev.
+  after_merge: Rerun Baseline on the integrated dev commit.
 release:
   source: dev
   target: main
   direct_push: false
   required: [dev_ci, baseline, verification, review, applicable_approvals]
-  evidence: Richiedere il run Baseline del push su dev per lo stesso SHA della PR di rilascio.
+  evidence: Request the Baseline run of the push on dev for the same release PR SHA.
   merge_method: merge
-  on_failure: Bloccare il rilascio e ripetere il flusso attraverso dev.
+  on_failure: Block the release and repeat the flow through dev.
 commits:
   codes: [BUGFIX, FEATURE, SETUP, DOCS, UPDATE]
-  pre_push: Commit DOCS separato e finale con aggiornamento effettivo del README.
+  pre_push: Final separate DOCS commit with a real README update.
   guide: OPERATIONS.md

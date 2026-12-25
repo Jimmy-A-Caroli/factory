@@ -18,7 +18,7 @@ module Contracts
       if node.is_a?(Psych::Nodes::Mapping)
         keys = node.children.each_slice(2).map { |key, _| key.value }
         duplicate = keys.group_by(&:itself).find { |_, entries| entries.size > 1 }
-        abort "#{path}: chiave duplicata #{duplicate.first}" if duplicate
+        abort "#{path}: duplicate key #{duplicate.first}" if duplicate
       end
       Array(node.children).each { |child| visit.call(child) } if node.respond_to?(:children)
     end
@@ -33,11 +33,11 @@ module Contracts
   end
 
   def index(rows, file, field)
-    abort "#{file}: #{field} assente" unless rows.is_a?(Array) && !rows.empty?
+    abort "#{file}: #{field} missing" unless rows.is_a?(Array) && !rows.empty?
     rows.each_with_object({}) do |row, result|
       id = row['id'] if row.is_a?(Hash)
-      abort "#{file}: #{field} id mancante" unless present?(id)
-      abort "#{file}: #{field} id duplicato #{id}" if result.key?(id)
+      abort "#{file}: #{field} missing id" unless present?(id)
+      abort "#{file}: #{field} duplicate id #{id}" if result.key?(id)
       result[id] = row
     end
   end
@@ -52,13 +52,13 @@ module Contracts
     GATES.each do |id, stage|
       gate = gates[id]
       valid = gate && gate['stage'] == stage && (gate['kind'] == 'technical') == TECHNICAL.key?(id)
-      abort "#{path}: gate #{id} richiesto in #{stage}" unless valid
+      abort "#{path}: gate #{id} required at #{stage}" unless valid
       expected = HUMAN.key?(id) ? %w[approved revise cancel] : %w[passed failed]
       expected << 'blocked' if %w[baseline verification].include?(id)
       abort "#{path}: #{id} outcomes" unless gate['outcomes'].is_a?(Array) && gate['outcomes'].sort == expected.sort
     end
     extra = gates.keys - GATES.keys
-    abort "#{path}: gate sconosciuti #{extra.join(', ')}" unless extra.empty?
+    abort "#{path}: unknown gates #{extra.join(', ')}" unless extra.empty?
   end
 
   def issue_url?(url, repo)
@@ -96,7 +96,7 @@ module Contracts
     TSort.tsort(milestones.keys.method(:each), lambda { |id, &block| milestones[id]['depends_on'].each(&block) })
     milestones
   rescue TSort::Cyclic => error
-    abort "#{PLAN}: ciclo #{error.message}"
+    abort "#{PLAN}: cycle #{error.message}"
   end
 
   def check_tasks(repo, milestones, stages)
@@ -112,7 +112,7 @@ module Contracts
       task['memory_refs'].each do |ref|
         unless present?(ref) && ref.start_with?('memory/') && File.file?(ref) &&
                File.realpath(ref).start_with?(File.realpath('.') + '/memory/')
-          abort "#{TASKS}: #{id} memoria #{ref}"
+          abort "#{TASKS}: #{id} memory #{ref}"
         end
       end
     end
@@ -125,7 +125,7 @@ module Contracts
     index(doc['profiles'], CATALOG, 'profiles').each do |id, profile|
       criteria(profile, 'modules', CATALOG)
       missing = profile['modules'] - families.keys
-      abort "#{CATALOG}: #{id} moduli #{missing.join(', ')}" unless missing.empty?
+      abort "#{CATALOG}: #{id} modules #{missing.join(', ')}" unless missing.empty?
     end
   end
 end

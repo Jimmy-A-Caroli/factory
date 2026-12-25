@@ -25,11 +25,11 @@ tasks:
     stage: verify
     branch: flusso-rami-14
     target: dev
-    scope: Convenzioni e controlli preliminari del flusso Git. Il gate M7-A resta separato.
+    scope: Git workflow conventions and preliminary checks. M7-A remains separate.
     acceptance:
-      - Stato M0 coerente con GitHub e relativo registro di approvazione
-      - Guida raggiungibile da AGENT.md e AGENTS.md
-      - Protezione del percorso dei rami nelle verifiche CI
+      - M0 state consistent with GitHub and approval record
+      - Guide linked from AGENT.md and AGENTS.md
+      - Enforce branch routing in CI
     visual: false
     effort: {estimate: 10, actual: 5, unit: minutes}
     memory_refs: [memory/effort/branching.yaml]
@@ -41,10 +41,10 @@ tasks:
     state: done
     stage: handoff
     acceptance:
-      - Matrice di compatibilità e verifica degli schemi offline
-      - Diagnostica dei riferimenti con file e identificativo
-      - Gate comuni preservati e Baseline verde sulla PR
-      - Board verificata e decisione M0-B registrata
+      - Compatibility matrix and offline schema checks
+      - Reference diagnostics include file and identifier
+      - Shared gates preserved and PR Baseline passing
+      - Board verified and M0-B recorded
     visual: false
     effort: {estimate: 960, actual: 14, unit: minutes}
     memory_refs:
@@ -67,9 +67,9 @@ tasks:
     state: done
     stage: handoff
     acceptance:
-      - Prompt M0 con contesto, prove e gate del proprietario
-      - Baseline obbligatoria con test mirati e suite cumulativa
-      - Prova locale di promozione e rilevamento della regressione successiva
+      - "M0 prompt with context, evidence and owner gates"
+      - Mandatory Baseline with targeted and cumulative tests
+      - Local test promotion and subsequent regression detection
     visual: false
     effort:
       estimate: 10
@@ -92,9 +92,9 @@ tasks:
     state: blocked
     stage: verify
     acceptance:
-      - Blueprint e file operativi presenti
-      - Board GitHub collegata
-      - Runtime standalone con isolamento OS da definire
+      - Blueprint and operational files present
+      - GitHub board linked
+      - Standalone runtime with OS isolation still to be defined
     visual: false
     effort:
       estimate: null
@@ -114,7 +114,7 @@ tasks:
     stage: handoff
     branch: coordinamento-worker-3
     target: dev
-    acceptance: [Identità e continuità, Permessi e revisione, Nessuno sviluppo informativo]
+    acceptance: [Identity and continuity, Permissions and review, No development from informational requests]
     visual: false
     effort: {estimate: 1440, actual: 11, unit: minutes}
     memory_refs: [memory/decisions/0004-m1-a.yaml, memory/decisions/0005-m1-b.yaml, memory/effort/m1.yaml, memory/runs/m1.yaml]
