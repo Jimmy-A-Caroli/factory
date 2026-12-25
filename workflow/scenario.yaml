@@ -1,0 +1,9 @@
+project_id: idea-books
+request_id: R-05
+revision: demo-v1
+objective: Catalogo locale
+stimulus: "@Factory voglio un catalogo locale di libri."
+origin: direct
+intent: idea
+visual: false
+decisions: []

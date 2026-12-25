@@ -14,7 +14,10 @@ tracciabili su GitHub.
 
 **M0 completata.** La prima versione include i controlli di compatibilità
 con [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
-I prossimi obiettivi sono il coordinamento degli agenti e il registro privato
-dei progetti.
+
+**M1 completata.** La simulazione locale verifica i passaggi tra quattro ruoli,
+le autorizzazioni e la ripresa di una richiesta interrotta.
+
+[Presentazione PDF](docs/m1/factory.pdf) · [Utilizzo e stime di capacità](docs/m1/README.md) · [Prove di M1](memory/runs/m1.yaml)
 
 [Roadmap](workflow/milestones.yaml) · [Board GitHub](https://github.com/users/Jimmy-A-Caroli/projects/1) · [Guida operativa](OPERATIONS.md)

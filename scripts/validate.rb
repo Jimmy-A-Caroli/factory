@@ -89,4 +89,12 @@ repo = read_yaml('workflow/github.yaml').fetch('repository')
 milestones = check_roadmap(repo)
 check_tasks(repo, milestones, stages)
 check_catalog(milestones)
+
+
+require_relative 'execution'
+begin
+  Execution.new
+rescue ArgumentError => e
+  abort e.message
+end
 puts "OK: #{files.size} file YAML, #{stages.size} fasi, #{milestones.size} milestone e riferimenti locali"

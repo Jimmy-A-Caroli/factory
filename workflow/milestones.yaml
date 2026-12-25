@@ -172,8 +172,9 @@ milestones:
     Bloccare la modifica incompatibile e ripristinare l’ultima versione approvata del blueprint e dei
     suoi schemi.
 - id: M1
-  status: Backlog
-  next_gate: M1-A
+  status: Done
+  design: workflow/m1-prompt.yaml
+  assessment: memory/runs/m1.yaml
   title: Coordinare Foreman, Researcher, Task Worker e Reviewer
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/3
   priority: P0

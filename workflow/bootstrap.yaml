@@ -14,7 +14,8 @@ destinations:
 privacy:
   registry: Registro privato separato. Usa quello scelto dall'utente, conserva in locale i riferimenti in attesa della sua disponibilità.
   public_factory: Solo regole ed esempi generici. Nessun dato, URL o record di prodotti riservati.
-  checkpoint: [project_id, target, phase, completed, pending, evidence, approval_scope]
+  checkpoint: [project_id, request_id, run_id, parent_run, target, phase, objective, revision, completed, pending, evidence, approval_scope, decisions, counts, effects, cause]
+  simulation: workflow/execution.yaml
 plan:
   directory: .factory
   template: templates/project
