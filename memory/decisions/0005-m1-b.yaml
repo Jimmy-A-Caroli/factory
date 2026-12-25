@@ -1,0 +1,25 @@
+id: M1-B
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-25T20:05:59Z"
+time_basis: Prima osservazione UTC della conferma in chat
+decision: approved
+scope: Accettazione M1.1–M1.4 e C1–C3, chiusura issue 3, aggiornamento board e rilascio da dev a main a controlli verdi
+revision: 8b21f3b345a017e1d85f3479c6a437ba7ec3eb1b
+reason: Superamento di tutti i test e criteri previsti sulla revisione integrata.
+tests_passed: 174
+evidence:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/3
+  - https://github.com/Jimmy-A-Caroli/factory/issues/3#issuecomment-8075098224
+  - https://github.com/Jimmy-A-Caroli/factory/pull/17
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51838996998
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51839310179
+  - memory/runs/m1.yaml
+visual:
+  decision: approved
+  actor: Jimmy-A-Caroli
+  timestamp: "2026-12-25T20:08:18Z"
+  scope: Pubblicazione delle tre tavole mostrate in chat
+  evidence: Conferma personale sul mockup in chat
+  deck: docs/m1/factory.pdf
+  pages: [docs/m1/01.png, docs/m1/02.png, docs/m1/03.png]
+limits: I commit successivi registrano la decisione e aggiungono analisi, presentazione e test di coerenza. Nessun avvio di M2 o M3.

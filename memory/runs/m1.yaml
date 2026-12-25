@@ -1,8 +1,11 @@
 milestone: M1
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/3
 gate: M1-B
-status: Review
-decision: pending
+status: Done
+decision: approved
+acceptance: memory/decisions/0005-m1-b.yaml
+integrated_sha: 8b21f3b345a017e1d85f3479c6a437ba7ec3eb1b
+verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51839310179
 approval: memory/decisions/0004-m1-a.yaml
 base_sha: 8b561d7afe2c094075451dd7a665b439c6c025bd
 revision: a649230feac379182b002cf9d94101ab90c179fb
