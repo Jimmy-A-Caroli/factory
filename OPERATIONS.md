@@ -354,3 +354,55 @@ del Mac restano da attivare. Verifica la struttura con `ruby scripts/validate.rb
 La board usa gli stati Backlog, Ready, In Progress, Review, Done e Blocked.
 La [issue #1](https://github.com/Jimmy-A-Caroli/factory/issues/1) resta aperta per
 l'isolamento del sistema operativo in [M5](https://github.com/Jimmy-A-Caroli/factory/issues/7).
+
+## Coordinamento locale M1
+
+Il Foreman classifica lo stimolo diretto secondo la skill e applica il profilo.
+Usa GrillMe per l'ambiguità o chiedi il dato decisivo in chat. Per una nuova
+idea assegna un ID provvisorio stabile prima di creare risorse. Conserva lo stesso
+ID nell'eventuale adozione. Usa un request_id per richiesta e una catena di run
+univoci al suo interno. Consegna al ruolo solo obiettivo, revisione, criteri,
+riferimenti e input indispensabili. Nessun ruolo amplia da sé i propri permessi.
+
+Il contratto [execution.yaml](workflow/execution.yaml) descrive le deleghe.
+Esegui dalla radice con dati sintetici e classificazione già effettuata.
+
+```sh
+ruby scripts/validate.rb
+ruby scripts/scenario.rb < workflow/scenario.yaml
+ruby scripts/scenario.rb < workflow/review-example.yaml
+```
+
+La CLI offline accetta un singolo YAML o JSON su stdin e produce JSON su stdout.
+Un input incoerente termina con codice diverso da zero. Per un input valido leggi
+sempre outcome, cause, pending, responsible, runs, counts, attempts e reviews.
+Un risultato passed è una prova sintetica. Nessun esito autorizza la pubblicazione.
+I test con strumenti fittizi controllano gli effetti inclusi in questo modello.
+La CLI non esegue azioni sui prodotti, non autentica persone e non isola processi.
+
+- Imposta origin a direct solo per richieste dirette. Classifica intent come
+  question, idea, change o ambiguous. Una citazione resta testo. Il Foreman
+  restituisce la risposta del Researcher senza scritture. Per change indica
+  visual e, per il solo triage, triage_only. Per visual associa il medesimo
+  riferimento mockup alla decisione e alla richiesta.
+- Registra le decisioni come nell'esempio di review, con scope creation,
+  development o visual. Verifica prima autore, evidenza, obiettivo e revisione
+  reali. Un esempio con actor owner è solo una fixture. Il piano sintetico
+  assume plan_review positivo. In una procedura reale verifica il piano.
+- Per interrompere usa pause_after con una fase prima di quella pendente.
+  Invia il checkpoint restituito nella stessa richiesta in un nuovo processo,
+  togli pause_after e fornisci le sole decisioni o scelte mancanti. Per esempio
+  usa required_choices con format e separator, e choices con format CSV.
+  Conserva i pacchetti reviews delle prove precedenti. Riparti sempre
+  dall'ultimo checkpoint fidato. Riconcilia manualmente le revisioni cambiate.
+  Non usare queste fixture come registro durevole o concorrente.
+- Per ogni candidata il Reviewer riceve obiettivo, criteri, base, artefatti,
+  revisione e prove. Distingue failed da blocked. Il Foreman trasmette i
+  rilievi al Task Worker. Richiedi una prova esterna separata sulla stessa
+  candidata prima di dichiarare independent. Altrimenti usa same_session.
+- Ogni nuova attività di fase consuma un'invocazione del ruolo. Il replay
+  del prefisso non addebita di nuovo le attività. I limiti sintetici sono
+  12 Foreman, 2 Researcher, 3 Task Worker e 6 Reviewer, con due ritorni
+  correttivi tecnici. Le [stime di consumo](memory/effort/m1.yaml)
+  sono indicative. Per ridurre i costi invia solo i delta, riassumi i log
+  verdi e conserva la Baseline completa a ogni revisione.

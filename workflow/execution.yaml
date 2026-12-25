@@ -1,0 +1,111 @@
+version: 1
+unit: invocations
+limits: {foreman: 12, researcher: 2, task-worker: 3, reviewer: 6}
+corrections: 2
+permissions:
+  intake: []
+  research: [read]
+  discovery: [read]
+  provision: [simulate_create]
+  plan: [write_plan]
+  plan_review: [read]
+  board: [simulate_board]
+  triage: [read]
+  design: [read]
+  preview: [show_mockup]
+  implement: [write_task, test]
+  baseline: [test]
+  verify: [read, test]
+  handoff: [read]
+# Synthetic envelopes only. The scenario runner checks gates before dispatch.
+examples:
+  - project_id: "demo"
+    request_id: "R1"
+    run_id: "r1"
+    parent_run: null
+    role: "foreman"
+    stage: "intake"
+    intent: "change"
+    objective: "Filtro autore"
+    revision: "demo-v1"
+    input: "stimolo"
+    output: "intento"
+    references: ["demo/brief"]
+    permissions: []
+    max_cost: 12
+    unit: "invocations"
+  - project_id: "demo"
+    request_id: "R1"
+    run_id: "r2"
+    parent_run: "r1"
+    role: "researcher"
+    stage: "research"
+    intent: "change"
+    objective: "Filtro autore"
+    revision: "demo-v1"
+    input: "domanda tecnica"
+    output: "fonti"
+    references: ["demo/brief"]
+    permissions: ["read"]
+    max_cost: 2
+    unit: "invocations"
+  - project_id: "demo"
+    request_id: "R1"
+    run_id: "r3"
+    parent_run: "r2"
+    role: "foreman"
+    stage: "triage"
+    intent: "change"
+    objective: "Filtro autore"
+    revision: "demo-v1"
+    input: "fonti"
+    output: "impatto"
+    references: ["demo/brief"]
+    permissions: ["read"]
+    max_cost: 12
+    unit: "invocations"
+  - project_id: "demo"
+    request_id: "R1"
+    run_id: "r4"
+    parent_run: "r3"
+    role: "foreman"
+    stage: "design"
+    intent: "change"
+    objective: "Filtro autore"
+    revision: "demo-v1"
+    input: "criteri"
+    output: "piano autorizzato"
+    references: ["demo/brief"]
+    permissions: ["read"]
+    max_cost: 12
+    unit: "invocations"
+  - project_id: "demo"
+    request_id: "R1"
+    run_id: "r5"
+    parent_run: "r4"
+    role: "task-worker"
+    stage: "implement"
+    intent: "change"
+    objective: "Filtro autore"
+    revision: "demo-v1"
+    input: "ambito approvato"
+    output: "diff e test"
+    references: ["demo/brief"]
+    permissions: ["write_task","test"]
+    max_cost: 3
+    unit: "invocations"
+  - project_id: "demo"
+    request_id: "R1"
+    run_id: "r6"
+    parent_run: "r5"
+    role: "reviewer"
+    stage: "baseline"
+    intent: "change"
+    objective: "Filtro autore"
+    revision: "demo-v1"
+    input: "diff e test"
+    output: "risultato"
+    references: ["demo/brief"]
+    permissions: ["test"]
+    max_cost: 6
+    unit: "invocations"

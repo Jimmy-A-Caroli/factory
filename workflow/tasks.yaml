@@ -106,3 +106,16 @@ tasks:
     evidence:
       - https://github.com/Jimmy-A-Caroli/factory/issues/1
       - https://github.com/Jimmy-A-Caroli/factory/issues/7
+  - id: m1
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/3
+    milestone: M1
+    type: feature
+    state: review
+    stage: verify
+    branch: coordinamento-worker-3
+    target: dev
+    acceptance: [Identità e continuità, Permessi e revisione, Nessuno sviluppo informativo]
+    visual: false
+    effort: {estimate: 1440, actual: 11, unit: minutes}
+    memory_refs: [memory/decisions/0004-m1-a.yaml, memory/effort/m1.yaml, memory/runs/m1.yaml]
+    evidence: [workflow/execution.yaml]

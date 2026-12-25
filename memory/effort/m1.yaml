@@ -1,0 +1,35 @@
+task_id: m1
+stage: verify
+estimated_minutes: 1440
+actual_minutes: 11
+scope: Dal primo riscontro di M1-A alla verifica funzionale locale, esclusi dossier, CI e tempi successivi.
+roadmap_person_days: [3, 5]
+cause: Verifica di permessi, autorizzazioni e continuità con revisione locale e prove guidate.
+outcome: 174 test superati inclusi 74 nuovi. Cinque casi di regressione aggiunti in review.
+references:
+  - memory/runs/m1.yaml
+  - https://github.com/Jimmy-A-Caroli/factory/issues/3
+usage_estimate:
+  scope: Una richiesta sintetica M1 in contesto minimo. Esclude sviluppo della factory, contesto fisso e ritrasmissioni.
+  method: >-
+    Stima di pianificazione per invocazione con estratti mirati. Sommare gli intervalli di input
+    e output di ciascun ruolo moltiplicati per le invocazioni osservate. Nessuna chiamata AI nella CLI Ruby.
+  unit: tokens
+  assumptions_per_call:
+    foreman: {input: [300, 700], output: [60, 180]}
+    researcher: {input: [500, 1400], output: [120, 350]}
+    task-worker: {input: [900, 2400], output: [250, 900]}
+    reviewer: {input: [600, 1600], output: [90, 350]}
+  examples:
+    question: {foreman: 1, researcher: 1, total: [980, 2630]}
+    discovery: {foreman: 2, total: [720, 1760]}
+    change_to_design: {foreman: 3, total: [1080, 2640]}
+    review_with_fix: {foreman: 4, task-worker: 2, reviewer: 4, total: [6500, 17920]}
+    resume_one_step: {foreman: 1, total: [360, 880]}
+  credits: null
+  actual_tokens: null
+  conversion: >-
+    Solo se il piano pubblica tariffe per milione, sommare per modello i token in ingresso,
+    in cache e in uscita, ciascuno moltiplicato per la tariffa della sua categoria e diviso
+    per un milione. Non contare due volte gli input in cache. Altrimenti usare il consuntivo del piano.
+  controls: [Passare solo riferimenti e delta, Riprendere dal checkpoint, Riassumere log verdi, Espandere solo errori]
