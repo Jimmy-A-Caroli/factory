@@ -17,12 +17,29 @@ task_template:
   memory_refs: []
   evidence: []
 tasks:
+  - id: branching
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/14
+    milestone: M7
+    type: feature
+    state: review
+    stage: verify
+    branch: flusso-rami-14
+    target: dev
+    scope: Convenzioni e controlli preliminari del flusso Git. Il gate M7-A resta separato.
+    acceptance:
+      - Stato M0 coerente con GitHub e relativo registro di approvazione
+      - Guida raggiungibile da AGENT.md e AGENTS.md
+      - Protezione del percorso dei rami nelle verifiche CI
+    visual: false
+    effort: {estimate: 10, actual: 5, unit: minutes}
+    memory_refs: [memory/effort/branching.yaml]
+    evidence: [workflow/branching.yaml, OPERATIONS.md, tests/test_branching.py]
   - id: m0
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
     milestone: M0
     type: context
-    state: review
-    stage: verify
+    state: done
+    stage: handoff
     acceptance:
       - Matrice di compatibilità e verifica degli schemi offline
       - Diagnostica dei riferimenti con file e identificativo
@@ -32,6 +49,7 @@ tasks:
     effort: {estimate: 960, actual: 14, unit: minutes}
     memory_refs:
       - memory/decisions/0002-m0-a.yaml
+      - memory/decisions/0003-m0-b.yaml
       - memory/effort/m0.yaml
       - memory/runs/m0.yaml
     evidence:
@@ -40,14 +58,14 @@ tasks:
       - https://github.com/Jimmy-A-Caroli/factory/issues/1
       - https://github.com/Jimmy-A-Caroli/factory/issues/7
       - https://github.com/Jimmy-A-Caroli/factory/pull/13
-      - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51655673946
-    resume: Verificare la revisione finale della PR e registrare la decisione M0-B del proprietario.
+      - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51656250765
+      - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51666498920
   - id: m0-baseline
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
     milestone: M0
     type: feature
-    state: review
-    stage: verify
+    state: done
+    stage: handoff
     acceptance:
       - Prompt M0 con contesto, prove e gate del proprietario
       - Baseline obbligatoria con test mirati e suite cumulativa
@@ -59,12 +77,14 @@ tasks:
       unit: minutes
     memory_refs:
       - memory/effort/m0-baseline.yaml
+      - memory/decisions/0003-m0-b.yaml
     evidence:
       - workflow/m0-prompt.yaml
       - workflow/baseline.yaml
       - tests/test_baseline.py
       - tests/test_factory.py
       - .github/workflows/baseline.yml
+      - https://github.com/Jimmy-A-Caroli/factory/actions/runs/51666498920
   - id: bootstrap
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/1
     milestone: M5
