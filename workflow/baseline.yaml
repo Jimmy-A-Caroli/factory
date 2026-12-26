@@ -2,33 +2,33 @@ version: 1
 stage: baseline
 gate: baseline
 owner: reviewer
-scope: Ogni proposta di codice nella factory e nei prodotti, anche dopo una correzione.
+scope: "Every code proposal in the factory and in the products, even after a correction."
 changes: [bug, feature, hotfix, refactor, setup, update]
 suite:
   root: tests
   pattern: "test_*.py"
   reference: >-
-    Usare origin/dev per feature e BUGFIX, origin/main per il rilascio da dev.
-    In CI usare la base della PR o lo SHA precedente del push su dev o main.
-  candidate: Aggiungere un nuovo file per ciascun gruppo di casi. Conservare intatti i test accettati.
+    Use origin/dev for feature and BUGFIX, origin/main for release from dev. In CI use the PR base or
+    the previous SHA of the push on dev or main.
+  candidate: Add a new file per group. Preserve accepted tests unchanged.
   runner: scripts/baseline.py
   command: bash scripts/task-env.sh TASK_ID run python scripts/baseline.py BASE_SHA
-  initial: Se il riferimento non contiene test, avviare con una suite di contratti essenziali non vuota.
+  initial: "If the base contains no tests, start with a nonempty suite of essential contracts."
   product: >-
-    Prima dello sviluppo predisporre nel prodotto una suite pytest propria e un esecutore equivalente.
-    Riutilizzare i criteri del profilo. Tenere separati i test dei prodotti e quelli della factory.
-    Finché mancano ambiente, riferimento Git o suite, registrare blocked.
+    Prepare a dedicated product pytest suite and equivalent runner before development. Reuse profile
+    criteria. Keep product and factory tests separate. Record blocked if the environment, Git reference
+    or suite is missing.
 sequence:
-  - Per un bug riprodurre il difetto. Per una feature specificare il comportamento atteso e i limiti.
-  - Verificare che il test fallisca per la causa attesa prima della modifica, quando applicabile.
-  - Eseguire ogni nuovo file sulla proposta e poi tutti i test preesistenti e nuovi insieme.
-  - Verificare che i casi nuovi coprano i criteri della issue. Rifiutare test vacui o non pertinenti.
+  - For a bug reproduce the defect. For a feature specify the expected behavior and limits.
+  - Where applicable verify the test fails for the expected reason before changing code.
+  - Run every new file on the proposal and then all existing and new tests together.
+  - Ensure new tests exercise the issue criteria. Reject empty or irrelevant assertions.
 outcomes:
-  passed: Passare a verify. Ripetere su ogni revisione e su ogni aggiornamento della base.
-  failed: Tornare a implement per regressioni, test mancanti, skip, xfail, suite vuota o test protetti alterati.
-  blocked: Fermarsi senza consegna per ambiente o revisione non disponibili.
+  passed: Proceed to verify. Repeat after any candidate or base change.
+  failed: "Return to implement for regressions, missing tests, skips, xfail, empty suites or altered protected tests."
+  blocked: Stop without delivery for environment or revision not available.
 promotion: >-
-  Il verde rende i test candidati alla promozione. Dopo verifica e integrazione della revisione
-  approvata, Git include i file nella base del controllo successivo. Nessuna riscrittura automatica
-  del ramo principale. Una modifica dei test storici richiede una migrazione separata e approvata.
+  Passing tests become promotion candidates. After verification and integration of the approved
+  revision, Git includes them in the next base. Never rewrite main automatically. Historical tests
+  require a separately approved migration.
 evidence: [issue, base_sha, revision, candidate_tests, suite_result, review_type, outcome]

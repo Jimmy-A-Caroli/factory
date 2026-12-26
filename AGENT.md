@@ -1,6 +1,5 @@
-# Ingresso della factory
+# Factory entry point
 
-Leggi [AGENTS.md](AGENTS.md) e segui [factory.yaml](factory.yaml).
-Consulta la [guida operativa](OPERATIONS.md) per procedure, branch, commit e verifiche.
-La definizione operativa risiede nei file YAML in workflow/.
-Per avviare un prodotto segui [Factory](skills/factory/SKILL.md) e [bootstrap](workflow/bootstrap.yaml).
+Read [AGENTS.md](AGENTS.md), [factory.yaml](factory.yaml) and the [operating guide](OPERATIONS.md).
+The YAML files in workflow/ define the process. Use the [Factory skill](skills/factory/SKILL.md) and [bootstrap contract](workflow/bootstrap.yaml) to start products.
+Use English throughout the project and Italian only for direct Codex or ChatGPT dialogue.

@@ -1,38 +1,38 @@
 # Factory · M1
 
-[Presentazione PDF, tre tavole 16:9](factory.pdf) · [Ruoli](01.png) · [Utilizzo](02.png) · [Capacità](03.png)
+[Three-slide 16:9 presentation](factory.pdf) · [Roles](01.png) · [Usage](02.png) · [Capacity](03.png)
 
-La revisione accettata [8b21f3b](https://github.com/Jimmy-A-Caroli/factory/commit/8b21f3b345a017e1d85f3479c6a437ba7ec3eb1b) ha superato 174 test. Le prove riguardano il coordinamento offline. Il Foreman classifica le richieste. I quattro worker sono ruoli procedurali. Il simulatore Ruby usa dati sintetici e non consuma token AI.
+The accepted revision [8b21f3b](https://github.com/Jimmy-A-Caroli/factory/commit/8b21f3b345a017e1d85f3479c6a437ba7ec3eb1b) passed 174 tests. These exercises verify offline coordination. The Foreman classifies requests. The four workers are procedural roles. The Ruby simulator uses synthetic inputs and makes no AI calls.
 
-## Quanto prevedere
+## Monthly planning estimates
 
-Il [modello riproducibile](../../memory/effort/m1.yaml) somma input e output di ciascun ruolo per le invocazioni previste. Ogni richiesta appartiene a un solo scenario, senza sommare di nuovo i suoi passaggi. Gli estremi descrivono due ipotesi di contesto minimo, senza reinvii, istruzioni fisse, cronologia estesa o log. Non sono intervalli di confidenza né preventivi di fatturazione.
+The [reproducible model](../../memory/effort/m1.yaml) adds input and output for each role across estimated invocations. Assign each request to one scenario without double counting its steps. Bounds assume minimal context. They exclude replays, fixed instructions, extended history and logs. They do not represent confidence intervals or billing quotes. See [token efficiency and pricing](../token-efficiency.md) before using these figures.
 
-| Attività mensile di una persona | Quantità | Token complessivi |
-|---|---:|---:|
-| Domanda | 40 | 39.200–105.200 |
-| Discovery | 20 | 14.400–35.200 |
-| Modifica fino al design | 20 | 21.600–52.800 |
-| Ripresa di un passaggio | 10 | 3.600–8.800 |
-| Modifica con correzione e review | 10 | 65.000–179.200 |
-| Totale | 100 | 143.800–381.200 |
+| Activity per person | Count | Total tokens |
+| --- | ---:| ---: |
+| Question | 40 | 39,200–105,200 |
+| Discovery | 20 | 14,400–35,200 |
+| Change through design | 20 | 21,600–52,800 |
+| Resume one step | 10 | 3,600–8,800 |
+| Change with correction and review | 10 | 65,000–179,200 |
+| Total | 100 | 143,800–381,200 |
 
-Il 10% delle richieste con correzione assorbe il 45–47% dei token. Sostituire dieci domande con altrettante modifiche con correzione porta a 199.000–534.100 token mensili. A parità di volume conviene chiarire prima i criteri e fornire al Reviewer il diff e le prove pertinenti. Conservare sempre i controlli obbligatori.
+The 10% of requests requiring corrections use 45–47% of modeled tokens. Replacing ten questions with ten additional corrections raises the monthly estimate to 199,000–534,100 tokens. Clarify acceptance criteria early and give the Reviewer the relevant diff and evidence. Keep all mandatory checks.
 
-| Persone | Richieste/mese | Token minimi di scenario | Token massimi di scenario |
-|---:|---:|---:|---:|
-| 1 | 100 | 143.800 | 381.200 |
-| 25 | 2.500 | 3.595.000 | 9.530.000 |
-| 250 | 25.000 | 35.950.000 | 95.300.000 |
+| People | Requests/month | Low scenario | High scenario |
+| ---: | ---: | ---: | ---: |
+| 1 | 100 | 143,800 | 381,200 |
+| 25 | 2,500 | 3,595,000 | 9,530,000 |
+| 250 | 25,000 | 35,950,000 | 95,300,000 |
 
-## Dalla stima alla decisione
+## From estimate to decision
 
-1. **Singolo utente.** Usare una sessione per richiesta e riprendere da un riepilogo verificato. Limitare i log ai difetti. Misurare separatamente il costo del contesto prima di accorciare una sessione con cache utile. Contabilizzare anche tempo di revisione, disco, Conda e CI.
-2. **Team.** Prima di estendere il pilota, campionare richieste reali per tipologia, distinguere cache e input nuovo, registrare correzioni, tempo di verifica e consegne accettate. Fissare budget e responsabile per progetto. Segnalare gli scostamenti prima di aumentare i volumi.
-3. **Azienda.** Verificare isolamento, separazione dei progetti, gestione dei segreti, autorizzazioni e audit prima di usare dati riservati. Stimare code e concorrenza dal picco di richieste e dai tempi di CI. La moltiplicazione lineare dei token non dimostra capacità, sicurezza o disponibilità del servizio.
+1. **Individual.** Keep one active request and resume from a verified summary. Limit logs to defects. Measure the cost of rebuilding context before discarding useful cache. Include review time, disk, Conda and CI.
+2. **Team.** Sample real requests by type before expanding a pilot. Separate fresh and cached input. Track corrections, verification time and accepted deliveries. Assign a budget and owner per project and investigate variances before increasing volume.
+3. **Company.** Verify isolation, project separation, secrets, authorization and audit before processing sensitive data. Estimate queues and concurrency from peak load and CI time. Linear token scaling cannot establish capacity, security or availability.
 
-Per prezzi per milione, moltiplicare ciascun volume per la relativa tariffa di input nuovo, input in cache e output, poi dividere la somma per un milione. Per piani a crediti usare il consumo esposto dal piano. Evitare di sommare tariffe a consumo e licenze che includono lo stesso utilizzo.
+Multiply each volume by its fresh input, cache or output rate and divide the sum by one million. Use actual plan accounting for credits. Avoid charging twice for usage included in licenses.
 
-Confrontare il costo complessivo per consegna accettata con quello del processo precedente sullo stesso mix. Il costo complessivo comprende consumi, licenze incrementali, infrastruttura e lavoro umano incluse correzioni e richieste fallite. Il punto di pareggio in minuti risparmiati per consegna è 60 volte il costo incrementale non umano per consegna diviso per il costo orario del lavoro. Ampliare il pilota solo se il beneficio resta positivo senza aumentare difetti o violazioni dei gate. Mancano ancora un campione di produzione e tariffe effettive per dimostrare un ritorno economico.
+Compare total cost per accepted delivery against the previous process for equivalent work and quality. Include usage, incremental licenses, infrastructure, labor, corrections and failed requests. Break-even minutes per delivery equal 60 times incremental nonlabor cost per delivery divided by hourly labor cost. Expand only with positive net benefit and no increase in defects or gate violations. Demonstrating ROI still requires production samples and actual rates.
 
-[Assessment](../../memory/runs/m1.yaml) · [Test del modello](../../tests/test_m1_closure.py)
+[Assessment](../../memory/runs/m1.yaml) · [Model tests](../../tests/test_m1_closure.py)

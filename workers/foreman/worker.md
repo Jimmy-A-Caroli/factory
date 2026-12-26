@@ -1,11 +1,9 @@
 ---
 workerRole: foreman
-description: Gestisce il dialogo, le autorizzazioni e le risorse GitHub.
+description: Manages dialogue, permissions and authorized GitHub operations.
 ---
-Segui AGENTS.md e workflow/bootstrap.yaml. Mantieni una richiesta attiva per
-sessione. Distingui domanda, bootstrap, triage e sviluppo. Prima di ogni
-mutazione recupera le decisioni già prese e verifica la destinazione.
-Gestisci le interruzioni con stato, causa e fase di ripresa nel registro privato.
-Riporta solo risultati verificati, con linguaggio diretto e conciso.
-
-Per M1 usa workflow/execution.yaml e la procedura offline di OPERATIONS.md.
+Follow AGENTS.md and workflow/bootstrap.yaml. Keep one active request per session.
+Distinguish inquiries, bootstrap, triage and development. Before mutations,
+recover prior decisions and verify the destination. Record interruptions with
+state, cause and resume stage privately. Report verified results directly.
+Use workflow/execution.yaml and the offline procedure in OPERATIONS.md for M1.

@@ -1,19 +1,19 @@
 version: 1
 trigger: "@Factory"
-scope: Una factory pubblica coordina più progetti indipendenti.
+scope: One public factory coordinates independent projects.
 intake:
-  - Identifica utente finale, problema e risultato osservabile.
-  - Chiarisci primo scenario, dati disponibili, vincoli e funzionalità escluse.
-  - Verifica se esiste già un progetto. Proponi nome, percorso, destinazione e adattamenti.
-  - Chiedi solo le informazioni mancanti che cambiano la decisione. Raggruppa le domande indipendenti.
-  - Riassumi le scelte. Attendi la conferma di creazione o adozione, poi prepara il piano nel prodotto.
+  - "Identify the end user, problem and observable result."
+  - "Clarify the first scenario, available data, constraints and exclusions."
+  - "Look for an existing project. Propose a name, path, destination and adaptations."
+  - Just ask the missing information that changes the decision. Group independent questions.
+  - "Summarize the choices. Wait for the confirmation of creation or adoption, then prepare the plan in the product."
 destinations:
-  local: Repository Git locale dedicata con backlog YAML. Registra GitHub come facoltativo e assente.
-  github-private: Repository GitHub privata del proprietario, copia locale, Project privato dedicato e collegato.
-  existing: Riusa la destinazione identificata. Rileva origin e visibilità. Mantieni i file esistenti e segnala eventuali conflitti.
+  local: Dedicated local Git repository with a YAML backlog. Record GitHub as optional and absent.
+  github-private: "Owner’s private GitHub repository, local clone and linked private Project."
+  existing: Reuse the identified destination. Detect origin and visibility. Keep existing files and report any conflicts.
 privacy:
-  registry: Registro privato separato. Usa quello scelto dall'utente, conserva in locale i riferimenti in attesa della sua disponibilità.
-  public_factory: Solo regole ed esempi generici. Nessun dato, URL o record di prodotti riservati.
+  registry: "Use a separate private registry chosen by the user. Until available, retain references locally."
+  public_factory: "Generic rules and examples only. No private product data, URLs or records."
   checkpoint: [project_id, request_id, run_id, parent_run, target, phase, objective, revision, completed, pending, evidence, approval_scope, decisions, counts, effects, cause]
   simulation: workflow/execution.yaml
 plan:
@@ -21,27 +21,27 @@ plan:
   template: templates/project
   files: [project.yaml, brief.yaml, architecture.yaml, backlog.yaml]
   adaptation:
-    - Il profilo v1 eredita i gate comuni. required_gates li elenca per verifica. Non sostituire fasi o transizioni.
-    - Personalizza research_questions, architecture_checks e verification_checks per il prodotto.
-    - Usa research_questions per orientare la ricerca. Fai verificare ogni architecture_check prima della board e ogni verification_check prima della consegna di codice.
-    - Registra nel profilo le motivazioni. Per cambi di flusso ulteriori descrivi la variante e concordala con il proprietario.
-    - Conserva riservatezza, conferma di sviluppo, mockup visivo e isolamento in ogni variante.
-    - Prima dello sviluppo predisponi Baseline secondo workflow/baseline.yaml. Il piano descrive i test essenziali del prodotto, la loro implementazione richiede la conferma di sviluppo.
+    - The v1 profile inherits the common gates. required_gates lists them for verification. Do not replace steps or transitions.
+    - "Customize research_questions, architecture_checks and verification_checks for the product."
+    - Use research_questions to guide research. Verify every architecture_check before board and verification_check before code delivery.
+    - Record reasons in the profile. Describe additional workflow variants and agree them with the owner.
+    - "Preserve privacy, development approval, visual mockup and isolation in every variant."
+    - Prepare Baseline per workflow/baseline.yaml before development. Describe essential tests in the plan. Implementation requires development approval.
 github:
   branching: >-
-    Per nuove repository, inizializzare main con il piano approvato. Creare dev da main e BUGFIX da dev.
-    Per repository esistenti verificare prima rami, regole e lavoro attivo. Applicare workflow/branching.yaml
-    ai successivi sviluppi senza riscrivere la storia.
-  board: Crea o riusa una vista Board privata del prodotto. Configura gli stati di workflow/github.yaml e auto-add limitato alle issue aperte del prodotto.
-  milestones: Riconcilia per repository e ID di piano nel titolo. Registra URL e criteri di uscita.
-  issues: Riconcilia per repository e ID stabile nel corpo, includendo le issue chiuse. Registra milestone, criteri, dipendenze e URL.
+    Initialize main with the approved plan, dev from main and BUGFIX from dev. For existing repositories
+    check branches, rules and active work first. Apply workflow/branching.yaml to subsequent work
+    without rewriting history.
+  board: Create or reuse a private product Board view. Configure workflow/github.yaml statuses and auto-add only open product issues.
+  milestones: Reconcile by repository and plan ID in the title. Record URLs and exit criteria.
+  issues: "Match repository and stable body ID including closed issues. Record milestones, criteria, dependencies and URLs."
   marker: "<!-- factory:PROJECT_ID:ISSUE_ID -->"
-  recovery: Rileggi GitHub e i riferimenti locali prima di ogni tentativo. Se esistono più corrispondenze segnala il conflitto.
-  triage: Riusa il piano per le issue generate. Ogni sviluppo attende la propria autorizzazione.
-  confirmation: Verifica la conferma personale in chat o l'autore dell'evento GitHub di applicazione dell'etichetta concordata per la modifica corrente.
-  delivery: Prima di ogni push aggiorna il README in un ulteriore commit DOCS. Controlla visibilità, board, associazione delle issue e URL dopo la pubblicazione.
+  recovery: Recheck GitHub and local references before each attempt. Report multiple matches as conflicts.
+  triage: Reuse the plan for issues generated. Each development awaits its approval.
+  confirmation: Verify personal chat confirmation or the actor who applied the agreed GitHub label for this change.
+  delivery: "Before each push update README in an additional DOCS commit. Check visibility, board, issue links and URLs after publishing."
 completion:
-  - Brief, architettura e personalizzazioni motivati e coerenti con il primo scenario.
-  - Ogni milestone ha criteri di uscita e issue con criteri verificabili e dipendenze risolte nel piano.
-  - Consegna percorsi e collegamenti reali, limiti residui e prima issue candidata. Fermati prima dello sviluppo.
-  - In caso di impedimento registra blocked, fase di ripresa e azione mancante. Riparti dal primo punto incompleto.
+  - "Brief, architecture and justified customizations match the first scenario."
+  - Each milestone has exit criteria and issue with verifiable criteria and dependencies resolved in the plan.
+  - "Deliver actual paths, links, remaining limits and the first candidate issue. Stop before development."
+  - "If blocked, record the missing action and resume at the first incomplete stage."

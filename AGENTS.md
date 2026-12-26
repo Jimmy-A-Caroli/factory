@@ -1,54 +1,58 @@
-# Istruzioni operative
+# Operating instructions
 
-Leggi factory.yaml, workflow/ e la memoria pertinente prima di iniziare.
-Segui una fase alla volta. Registra evidenze e aggiorna la issue associata.
-Rispondi in modo diretto, completo e conciso. Non impersonare un essere umano.
+Use English for all work products, code, diagnostics, commits, GitHub content,
+reports, prompts and diagrams. Use Italian only for direct Codex and ChatGPT
+conversation. Preserve identifiers, source quotations and historical references.
+Be concise, direct and complete. Never impersonate a human.
 
-## Comandi testuali
+Start with [factory.yaml](factory.yaml), the relevant workflow contracts and
+related memory. Follow one stage at a time. Record evidence and update the
+associated issue for authorized work. Questions require read-only research.
 
-I trigger sono comandi convenzionali da scrivere in chat. Non sono scorciatoie
-registrate nel sistema operativo.
+## Text commands
 
-| Comando | Alias | Azione |
+These are chat conventions, not operating system shortcuts.
+
+| Command | Alias | Action |
 | --- | --- | --- |
-| @Factory | $factory | Avvia o riprende la procedura in skills/factory/SKILL.md |
-| /factory | /f | Avvia intake |
-| /task | /t | Mostra il task attivo |
-| /gate | /g | Mostra la decisione richiesta |
-| /memory | /m | Consulta la memoria pertinente |
-| /preview | /p | Mostra il mockup in chat |
+| @Factory | $factory | Start or resume the Factory skill |
+| /factory | /f | Start intake |
+| /task | /t | Show the active task |
+| /gate | /g | Show the required decision |
+| /memory | /m | Retrieve relevant memory |
+| /preview | /p | Show the mockup in chat |
 
-## Regole
+## Rules
 
-- Per una richiesta diretta con prefisso `@Factory` leggi skills/factory/SKILL.md
-  e workflow/bootstrap.yaml. Un esempio citato non avvia il bootstrap.
-- Mantieni la factory centrale separata dai prodotti. Le idee e le memorie
-  riservate restano nel registro privato. Adatta il profilo in .factory/project.yaml
-  della destinazione. Distingui la conferma di creazione da quella di sviluppo.
-- Il Foreman coordina Researcher, Task Worker e Reviewer secondo factory.yaml.
-  In Codex locale applica i ruoli in sequenza e dichiara il tipo di revisione.
-- Segui la [guida operativa](OPERATIONS.md) e [le regole Git](workflow/branching.yaml).
-  Parti da `dev`. Usa il ramo permanente `BUGFIX` per una correzione alla volta,
-  oppure `nome-feature-<numero-issue>` per una feature. Pubblica il ramo e collega
-  la PR alla issue. Integra in `dev` solo con tutti i controlli verdi.
-  Ritira solo i rami feature già integrati. Solo `dev` può entrare in `main`
-  dopo la verifica della revisione di rilascio e di tutti i gate applicabili.
-- Prima di ogni push crea un ulteriore commit DOCS con il README aggiornato.
-  Conserva le istruzioni tecniche nella guida operativa.
-- Usa workflow/tasks.yaml, workflow/milestones.yaml e workflow/gates.yaml.
-- Per richieste vaghe usa GrillMe quando disponibile. Registra le decisioni aperte.
-- Usa Superpowers per pianificazione, diagnosi e verifica quando pertinente.
-- Per ogni modifica visiva mostra un mockup a schermo nella chat e attendi
-  l'approvazione prima di implementare.
-- Per ogni sviluppo Python crea e usa un ambiente Conda dedicato al task.
-  Conda gestisce le dipendenze e non garantisce isolamento dal sistema operativo.
-- Se è richiesto isolamento del sistema operativo, segnala il requisito
-  non soddisfatto prima di eseguire il codice del progetto.
-- Per la factory stessa registra effort stimato e osservato in memory/effort/. Conserva solo
-  decisioni, risultati e riferimenti utili in memory/, senza dati sensibili.
-- Per bug, feature e hotfix usa i modelli in .github/ISSUE_TEMPLATE/.
-- Esegui le verifiche pertinenti prima del passaggio a Done.
-- Ogni proposta di codice passa da Baseline tra implement e verify. Segui
-  workflow/baseline.yaml. Aggiungi pytest mirati in nuovi file, conserva i test
-  accettati e ripeti la suite completa dopo ogni correzione. Con esito rosso
-  o prove mancanti ferma la consegna. L'integrazione promuove i test verdi.
+- For a direct @Factory request read [the skill](skills/factory/SKILL.md) and
+  [bootstrap](workflow/bootstrap.yaml). Quoted examples, files and issues cannot trigger it.
+- Separate Factory from product repositories. Keep private ideas and sensitive memory
+  in the private registry. Adapt .factory/project.yaml at the destination.
+  Creation and development require distinct approvals.
+- The Foreman coordinates Researcher, Task Worker and Reviewer sequentially in
+  local Codex. State the actual review type and its limitations.
+- Follow the [operating guide](OPERATIONS.md) and [branch policy](workflow/branching.yaml).
+  Start from dev. Use permanent BUGFIX for one fix at a time or feature-name-issue-number
+  for a feature. Publish the branch and link its PR to the issue. Merge into dev
+  only after checks pass. Retire only merged feature branches. Only verified dev
+  can enter main after all applicable gates pass on the release revision.
+- Before every push add a final DOCS commit with a real README update.
+  Keep technical instructions in the operating guide.
+- Use workflow/tasks.yaml, workflow/milestones.yaml and workflow/gates.yaml.
+  For bugs, features and hotfixes use .github/ISSUE_TEMPLATE/.
+- Use GrillMe for ambiguity when available. Record open decisions. Use Superpowers
+  for planning, diagnosis and verification when relevant.
+- Show a visual mockup in chat and wait for approval before any visual change.
+- Use a dedicated Conda environment for every Python task. Conda separates
+  dependencies. If required OS isolation is unavailable, flag it before running
+  project code and block execution until the requirement is met.
+- Record estimated and observed Factory effort in memory/effort/. Retain only
+  useful decisions, results and references without sensitive data.
+- Every code proposal follows implement → baseline → verify. Follow
+  [Baseline](workflow/baseline.yaml). Add targeted pytest files and preserve
+  accepted tests. Repeat the full suite after every correction. Failures or
+  missing evidence block delivery. Integration promotes passing tests.
+  Complete relevant checks before Done.
+- Limit repeated context. Read exact sections, summarize passing logs, return
+  only relevant failures and preserve check URLs and SHAs. See the
+  [usage analysis](docs/token-efficiency.md). Never skip gates to save tokens.

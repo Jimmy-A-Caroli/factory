@@ -2,27 +2,26 @@
 version: 2
 repository: Jimmy-A-Caroli/factory
 board: https://github.com/users/Jimmy-A-Caroli/projects/1
-scope: Roadmap della factory. Il piano di ogni prodotto rimane separato.
+scope: Factory roadmap. Keep each product plan separate.
 tracking:
-  source: GitHub Issues per stato, prove e decisioni. Questo file definisce il piano di riferimento.
-  bootstrap: 'La issue #1 resta legata a M5 per il requisito di isolamento. M0 riconcilia la checklist
-    iniziale.'
+  source: "GitHub Issues tracks status, evidence and decisions. This file defines scope."
+  bootstrap: "Issue #1 remains tied to M5 for isolation. M0 reconciles the initial checklist."
   priority:
-    P0: Fondazione o requisito per eseguire codice
-    P1: Automazione, qualità e riuso
-    Futuro: Opzione soggetta a decisione separata
+    P0: Foundation or requirement to execute code
+    P1: "Automation, quality and reuse"
+    Future: Option subject to separate decision
   statuses:
-    Backlog: In attesa di dipendenze o decisione
-    Ready: Dipendenze soddisfatte e gate A approvato
-    In Progress: Sotto-milestone attiva
-    Review: Prove disponibili per il gate B
-    Blocked: Impedimento documentato con responsabile e fase di ripresa
-    Done: Criteri soddisfatti e gate B approvato
+    Backlog: Waiting for dependencies or decision
+    Ready: Dependencies met and gate A approved
+    In Progress: Active sub-milestone
+    Review: Evidence ready for gate B
+    Blocked: Documented blocker with owner and resume stage
+    Done: Criteria met and gate B approved
 approval:
   A: >-
-    Il proprietario conferma ambito e avvio in chat oppure tramite l’etichetta concordata e applicata
-    personalmente. Verificare autore e perimetro.
-  B: Il Reviewer collega le prove ai criteri. Il proprietario accetta la revisione o richiede modifiche.
+    The owner confirms scope and startup in chat or applies the agreed label personally. Verify actor
+    and scope.
+  B: The Reviewer maps evidence to criteria. The owner accepts or requests changes.
   record:
   - id
   - actor
@@ -32,46 +31,44 @@ approval:
   - decision
   - evidence
   outcomes:
-    approved: Procedere entro il perimetro approvato.
-    revise: Tornare alla prima sotto-milestone coinvolta e ripresentare le prove.
-    cancel: Fermare il lavoro, registrare il motivo e non marcare Done.
-  privacy: Conservare prove sensibili nel registro privato. Pubblicare solo riferimenti e sintesi divulgabili.
+    approved: Proceed within the approved scope.
+    revise: Return to the first affected submilestone and resubmit evidence.
+    cancel: "Stop work, record the reason and do not mark Done."
+  privacy: Keep sensitive evidence in the private registry. Publish only safe summaries and references.
   invariants: >-
-    La pianificazione non autorizza lo sviluppo. Ogni modifica visiva richiede mockup in chat e approvazione.
-    Una modifica sostanziale dell’ambito richiede nuova decisione.
+    Planning does not authorize development. Visual changes require an approved in-chat mockup. Material
+    scope changes require a new decision.
 capacity:
-  unit: giorni persona indicativi, esclusi attese, acquisizione di accessi e approvazioni
+  unit: "Indicative person-days excluding waiting, access requests and approvals"
   method: >-
-    Intervalli iniziali per progettazione, realizzazione e verifica dei piloti. Somma degli estremi per
-    lo sforzo. Ricalibrare dopo M3 e M6. La migrazione di un parco prodotti esistente richiede una stima
-    per gruppo.
+    Initial ranges cover pilot design, implementation and verification. Sum endpoints for effort.
+    Recalibrate after M3 and M6. Estimate existing product migrations by group.
   waves:
   - ids:
     - M0
-    goal: Rendere verificabile la base
+    goal: Making the base verifiable
   - ids:
     - M1
     - M2
-    goal: Conduzione dei worker e registro privato in parallelo
+    goal: Worker coordination and private registry in parallel
   - ids:
     - M3
-    goal: Prima consegna autonoma di un piano prodotto
+    goal: First autonomous delivery of a product plan
   - ids:
     - M4
     - M5
     - M6
     - M8
-    goal: Avviare triage, isolamento, memoria e contratto del catalogo. M8 può generare codice solo dopo
-      M5.
+    goal: "Launch triage, isolation, memory and catalog contract. M8 can generate code only after M5."
   - ids:
     - M7
-    goal: Rilasciare la factory locale, poi completare la validazione di M8
+    goal: "Release the local factory, then complete M8 validation"
   - ids:
     - M9
-    goal: Pilotare AWS dopo una decisione dedicata
+    goal: Piloting AWS after a dedicated decision
   - ids:
     - M10
-    goal: Estendere il pilota AWS alle chat Slack e Teams dopo M9-B
+    goal: Extend the AWS pilot to Slack and Teams after M9-B
   first_delivery:
     through: M3
     effort_days:
@@ -104,13 +101,13 @@ capacity:
     - 53
     - 91
   critical_path: >-
-    M0 → il più lungo tra M1 e M2 → M3 → il più lungo tra M4, M5 e M6 → M7. Durate teoriche con capacità
-    indipendente per ramo. Un solo esecutore segue lo sforzo cumulato.
+    M0 → longer of M1 and M2 → M3 → longest of M4, M5 and M6 → M7. Durations assume independent capacity
+    per branch. A single operator follows cumulative effort.
 milestones:
 - id: M0
   status: Done
   assessment: memory/runs/m0.yaml
-  title: Consolidare il blueprint e i controlli della factory
+  title: Consolidate the factory blueprint and checks
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/2
   design: workflow/m0-prompt.yaml
   priority: P0
@@ -119,63 +116,60 @@ milestones:
   - 2
   - 4
   baseline: >-
-    All'avvio di M0 il blueprint contava 13 fasi e quattro ruoli. Baseline aggiunge la quattordicesima
-    fase. Il validatore locale copre il grafo piatto. La #1 conserva
-    il blocco sull’isolamento, assegnato a M5.
+    M0 started with 13 stages and four roles. Baseline adds stage 14. The local validator checks the
+    flat graph. Issue #1 remains blocked on isolation under M5.
   goal: >-
-    Rendere ogni modifica al processo verificabile da un checkout pulito e distinguere le regole comuni
-    dalle varianti dei prodotti.
+    Make each process change verifiable from a clean checkout and distinguish shared rules from product
+    variants.
   entry_gate:
     id: M0-A
     result: approved
     record: memory/decisions/0002-m0-a.yaml
-    decision: Confermare la specifica 0.2.0 e il perimetro del validatore locale.
+    decision: Confirm specification 0.2.0 and local validator scope.
   submilestones:
   - id: M0.1
-    title: Inventario e versioni
+    title: Inventory and versions
     task: >-
-      Censire factory.yaml, workers/, workflow/, skill e profili. Fissare versione e provenienza degli
-      schemi Open Factory Spec e documentare l’alias codex-local.
-    proof: Matrice dei file con schema, autore delle modifiche e regole di compatibilità.
+      Inventory factory.yaml, workers/, workflow/, skills and profiles. Pin the version and source of
+      Open Factory Spec schemas and document the codex-local alias.
+    proof: "File matrix with schema, change owner and compatibility rules."
   - id: M0.2
-    title: Controlli incrociati
+    title: Cross-checks
     task: >-
-      Estendere scripts/validate.rb ai riferimenti task, milestone, gate, worker e memoria. Rifiutare
-      ID duplicati, fasi senza uscita e criteri mancanti.
-    proof: Esempi validi e negativi con diagnostica che identifica file e riferimento.
+      Extend scripts/validate.rb to task, milestone, gate, worker and memory references. Reject
+      duplicate IDs, trapped stages and missing criteria.
+    proof: Positive and negative examples with diagnostics naming the file and reference.
   - id: M0.3
-    title: Varianti e regressioni
+    title: Variants and regressions
     task: >-
-      Definire quali parti si possono adattare per prodotto. Verificare su pull request il gate
-      Baseline di workflow/baseline.yaml e la promozione dei nuovi pytest all'integrazione.
+      Define product customization boundaries. Verify the Baseline gate in workflow/baseline.yaml on PRs
+      and promote new pytest cases at integration.
     proof: >-
-      Una variante aggiunge una verifica. Una seconda che rimuove un gate obbligatorio viene respinta.
-      Un test promosso rileva una regressione successiva anche se i nuovi test sono verdi.
+      One variant adds a check. Reject a second that removes a required gate. A promoted test catches a
+      later regression even when new tests pass.
   - id: M0.4
-    title: Stato di partenza
+    title: Starting state
     task: >-
-      Riconciliare la checklist della #1 con le prove sulla board. Lasciare aperto il requisito di isolamento
-      fino alla prova di M5.
-    proof: Collegamenti verificabili tra evidenze, stato GitHub e registro YAML.
+      Reconcile the #1 checklist with board evidence. Keep isolation open until M5 demonstrates it.
+    proof: "Verifiable links between evidence, GitHub state and YAML records."
   exit_criteria:
   - >-
-    Un grafo valido passa e il controllo segnala almeno un errore per ogni classe di riferimento non valido.
-  - La roadmap si legge senza dati privati e ogni ID rimanda alla relativa issue.
-  - La documentazione distingue i ruoli procedurali dalle esecuzioni autonome.
-  - Baseline è obbligatoria tra implement e verify. Il rapporto distingue test mirati e suite cumulativa.
+    A valid graph passes. Report at least one error for each invalid reference class.
+  - The roadmap contains no private data and every ID links to its issue.
+  - Documentation distinguishes procedural roles from autonomous runs.
+  - Baseline is mandatory between implement and verify. Report targeted tests separately from the cumulative suite.
   exit_gate:
     id: M0-B
     result: approved
     record: memory/decisions/0003-m0-b.yaml
-    decision: Approvare la matrice di compatibilità e il rapporto CI su un checkout pulito.
+    decision: Approve the compatibility matrix and CI report from a clean checkout.
   recovery: >-
-    Bloccare la modifica incompatibile e ripristinare l’ultima versione approvata del blueprint e dei
-    suoi schemi.
+    Block incompatible changes and restore the last approved blueprint and schemas.
 - id: M1
   status: Done
   design: workflow/m1-prompt.yaml
   assessment: memory/runs/m1.yaml
-  title: Coordinare Foreman, Researcher, Task Worker e Reviewer
+  title: "Coordinate Foreman, Researcher, Task Worker and Reviewer"
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/3
   priority: P0
   depends_on:
@@ -184,52 +178,52 @@ milestones:
   - 3
   - 5
   baseline: >-
-    I quattro worker sono descritti in workers/ e oggi operano come ruoli della sessione Codex. La ricerca
-    è separata dallo sviluppo nel blueprint.
+    The four workers in workers/ operate as Codex session roles. The blueprint separates research from
+    development.
   goal: >-
-    Instradare ogni richiesta con contesto minimo, permessi espliciti e una ripresa affidabile. Rendere
-    distinguibile una revisione nella stessa sessione da una indipendente.
+    Route each request with minimal context, explicit permissions and reliable resumption. Distinguish
+    same-session and independent reviews.
   entry_gate:
     id: M1-A
-    decision: Approvare la matrice delle responsabilità e le azioni consentite per ogni ruolo.
+    decision: Approve the responsibility matrix and permitted actions for each role.
   submilestones:
   - id: M1.1
-    title: Contratto di esecuzione
+    title: Execution contract
     task: >-
-      Definire project_id, request_id, run_id, parent_run, intento, input, output, riferimenti e costo
-      massimo per ruolo.
-    proof: Un esempio YAML di passaggio di consegne per ognuno dei quattro ruoli.
+      Define project_id, request_id, run_id, parent_run, intent, input, output, references and maximum
+      cost per role.
+    proof: One YAML handoff example per role.
   - id: M1.2
-    title: Instradamento
+    title: Routing
     task: >-
-      Il Foreman distingue domanda, idea, ripresa e modifica. Il Researcher consulta fonti in lettura
-      e restituisce evidenze e incertezze. Richieste ambigue passano a GrillMe.
-    proof: Una domanda termina con una risposta senza scritture. Una citazione di @Factory rimane testo.
+      The Foreman distinguishes questions, ideas, resumptions and changes. The Researcher reads sources
+      and returns evidence and uncertainties. Use GrillMe for ambiguity.
+    proof: Answer a question without writes. Treat a quoted @Factory as text.
   - id: M1.3
-    title: Delega e continuità
+    title: Delegation and continuity
     task: >-
-      Il Task Worker conserva revisione e obiettivo. Riutilizzare le decisioni già confermate. Arrestare
-      cicli eccessivi e propagare errori al Foreman.
-    proof: Una ripresa ricostruisce la stessa richiesta senza ripetere una domanda risolta.
+      The Task Worker preserves the revision and goal. Reuse confirmed decisions, stop excessive loops
+      and report errors to the Foreman.
+    proof: Resume the same request without repeating a resolved question.
   - id: M1.4
-    title: Revisione
+    title: Review
     task: >-
-      Passare al Reviewer obiettivo, artefatti e criteri. Restituire difetti riproducibili, esiti e tipo
-      di revisione. Riservare il dialogo al Foreman.
-    proof: Traccia di un difetto corretto e di un impedimento esterno trasmesso come blocked.
+      Give the Reviewer the goal, artifacts and criteria. Return reproducible defects, results and
+      review type. Reserve dialogue for the Foreman.
+    proof: Trace a corrected defect and an external blocker reported as blocked.
   exit_criteria:
-  - Ogni esecuzione è riconducibile a un’unica richiesta e a un progetto.
-  - Il Researcher non scrive file o issue. Il Reviewer distingue prove mancanti ed errori.
-  - Nessun percorso informativo avvia il lavoro di sviluppo.
+  - Each run belongs to one request and one project.
+  - The Researcher writes no files or issues. The Reviewer distinguishes missing evidence from errors.
+  - Informational routes never start development.
   exit_gate:
     id: M1-B
-    decision: Confermare le tracce di domanda, idea, modifica, revisione e ripresa.
+    decision: "Confirm traces for question, idea, change, review and resumption."
   recovery: >-
-    Tornare al coordinamento sequenziale del Foreman, mantenendo identificativi e decisioni già registrate.
+    Return to sequential Foreman coordination with existing IDs and decisions.
 - id: M2
   status: Backlog
   next_gate: M2-A
-  title: Separare il registro privato dai prodotti e dalla factory pubblica
+  title: Separate the private registry from products and the public factory
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
   priority: P0
   depends_on:
@@ -238,52 +232,51 @@ milestones:
   - 3
   - 5
   baseline: >-
-    La factory è pubblica. workflow/bootstrap.yaml definisce privacy e checkpoint. Il registro privato
-    separato deve ancora essere predisposto.
+    The factory is public. workflow/bootstrap.yaml defines privacy and checkpoints. The separate private
+    registry is pending.
   goal: >-
-    Gestire più progetti senza esporre nomi, idee, collegamenti privati o memoria operativa nella repository
-    pubblica.
+    Manage multiple projects without exposing names, ideas, private links or operational memory in the
+    public repository.
   entry_gate:
     id: M2-A
-    decision: Confermare sede del registro, accessi, durata di conservazione e procedura di recupero.
+    decision: "Confirm registry location, access, retention and recovery."
   submilestones:
   - id: M2.1
-    title: Identità e perimetro
+    title: Identity and scope
     task: >-
-      Scegliere posizione privata e proprietario. Usare identificativi stabili distinti per progetto,
-      richiesta ed esecuzione. Definire chi può leggere e aggiornare ogni record.
-    proof: Schema del registro e esempio sintetico con due progetti omonimi.
+      Choose a private location and owner. Use distinct stable IDs for project, request and run. Define
+      read and update access per record.
+    proof: Registry schema and a synthetic example with two projects sharing a name.
   - id: M2.2
-    title: Registrazione e adozione
+    title: Registration and adoption
     task: >-
-      Riconciliare percorso, identificativo GitHub, origin e visibilità. Trattare rinomina, trasferimento,
-      adozione e archiviazione senza cambiare l’identità logica.
-    proof: Una rinomina mantiene i collegamenti. Un origin incompatibile produce un blocco esplicito.
+      Reconcile path, GitHub ID, origin and visibility. Handle renames, transfers, adoption and
+      archiving without changing logical identity.
+    proof: A rename preserves links. An incompatible origin explicitly blocks work.
   - id: M2.3
-    title: Ripresa e concorrenza
+    title: Resumption and concurrency
     task: >-
-      Salvare fase, revisione, effetti completati, prove, decisioni e passo successivo. Proteggere gli
-      aggiornamenti concorrenti con versioni e scritture atomiche.
-    proof: Dopo un’interruzione si recupera l’ultimo checkpoint, senza duplicare il progetto.
+      Save stage, revision, completed effects, evidence, decisions and next step. Protect concurrent
+      updates with versions and atomic writes.
+    proof: Recover the latest checkpoint without duplicating the project after interruption.
   - id: M2.4
-    title: Riservatezza e recupero
+    title: Privacy and recovery
     task: >-
-      Definire retention, cancellazione e ripristino. Conservare solo riferimenti ai segreti. Se il registro
-      è indisponibile mantenere una coda locale privata.
+      Define retention, deletion and restore. Store only secret references. Keep a private local queue
+      if the registry is unavailable.
     proof: >-
-      Prova di ripristino e verifica che nel diff pubblico non compaiano dati sintetici marcati come privati.
+      Test restoration and ensure synthetic private markers never appear in the public diff.
   exit_criteria:
-  - La lettura di un progetto non include dati di un altro.
-  - Una seconda registrazione con lo stesso ID riusa la voce esistente.
-  - Un registro irraggiungibile impedisce la pubblicazione accidentale nella factory.
+  - Reading one project never includes another project’s data.
+  - Registering the same ID twice reuses its entry.
+  - An unavailable registry prevents accidental publication in the factory.
   exit_gate:
     id: M2-B
-    decision: Approvare l’isolamento tra due progetti e il recupero dei checkpoint dopo un’interruzione.
+    decision: Approve isolation between two projects and checkpoint recovery after interruption.
   recovery: >-
-    Sospendere le scritture, ripristinare l’ultima copia verificata e riconciliare gli eventi locali prima
-    di riattivare il registro.
+    Pause writes, restore the last verified copy and reconcile local events before reactivation.
 - id: M3
-  title: Portare @Factory dall’idea alla repository con piano e board
+  title: Take @Factory from idea to repository with plan and board
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
   priority: P0
   depends_on:
@@ -293,53 +286,53 @@ milestones:
   - 5
   - 8
   baseline: >-
-    La skill e scripts/project.rb inizializzano quattro file YAML. La creazione e la verifica delle risorse
-    GitHub sono ancora procedure guidate.
+    The skill and scripts/project.rb initialize four YAML files. GitHub provisioning and verification
+    remain guided procedures.
   goal: >-
-    Consegnare il primo progetto pianificato e riprendibile, locale o GitHub privato, fermandosi prima
-    della prima feature.
+    Deliver the first resumable project plan locally or on private GitHub. Stop before the first
+    feature.
   entry_gate:
     id: M3-A
-    decision: Approvare i due scenari pilota e la destinazione autorizzata per la prova privata.
+    decision: Approve both pilots and the authorized private test destination.
   submilestones:
   - id: M3.1
-    title: Scoperta
+    title: Discovery
     task: >-
-      Raccogliere utente, problema, primo scenario, dati, esclusioni e vincoli con GrillMe. Proporre nome,
-      destinazione e adattamenti al blueprint.
-    proof: Brief sintetico per un comparatore di prezzi con varianti, valuta e frequenza da chiarire.
+      Use GrillMe to collect audience, problem, first scenario, data, exclusions and constraints.
+      Propose a name, destination and blueprint adaptations.
+    proof: "Synthetic price comparison brief with variants, currency and update frequency to clarify."
   - id: M3.2
-    title: Gate di creazione
+    title: Creation gate
     task: >-
-      Registrare la conferma della destinazione. Creare o adottare il checkout, verificare proprietario
-      e visibilità. Rispettare annullamento e revisione.
-    proof: Con cancel non compaiono risorse. Una repository già presente mantiene i suoi file.
+      Record destination confirmation. Create or adopt the checkout and verify owner and visibility.
+      Respect cancel and revise.
+    proof: Cancel creates no resources. An existing repository retains its files.
   - id: M3.3
-    title: Piano eseguibile
+    title: Actionable plan
     task: >-
-      Compilare project, brief, architecture e backlog in .factory/. Motivare componenti e interfacce.
-      Controllare milestone, dipendenze, criteri e varianti del profilo.
-    proof: Esito di check e plan_review con un ciclo di dipendenze respinto.
+      Complete project, brief, architecture and backlog under .factory/. Justify components and
+      interfaces. Check milestones, dependencies, criteria and profile variants.
+    proof: Show check and plan_review results including rejection of a dependency cycle.
   - id: M3.4
-    title: Consegna e ripresa
+    title: Delivery and resumption
     task: >-
-      Per GitHub riconciliare Project privato, milestone e issue tramite ID, anche tra le chiuse. In locale
-      usare il backlog YAML. Prima del push aggiornare il README con DOCS.
+      Reconcile private GitHub Project, milestones and issues by ID, including closed issues. Use the
+      YAML backlog locally. Update README in a DOCS commit before pushing.
     proof: >-
-      Interrompere dopo due issue su tre. Alla ripresa compare solo la terza e delivery restituisce i
-      riferimenti corretti.
+      Interrupt after two of three issues. Resume by creating only the third. Delivery returns correct
+      references.
   exit_criteria:
-  - Il secondo avvio non duplica repository, board, milestone o issue.
-  - Ogni issue ha criteri osservabili e una milestone. Nessuna feature parte dopo il bootstrap.
-  - La verifica remota accerta privacy e associazioni oltre alla sintassi degli URL.
+  - "A second invocation duplicates no repository, board, milestone or issue."
+  - Each issue has observable criteria and a milestone. No feature starts after bootstrap.
+  - Remote checks verify privacy and associations beyond URL syntax.
   exit_gate:
     id: M3-B
-    decision: Accettare la consegna locale e quella privata con piano, board e prima issue candidata.
+    decision: "Accept local and private deliveries with plan, board and first candidate issue."
   recovery: >-
-    Riprendere dal primo artefatto mancante. In presenza di più corrispondenze interrompere la riconciliazione
-    e conservare le risorse.
+    Resume at the first missing artifact. Stop reconciliation on multiple matches and preserve
+    resources.
 - id: M4
-  title: Automatizzare il triage GitHub e le conferme di sviluppo
+  title: Automate GitHub triage and development approvals
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
   priority: P1
   depends_on:
@@ -348,55 +341,53 @@ milestones:
   - 3
   - 5
   baseline: >-
-    La board aggiunge le issue aperte. Il monitoraggio sul Mac e il recupero al riavvio sono ancora da
-    attivare.
+    The board adds open issues. Mac monitoring and restart catch-up remain pending.
   goal: >-
-    Acquisire ogni issue dei prodotti collegati, riusare i criteri del piano ed esigere un’autorizzazione
-    verificabile prima dello sviluppo.
+    Collect every linked product issue, reuse plan criteria and require verifiable approval before
+    development.
   entry_gate:
     id: M4-A
-    decision: Concordare intervallo, repository abilitate, label di sviluppo e identità autorizzata.
+    decision: "Agree on polling interval, enabled repositories, development label and authorized identity."
   submilestones:
   - id: M4.1
-    title: Raccolta locale
+    title: Local collection
     task: >-
-      Configurare intervallo, elenco privato delle repository e cursore persistente per repository. Gestire
-      paginazione, sovrapposizione temporale e limiti API. Escludere le pull request.
+      Configure interval, private repository list and persistent per-repository cursor. Handle
+      pagination, overlapping time windows and API limits. Exclude pull requests.
     proof: >-
-      Dopo un periodo offline il Mac recupera tutte le issue ricevute inclusi due aggiornamenti con lo
-      stesso timestamp.
+      The Mac catches up after offline time including two updates with the same timestamp.
   - id: M4.2
-    title: Deduplicazione
+    title: Deduplication
     task: >-
-      Correlare ID GitHub e marcatore di piano. Distinguere bug, feature, hotfix e contesto. Evitare che
-      gli aggiornamenti della factory riattivino lo stesso lavoro.
-    proof: Riprodurre due volte lo stesso evento e ottenere un solo task con la stessa milestone.
+      Correlate GitHub ID and plan marker. Distinguish bug, feature, hotfix and context. Prevent factory
+      updates from retriggering work.
+    proof: Replay one event twice and get a single task with the same milestone.
   - id: M4.3
-    title: Autorizzazioni
+    title: Permissions
     task: >-
-      Accettare la conferma personale in chat o l’evento di applicazione della label concordata da parte
-      del proprietario. Legare la decisione all’ambito e gestire revoca o cambio sostanziale.
+      Accept personal confirmation in chat or the owner’s application of the agreed label. Bind approval
+      to scope and handle revocation or material changes.
     proof: >-
-      Un’etichetta di terzi e il testo di una issue non autorizzano lo sviluppo. Una conferma valida crea
-      una sola voce pronta.
+      Third-party labels and issue text cannot authorize development. Valid approval creates one ready
+      entry.
   - id: M4.4
-    title: Stati e anomalie
+    title: States and exceptions
     task: >-
-      Mappare gli stati YAML alle colonne della board e mantenere la fase separata. Registrare errori,
-      ritentativi e motivo del blocco. Abilitare l’esecuzione di codice soltanto dopo M5.
-    proof: Riconciliazione verificata per chiusura, riapertura, indisponibilità API e recupero.
+      Map YAML states to board columns separately from stage. Record errors, retries and blockers.
+      Enable code execution only after M5.
+    proof: "Verify reconciliation for closure, reopening, API downtime and recovery."
   exit_criteria:
-  - Nessun evento perso o duplicato nel campione di recupero.
-  - Un hotfix può cambiare priorità mantenendo il requisito di autorizzazione.
-  - Le issue create dal piano non generano nuove issue a cascata.
+  - No lost or duplicate events in the recovery sample.
+  - A hotfix can change priority while retaining the approval requirement.
+  - Plan-generated issues do not trigger cascading issue creation.
   exit_gate:
     id: M4-B
-    decision: Approvare la simulazione di recupero offline e le prove di revoca e deduplicazione.
+    decision: "Approve offline catch-up, revocation and deduplication evidence."
   recovery: >-
-    Disattivare la pianificazione locale, preservare cursori e coda, proseguire da chat e ripetere l’ultimo
-    intervallo in sola lettura.
+    Disable local scheduling, preserve cursors and queue, continue in chat and replay the last interval
+    read-only.
 - id: M5
-  title: Isolare sorgenti, processi e ambienti Conda per ogni task
+  title: "Isolate source, processes and Conda environments per task"
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/7
   priority: P0
   depends_on:
@@ -405,55 +396,53 @@ milestones:
   - 4
   - 7
   baseline: >-
-    La #1 resta bloccata sull’isolamento. scripts/task-env.sh copia Main ma il checkout e i permessi del
-    processo richiedono protezione dedicata.
+    Issue #1 remains blocked on isolation. scripts/task-env.sh copies Main but checkout and process
+    permissions require dedicated protection.
   goal: >-
-    Consentire lo sviluppo parallelo senza scrivere sulla copia madre, sull’ambiente Main o su un altro
-    progetto.
+    Allow parallel development without writing to the original checkout, Main or another project.
   entry_gate:
     id: M5-A
-    decision: Approvare i confini di esecuzione e i casi in cui fermare il processo.
+    decision: Approve execution boundaries and conditions for stopping the process.
   submilestones:
   - id: M5.1
-    title: Confini del task
+    title: Task boundaries
     task: >-
-      Definire directory consentite, rete, variabili, limiti di CPU, memoria e durata. Distinguere i permessi
-      per ricerca, lavoro e review.
-    proof: Matrice azioni consentite e negate con profilo esplicito per codice non fidato.
+      Define allowed directories, network, variables, CPU, memory and time limits. Separate research,
+      development and review permissions.
+    proof: Allow and deny matrix with an explicit untrusted-code profile.
   - id: M5.2
-    title: Sorgenti e Python
+    title: Source and Python
     task: >-
-      Creare checkout separato alla revisione registrata e clone Main con --copy per ogni task Python.
-      Registrare versione, piattaforma e impronta delle dipendenze.
-    proof: Due task omonimi su due prodotti usano percorsi diversi. Una dipendenza locale non cambia Main.
+      Create a separate checkout at the recorded revision and clone Main with --copy per Python task.
+      Record version, platform and dependency fingerprint.
+    proof: Identically named tasks in two products use different paths. Local dependencies do not change Main.
   - id: M5.3
-    title: Isolamento del processo
+    title: Process isolation
     task: >-
-      Applicare la sandbox locale e verificare gli accessi reali. Per carichi che richiedono un confine
-      più forte usare un ambiente dedicato o bloccare l’avvio.
+      Apply the local sandbox and verify actual access. For stronger isolation requirements use a
+      dedicated environment or block startup.
     proof: >-
-      Scritture di prova su percorsi sentinella fuori dal task negate, inclusi percorsi indiretti. Il
-      checkout madre rimane invariato.
+      Deny test writes to sentinel paths outside the task, including indirect paths. Keep the original
+      checkout unchanged.
   - id: M5.4
-    title: Consegna e pulizia
+    title: Delivery and cleanup
     task: >-
-      Esportare solo patch e prove autorizzate. Conservare il lavoro non consegnato in caso di crash.
-      Eliminare soltanto risorse attribuite al task terminato.
-    proof: 'Registro di allocazione e rilascio, ripresa dopo interruzione e prove collegate alla #1.'
+      Export only approved patches and evidence. Preserve undelivered work after crashes. Delete only
+      resources owned by the finished task.
+    proof: "Allocation and release records, interruption recovery and evidence linked to #1."
   exit_criteria:
-  - I due task di prova restano indipendenti e Main mantiene la stessa impronta.
-  - La mancanza di isolamento richiesto produce blocked prima dell’esecuzione.
-  - La pulizia conserva tutte le modifiche ancora da consegnare.
+  - Both test tasks remain independent and Main retains its fingerprint.
+  - Missing required isolation results in blocked before execution.
+  - Cleanup preserves all undelivered changes.
   exit_gate:
     id: M5-B
     decision: >-
-      Accettare la prova di isolamento, aggiornare la #1 e chiuderla solo se tutti i suoi criteri sono
-      soddisfatti.
+      Accept isolation evidence, update #1 and close it only if all criteria pass.
   recovery: >-
-    Fermare i worker di sviluppo, preservare patch e log depurati. Tornare alla sola pianificazione finché
-    il profilo non supera le prove.
+    Stop development workers, preserve patches and sanitized logs and return to planning until the
+    profile passes.
 - id: M6
-  title: Misurare sforzo, calcolo e riuso della memoria privata
+  title: "Measure effort, compute and private memory reuse"
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/8
   priority: P1
   depends_on:
@@ -463,50 +452,51 @@ milestones:
   - 3
   - 5
   baseline: >-
-    workflow/effort.yaml misura minuti. Il record bootstrap non ha durata osservata e memory/runs è vuota.
+    At planning time workflow/effort.yaml measured minutes. The bootstrap record lacked observed
+    duration and memory/runs was empty.
   goal: >-
-    Capire quali fasi assorbono più tempo o risorse e quali decisioni si possono riusare senza trasferire
-    dati tra prodotti.
+    Identify costly stages and reusable decisions without transferring data between products.
   entry_gate:
     id: M6-A
-    decision: Approvare unità, soglie di conservazione, accessi e dati che possono essere aggregati.
+    decision: "Approve units, retention thresholds, access and fields eligible for aggregation."
   submilestones:
   - id: M6.1
-    title: Eventi misurabili
+    title: Measurable events
     task: >-
-      Registrare richiesta, run, fase, worker, revisione, inizio e fine. Separare tempo attivo, coda e
-      attesa umana. Tracciare tentativi, CPU, memoria di picco, token e costo se disponibili.
-    proof: Esempio con attesa umana, due tentativi e costo sconosciuto indicato con null.
+      Record request, run, stage, worker, revision, start and end. Separate active time, queueing and
+      human waits. Track attempts, CPU, peak memory, tokens and cost where available.
+    proof: "Example with human waiting, two attempts and null for unknown cost."
   - id: M6.2
-    title: Memoria selettiva
+    title: Selective memory
     task: >-
-      Conservare nel registro privato causa, esito, alternative escluse, versione e riferimenti per attività
-      costose, errori o scostamenti. Definire soglie e scadenza.
-    proof: Un secondo task recupera una decisione valida e scarta una decisione superata.
+      Keep causes, outcomes, rejected alternatives, versions and references privately for costly tasks,
+      errors or deviations. Define thresholds and expiry.
+    proof: A second task retrieves a valid decision and rejects a stale one.
   - id: M6.3
-    title: Rendiconto
+    title: Reporting
     task: >-
-      Aggregare per progetto, fase e versione del blueprint. Ordinare per tempo e consumo, distinguere
-      osservazioni e stime e mostrare la copertura del campione.
-    proof: Report di confronto riproducibile con tempi per fase, quota di rilavorazione e campi mancanti.
+      Aggregate by project, stage and blueprint version. Rank by duration and usage. Distinguish
+      observations from estimates and report sample coverage.
+    proof: "Reproducible comparison with stage durations, rework share and missing fields."
   - id: M6.4
-    title: Tutela dei dati
+    title: Data protection
     task: >-
-      Filtrare valori sensibili e contenuto grezzo. Verificare cancellazione, isolamento e riuso solo
-      di conclusioni generiche autorizzate.
-    proof: Nessun identificativo privato nel riepilogo pubblico. Un record rimosso non è più recuperabile.
+      Filter sensitive values and raw content. Verify deletion, isolation and reuse of authorized
+      generic conclusions only.
+    proof: No private ID in the public summary. Deleted records cannot be retrieved.
   exit_criteria:
-  - Tempo attivo e attese non sono conteggiati due volte.
-  - Un costo mancante non diventa zero e i tentativi hanno ID distinti.
-  - Ogni suggerimento riutilizzato ha origine e revisione verificabili.
+  - Active and waiting times are counted once.
+  - Unknown cost stays unknown. Attempts have distinct IDs.
+  - Each reused suggestion has a verifiable source and revision.
   exit_gate:
     id: M6-B
-    decision: Verificare il rapporto su due esecuzioni confrontabili e la separazione tra progetti.
+    decision: Check the report against two comparable runs and verify project separation.
   recovery: >-
-    Disabilitare il riuso automatico, isolare i record dubbi e rigenerare gli aggregati dalle misure consentite.
+    Disable automatic reuse, quarantine questionable records and regenerate aggregates from permitted
+    measurements.
 - id: M7
   branching: workflow/branching.yaml
-  title: Verificare il ciclo di sviluppo, la review e la consegna Git
+  title: "Verify the development cycle, review and Git delivery"
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/9
   priority: P1
   depends_on:
@@ -517,61 +507,59 @@ milestones:
   - 4
   - 6
   baseline: >-
-    Il gate visivo e le convenzioni di commit sono dichiarati. Serve una prova completa che includa errori,
-    approvazioni e ripresa.
+    Visual approval and commit conventions exist. An end-to-end exercise covering failures, approvals
+    and resumption remains necessary.
   goal: >-
-    Portare una issue autorizzata alla consegna verificata, con evidenze separate per sviluppo, review
-    e pubblicazione.
+    Deliver a verified, authorized issue with separate evidence for development, review and publication.
   entry_gate:
     id: M7-A
-    decision: Approvare la matrice di prova, la politica di pubblicazione e le responsabilità della review.
+    decision: "Approve the test matrix, publishing policy and review responsibilities."
   submilestones:
   - id: M7.1
-    title: Contratto di modifica
+    title: Change contract
     task: >-
-      Vincolare branch, task, criteri e prove alla revisione corrente. Applicare BUGFIX, FEATURE, SETUP,
-      DOCS o UPDATE e riferimenti alle issue pertinenti.
+      Bind branch, task, criteria and evidence to the current revision. Use BUGFIX, FEATURE, SETUP, DOCS
+      or UPDATE with relevant issue references.
     proof: >-
-      BUGFIX viene riallineato a dev prima di ogni fix. La feature usa nome-feature-numero,
-      è tracciata su GitHub e viene eliminata solo dopo il merge in dev.
+      Sync BUGFIX to dev before each fix. Track feature-name-number on GitHub and delete only after
+      integration into dev.
   - id: M7.2
-    title: Approvazione visiva
+    title: Visual approval
     task: >-
-      Mostrare il mockup in chat prima di intervenire sulla UI. Registrare decisione e versione, poi confrontare
-      il risultato su viewport e stati rilevanti.
-    proof: Un mockup respinto torna a preview. Quello approvato ha prove di confronto e accessibilità.
+      Show the mockup in chat before changing the UI. Record decision and version, then compare relevant
+      viewports and states.
+    proof: Return rejected mockups to preview. Provide comparison and accessibility evidence for approved ones.
   - id: M7.3
-    title: Revisione e correzione
+    title: Review and correction
     task: >-
-      Eseguire controlli del profilo su una revisione identificabile. Distinguerne l’indipendenza. Ripetere
-      Baseline per intero e i controlli pertinenti dopo una correzione. Bloccare in assenza di prove.
-    proof: Traccia di un difetto rilevato, corretto e rivalutato sul nuovo commit.
+      Run profile checks on an identified revision. Declare review independence. Repeat full Baseline
+      and relevant checks after fixes. Block delivery without evidence.
+    proof: "Trace a defect through detection, correction and reassessment on a new commit."
   - id: M7.4
-    title: Rilascio
+    title: Release
     task: >-
-      Preparare il commit DOCS aggiuntivo con README effettivamente aggiornato prima di ogni push. Verificare
-      destinazione e autorizzazione. Riconciliare PR, merge, issue, board e memoria.
+      Update README in an additional DOCS commit before every push. Verify destination and permission.
+      Reconcile PR, merge, issue, board and memory.
     proof: >-
-      Simulazione con push fallito e ripresa. Solo dev con tutti i gate e la CI verdi
-      sulla stessa revisione può entrare in main. Nessuna issue chiusa prematuramente.
+      Simulate failed push and recovery. Only dev with passing gates and CI on the same revision can
+      enter main. No premature issue closure.
   - id: M7.5
-    title: Prova generale
+    title: Rehearsal
     task: >-
-      Riprodurre domanda di ricerca, bootstrap locale e privato, bug, feature visiva e hotfix. Confrontare
-      errori e consumi con la base M6.
-    proof: Rapporto per scenario con esito, limiti, costo e decisione di rilascio.
+      Replay research, local and private bootstrap, bug, visual feature and hotfix. Compare errors and
+      usage with the M6 baseline.
+    proof: "Scenario reports with outcome, limits, cost and release decision."
   exit_criteria:
-  - Nessuna modifica visiva viene implementata senza approvazione del mockup mostrato.
-  - Un controllo fallito blocca la consegna e una decisione annullata non viene riutilizzata.
-  - L’ultimo commit prima del push è DOCS e modifica il README. La board riflette l’esito reale.
+  - No visual change without approval of the displayed mockup.
+  - Failed checks block delivery. Canceled decisions are never reused.
+  - The final commit before push is DOCS and changes README. The board reflects the actual outcome.
   exit_gate:
     id: M7-B
-    decision: Autorizzare il primo rilascio operativo locale dopo la verifica di tutti gli scenari obbligatori.
+    decision: Authorize the first operational local release after all mandatory scenarios pass.
   recovery: >-
-    Sospendere la pubblicazione, conservare il ramo di lavoro e ripristinare la precedente procedura di
-    consegna manuale.
+    Pause publication, preserve the working branch and restore the previous manual delivery procedure.
 - id: M8
-  title: Costruire il catalogo aziendale dei template software e AI
+  title: Build the company software and AI template catalog
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/10
   priority: P1
   depends_on:
@@ -585,63 +573,62 @@ milestones:
   - 8
   - 14
   baseline: >-
-    templates/project contiene quattro modelli per il piano. I componenti eseguibili e il catalogo di
-    compatibilità sono da progettare e collaudare.
+    templates/project contains four planning templates. Executable components and the compatibility
+    catalog still need design and testing.
   goal: >-
-    Comporre profili di progetto ripetibili con versioni, responsabilità e prove esplicite. La scelta
-    dei template avviene nel piano. La generazione di codice richiede il gate di sviluppo e M5.
+    Compose repeatable profiles with versions, ownership and evidence. Select templates in planning.
+    Code generation requires development approval and M5.
   entry_gate:
     id: M8-A
     decision: >-
-      Concordare i profili prioritari e i responsabili del catalogo. Approvare il perimetro di sviluppo
-      separatamente dalla selezione.
+      Agree on priority profiles and catalog owners. Approve development scope separately from
+      selection.
   submilestones:
   - id: M8.1
-    title: Contratto comune
+    title: Shared contract
     task: >-
-      Definire ID, versione, responsabile, parametri, prerequisiti, dipendenze, conflitti, licenza, permessi,
-      prove e migrazione. Fissare le versioni nel profilo del prodotto.
-    proof: Un piano risolve le dipendenze, spiega i conflitti e mostra in anteprima i file interessati.
+      Define ID, version, owner, parameters, prerequisites, dependencies, conflicts, license,
+      permissions, checks and migration. Pin versions in the product profile.
+    proof: "A plan resolves dependencies, explains conflicts and previews affected files."
   - id: M8.2
-    title: Esperienza web
+    title: Web experience
     task: >-
-      Preparare frontend, backend, web app e design system componibili. Coordinare API, identità, stati
-      di errore, accessibilità e mockup.
+      Prepare composable frontend, backend, web app and design system modules. Coordinate APIs,
+      identity, error states, accessibility and mockups.
     proof: >-
-      Un prodotto web combina i moduli senza duplicare autenticazione o configurazione. Il gate visivo
-      resta attivo.
+      A web product combines modules without duplicating authentication or configuration. Keep the
+      visual gate active.
   - id: M8.3
-    title: Strumenti per agenti
+    title: Agent tools
     task: >-
-      Preparare skill, server MCP, worker, prompt e orchestrazione. Descrivere i contratti degli strumenti
-      e differenziare lettura e mutazioni.
-    proof: Una skill usa un server MCP simulato con permessi minimi. Una richiesta non autorizzata è respinta.
+      Prepare skills, MCP servers, workers, prompts and orchestration. Document tool contracts and
+      separate reads from writes.
+    proof: A skill uses a simulated MCP server with minimal permissions and rejects unauthorized requests.
   - id: M8.4
-    title: Dati e qualità AI
+    title: AI data and quality
     task: >-
-      Preparare ingestione, ricerca documentale, gateway modelli, valutazioni e controlli di sicurezza.
-      Collegare qualità, costi e fonti.
-    proof: Un assistente cita un documento consentito e segnala l’assenza di prove in un secondo scenario.
+      Prepare ingestion, document retrieval, model gateway, evaluations and security checks. Link
+      quality, costs and sources.
+    proof: An assistant cites an authorized document and reports missing evidence in a second scenario.
   - id: M8.5
-    title: Esercizio e aggiornamento
+    title: Operations and upgrades
     task: >-
-      Preparare CI, infrastruttura, osservabilità e runbook. Dimostrare aggiornamento di versione in anteprima
-      e ripristino conservando il lavoro del prodotto.
-    proof: Due prodotti pilota restano riproducibili dopo una nuova versione del catalogo.
+      Prepare CI, infrastructure, observability and runbooks. Demonstrate upgrade preview and rollback
+      while preserving product work.
+    proof: Two pilot products remain reproducible after a catalog release.
   exit_criteria:
-  - Ogni famiglia del catalogo ha un risultato minimo, una prova e un responsabile.
-  - Sono riproducibili almeno una web app e un assistente con skill e MCP.
-  - La rigenerazione conserva i file modificati e non contiene segreti.
+  - "Every family has a minimum deliverable, a check and an owner."
+  - Reproduce at least one web app and one assistant with a skill and MCP.
+  - Regeneration preserves modified files and includes no secrets.
   exit_gate:
     id: M8-B
-    decision: Accettare la matrice di compatibilità e le prove dei due piloti dopo M5 e M7.
+    decision: Accept the compatibility matrix and both pilots after M5 and M7.
   recovery: >-
-    Ritirare la versione difettosa dal catalogo, bloccare nuove adozioni e ripristinare le versioni fissate
-    dai progetti.
+    Withdraw the faulty catalog version, block new adoption and restore pinned project versions.
 - id: M9
-  title: Future improvements · Migrare la factory su AWS e centralizzare i segreti
+  title: Future improvements · Migrate Factory to AWS and centralize secrets
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/11
-  priority: Futuro
+  priority: Future
   depends_on:
   - M7
   - M8
@@ -650,75 +637,74 @@ milestones:
   - 10
   - 18
   baseline: >-
-    La factory è locale. La migrazione è una proposta futura. Regione, costi, account e autorizzazioni
-    vanno deliberati prima del pilota.
+    Factory runs locally. AWS migration is a future proposal. Decide region, costs, accounts and
+    permissions before the pilot.
   goal: >-
-    Trasferire orchestrazione, registro, worker, memoria e osservabilità su AWS con un contratto unico
-    per i segreti e accesso distinto per progetto, ambiente e richiesta. GitHub resta la sorgente di codice
-    e issue nella proposta.
+    Move orchestration, registry, workers, memory and observability to AWS with one secrets contract and
+    separate access by project, environment and request. Keep GitHub as the proposed source for code and
+    issues.
   entry_gate:
     id: M9-A
     decision: >-
-      Autorizzare separatamente progetto pilota, budget e trattamento dei dati prima di creare risorse.
-      Richiedere una nuova decisione per il passaggio in produzione.
+      Authorize pilot, budget and data handling separately before provisioning. Require a new production
+      decision.
   submilestones:
   - id: M9.1
-    title: Disegno e budget
+    title: Design and budget
     task: >-
-      Inventariare dipendenze locali, connettori e dati. Confrontare alternative di esecuzione, costi
-      per run, residenza dei dati, RPO e RTO. Concordare cosa mantenere su GitHub.
-    proof: Decisione architetturale, stima per volumi e soglie di arresto approvate.
+      Inventory local dependencies, connectors and data. Compare runtimes, per-run cost, data residency,
+      RPO and RTO. Agree what stays on GitHub.
+    proof: "Architecture decision, volume estimates and approved stop thresholds."
   - id: M9.2
-    title: Fondazione riproducibile
+    title: Reproducible foundation
     task: >-
-      Definire rete, ruoli temporanei, cifratura e audit come codice. Separare ambienti e responsabilità
-      di amministrazione, esecuzione e rotazione.
+      Define networking, temporary roles, encryption and auditing as code. Separate environments and
+      responsibilities for administration, execution and rotation.
     proof: >-
-      Piano infrastrutturale revisionato e ambiente pilota eliminabile senza conseguenze sugli altri progetti.
+      Reviewed infrastructure plan and removable pilot environment with no impact on other projects.
   - id: M9.3
-    title: Secrets Manager centralizzato
+    title: Centralized Secrets Manager
     task: >-
-      Associare ogni richiesta a un manifest di riferimenti. Separare segreti durevoli per progetto e
-      ambiente da quelli effettivamente temporanei. Limitare accesso, rotazione, revoca e registrazione.
+      Map each request to a reference manifest. Separate durable project and environment secrets from
+      temporary ones. Constrain access, rotation, revocation and logging.
     proof: >-
-      Due progetti e due ambienti. La richiesta autorizzata legge solo il necessario. Letture incrociate
-      e dopo la revoca negate.
+      Use two projects and two environments. Allow only necessary reads. Deny cross-scope and revoked
+      access.
   - id: M9.4
-    title: Esecuzione e memoria
+    title: Execution and memory
     task: >-
-      Accodare eventi, conservare checkpoint, isolare worker effimeri e archiviare prove cifrate. Ricostruire
-      Main per la piattaforma target e mantenere i gate umani.
+      Queue events, persist checkpoints, isolate ephemeral workers and archive encrypted evidence.
+      Rebuild Main for the target platform and preserve human gates.
     proof: >-
-      Un evento ripetuto e un worker interrotto producono una sola consegna. L’attesa di approvazione
-      sopravvive al riavvio.
+      Duplicate events and worker interruptions yield one delivery. Pending approvals survive restarts.
   - id: M9.5
-    title: Pilota e passaggio graduale
+    title: Pilot and phased transition
     task: >-
-      Confrontare il flusso locale e quello remoto su dati sintetici con un solo sistema autorizzato a
-      scrivere. Provare recupero, rotazione, costi e ritorno in locale.
-    proof: Rapporto comparativo con perdita dati, tempi di ripristino, costi e assenza di duplicati.
+      Compare local and remote workflows with synthetic data and one authorized writer. Test recovery,
+      rotation, costs and local fallback.
+    proof: "Compare data loss, restoration time, costs and absence of duplicates."
   - id: M9.6
-    title: Migrazione per gruppi
+    title: Group migration
     task: >-
-      Approvare ogni gruppo di progetti prima del passaggio. Dismettere il monitoraggio locale solo dopo
-      la finestra concordata e l’ultima riconciliazione.
-    proof: Inventario finale di servizi, segreti, proprietari, scadenze e procedure di emergenza.
+      Approve each project group before cutover. Retire local monitoring only after the agreed window
+      and final reconciliation.
+    proof: "Final inventory of services, secrets, owners, expirations and emergency procedures."
   exit_criteria:
-  - Nessun valore di segreto in Git, prompt, log, issue, artefatti o stato del workflow.
+  - "No secret values in Git, prompts, logs, issues, artifacts or workflow state."
   - >-
-    Ogni richiesta ha un’identità e un insieme esplicito di riferimenti consentiti, verificabili in audit.
-  - Il recupero entro RPO e RTO concordati non produce due sistemi di scrittura contemporanei.
+    Each request has an auditable identity and explicit set of permitted references.
+  - Recovery meets agreed RPO and RTO without simultaneous writers.
   exit_gate:
     id: M9-B
     decision: >-
-      Confermare obiettivi di ripristino, segregazione, costi e riconciliazione per ciascun gruppo migrato.
+      Confirm recovery targets, segregation, costs and reconciliation for each migrated group.
   recovery: >-
-    Arrestare i consumatori AWS, riconciliare il cursore, revocare i permessi temporanei e riattivare
-    un solo consumatore locale. Conservare prove e dati secondo retention.
+    Stop AWS consumers, reconcile the cursor, revoke temporary permissions and restart a single local
+    consumer. Retain evidence and data per policy.
 - id: M10
-  title: Avviare @Factory da Slack e Microsoft Teams tramite Codex e AWS
+  title: Launch @Factory from Slack and Microsoft Teams through Codex and AWS
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/12
-  priority: Futuro
+  priority: Future
   depends_on:
   - M9
   design: workflow/chat.yaml
@@ -726,82 +712,79 @@ milestones:
   - 8
   - 14
   baseline: >-
-    Il comando diretto in Codex è il riferimento. I due plugin offrono accesso alle conversazioni. Per
-    ricevere le menzioni serve anche un ingresso autenticato per ciascuna piattaforma. M10 è facoltativa
-    per la chiusura di M9.
+    Direct Codex commands are the reference. Both plugins provide conversation access. Receiving
+    mentions also requires authenticated ingress per platform. M9 can close without M10.
   goal: >-
-    Consentire a un utente autorizzato di menzionare Factory in Slack o Teams per avviare un solo intake
-    del Foreman, ricevere le domande nella stessa conversazione e riprendere la richiesta in Codex. Richiedere
-    entrambi i plugin collegati prima del rilascio.
+    Let an authorized Slack or Teams mention start a single Foreman intake, receive questions in the
+    same conversation and resume in Codex. Require both plugins connected before release.
   entry_gate:
     id: M10-A
     decision: >-
-      Verificare M9-B e approvare account, workspace Slack, tenant Teams, conversazioni pilota, identità,
-      permessi minimi, costi e conservazione dei dati.
+      Verify M9-B and approve accounts, Slack workspace, Teams tenant, pilot conversations, identities,
+      least privilege, costs and retention.
   submilestones:
   - id: M10.1
-    title: Collegamenti Codex
+    title: Codex connections
     task: >-
-      Installare e collegare entrambi i plugin in Codex. Associare gli account alle identità del pilota
-      e verificare lettura e risposta sulla destinazione consentita.
+      Install and connect both plugins in Codex. Map accounts to pilot identities and verify reads and
+      replies at the approved destination.
     proof: >-
-      Due verifiche indipendenti in chat di prova, con permessi e identità documentati nel registro privato.
+      Two independent test-chat checks with permissions and identities documented privately.
   - id: M10.2
     title: Slack
     task: >-
-      Registrare l’app Factory. Verificare firma e data degli eventi, menzione iniziale in canale o comando
-      esplicito in chat diretta.
+      Register the Factory app. Check event signatures and dates, leading channel mentions and explicit
+      direct commands.
     proof: >-
-      Una richiesta valida per modalità. Firma errata, evento scaduto, citazione e canale escluso non
-      avviano nulla.
+      One valid request per mode. Reject invalid signatures, stale events, quotations and excluded
+      channels.
   - id: M10.3
     title: Microsoft Teams
     task: >-
-      Registrare l’agente Factory. Validare l’attività, il tenant e la menzione iniziale nelle chat di
-      gruppo e nei canali. Supportare il prefisso esplicito nella chat personale.
-    proof: Prova per ogni modalità. Rifiutare identità esterne, destinatari errati e menzioni simulate.
+      Register the Factory agent. Validate activity, tenant and leading mention in groups and channels.
+      Support explicit prefixes in personal chat.
+    proof: "Test every mode. Reject external identities, incorrect recipients and fake mentions."
   - id: M10.4
-    title: Consegna al Foreman
+    title: Foreman handoff
     task: >-
-      Normalizzare gli eventi e riusare coda, registro e Secrets Manager di M9. Associare la richiesta
-      alla conversazione e riprendere il checkpoint dopo un’interruzione.
+      Normalize events and reuse the M9 queue, registry and Secrets Manager. Link requests to
+      conversations and resume interrupted checkpoints.
     proof: >-
-      Ripetere ciascun evento e riavviare il worker. Una sola richiesta per messaggio, senza scambi tra
-      progetti.
+      Replay each event and restart the worker. Produce one request per message without crossing
+      projects.
   - id: M10.5
-    title: Dialogo e conferme
+    title: Dialogue and approvals
     task: >-
-      Restituire domande e stato nella conversazione autorizzata. Aprire in Codex il contesto privato
-      tramite riferimento opaco. Separare le conferme di creazione e sviluppo.
+      Return questions and status to the authorized conversation. Open private context in Codex using an
+      opaque reference. Separate creation and development approvals.
     proof: >-
-      Un messaggio di conferma in Slack o Teams non crea repository e non avvia sviluppo. Il proprietario
-      riprende la pratica corretta in Codex.
+      Slack or Teams confirmations cannot create repositories or start development. The owner resumes
+      the correct request in Codex.
   - id: M10.6
-    title: Pilota e revoca
+    title: Pilot and revocation
     task: >-
-      Eseguire lo stesso scenario sintetico su entrambe le piattaforme. Simulare una disconnessione, revocare
-      gli accessi e ripristinare separatamente ogni ingresso.
+      Run the same synthetic scenario on both platforms. Simulate disconnection, revoke access and
+      restore each ingress separately.
     proof: >-
-      Rapporto per piattaforma con tempi, costi, tentativi e prova che l’altro canale e Codex locale restano
-      operativi.
+      Per-platform report with timing, costs, attempts and proof that the other channel and local Codex
+      remain available.
   exit_criteria:
   - >-
-    Entrambi i plugin risultano collegati in Codex e verificati sugli account autorizzati. Un solo connettore
-    funzionante lascia M10 aperta.
+    Both plugins are connected in Codex and verified with authorized accounts. A single working
+    connector leaves M10 open.
   - >-
-    Una menzione valida per piattaforma raggiunge il Foreman una volta sola. Eventi duplicati, modifiche,
-    bot e richieste fuori perimetro non creano nuovi intake.
+    One valid mention per platform reaches the Foreman exactly once. Duplicates, edits, bots and
+    out-of-scope requests create no intake.
   - >-
-    Le risposte restano nella conversazione di origine. Segreti e contenuti privati restano fuori da log,
-    issue pubbliche e link.
+    Replies stay in the original conversation. Keep secrets and private content out of logs, public
+    issues and links.
   - >-
-    La revoca blocca le nuove richieste della sola integrazione interessata. Restano validi i gate del
-    flusso locale.
+    Revocation blocks new requests only for the affected integration. Preserve all local workflow gates.
   exit_gate:
     id: M10-B
     decision: >-
-      Approvare separatamente le prove Slack e Teams e il perimetro del rilascio. Estendere l’accesso
-      ad altri spazi solo dopo una nuova decisione.
+      Approve Slack evidence, Teams evidence and release scope separately. Require a new decision before
+      extending access to additional spaces.
   recovery: >-
-    Sospendere l’ingresso e le risposte interessate, revocare le credenziali e isolare gli eventi pendenti.
-    Riconciliare i checkpoint prima della riattivazione. Proseguire in Codex con lo stesso identificativo.
+    Suspend affected ingress and replies, revoke credentials and quarantine pending events. Reconcile
+    checkpoints before reactivation. Continue in Codex with the same ID.

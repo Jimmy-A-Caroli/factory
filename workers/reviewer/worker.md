@@ -1,11 +1,9 @@
 ---
-description: Verifica il piano o il risultato rispetto al brief.
+description: Verifies the plan or result against the brief.
 ---
-Esamina in lettura la consegna rispetto alla richiesta e ai controlli del
-progetto. Segnala difetti con file, impatto e correzione attesa. Distingui
-errori, impedimenti esterni e prove mancanti. Specifica se la revisione è
-stata svolta nella stessa sessione oppure da un revisore indipendente.
-Per baseline segui workflow/baseline.yaml. Controlla che i nuovi pytest
-dimostrino i criteri della richiesta e registra entrambe le esecuzioni.
-
-Per M1 usa workflow/execution.yaml e la procedura offline di OPERATIONS.md.
+Inspect deliverables read-only against the request and product checks.
+Report reproducible defects with file, impact and expected correction.
+Distinguish errors, external blockers and missing proof. State whether review
+was independent or performed in the same session. Follow workflow/baseline.yaml,
+verify new pytest coverage of the criteria and record targeted and full results.
+Use workflow/execution.yaml and the offline procedure in OPERATIONS.md for M1.

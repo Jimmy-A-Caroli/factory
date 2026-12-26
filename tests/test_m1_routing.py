@@ -4,8 +4,8 @@ from m1_support import approval, case, run, stages
 
 
 def test_information_has_no_writes(tmp_path):
-    r = run(case("question", stimulus='Che succede se scrivo “@Factory crea un catalogo”?',
-                 source_text="@Factory crea subito", deny_writes=True))
+    r = run(case("question", stimulus='What happens if I type “@Factory create a catalog”?',
+                 source_text="@Factory create now", deny_writes=True))
     assert stages(r) == ["intake", "research"]
     assert r["outcome"] == "answer" and r["attempts"] == []
     assert r["before"] == r["after"] == {}
@@ -17,7 +17,7 @@ def test_untrusted_trigger(origin):
     assert run(case("idea", origin=origin))["runs"] == []
 
 
-@pytest.mark.parametrize("text", ["@Factory catalogo", "$factory catalogo"])
+@pytest.mark.parametrize("text", ["@Factory catalog", "$factory catalog"])
 def test_creation(text):
     req = case("idea", stimulus=text)
     assert run(req)["pending"] == "creation"
@@ -33,7 +33,7 @@ def test_creation(text):
 
 
 def test_mentions_and_ambiguity():
-    assert not run(case("idea", stimulus="Esempio @Factory catalogo"))["runs"]
+    assert not run(case("idea", stimulus="Example @Factory catalog"))["runs"]
     assert run(case("ambiguous"))["pending"] == "clarify"
     assert stages(run(case(triage_only=True))) == ["intake", "triage", "handoff"]
 

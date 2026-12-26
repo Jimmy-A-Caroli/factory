@@ -5,8 +5,8 @@ estimate_bands:
   medium: [31, 120]
   large: [121, null]
 record_when:
-  - Il task supera la stima
-  - Una decisione richiede ricerca aggiuntiva
-  - Un tentativo fallisce o richiede revisione
-  - Fine del task
+  - The task exceeds the estimate
+  - A decision requires additional research
+  - An attempt fails or requires revision
+  - End of task
 record_fields: [task_id, stage, estimated_minutes, actual_minutes, cause, outcome, references]

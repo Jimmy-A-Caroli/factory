@@ -2,8 +2,8 @@ task_id: bootstrap
 stage: verify
 estimated_minutes: null
 actual_minutes: null
-cause: Analisi della specifica, installazione Miniforge, risoluzione e verifica dell'ambiente Main
-outcome: Ambiente Main installato; clone bootstrap e import delle dipendenze verificati
+cause: "Specification review, Miniforge installation, Main dependency resolution and verification"
+outcome: Installed Main and verified the bootstrap clone and imports.
 references:
   - memory/decisions/0001-environments.yaml
   - environment.yml

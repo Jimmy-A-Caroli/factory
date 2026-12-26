@@ -1,13 +1,13 @@
 schemaVersion: "0.2.0"
 name: Factory
-description: Coordinamento locale di più prodotti da Codex.
+description: Coordinate multiple products locally in Codex.
 repositories:
   - owner: Jimmy-A-Caroli
     name: factory
 workerDefaults:
   model: codex-local
 x-codex:
-  model_alias: Modello della sessione Codex attiva
+  model_alias: Active Codex session model
   entry: skills/factory/SKILL.md
   project: .factory/project.yaml
   bootstrap: workflow/bootstrap.yaml
@@ -18,121 +18,121 @@ blueprint:
   stages:
     intake:
       worker: foreman
-      prompt: Classifica l'intento, recupera il contesto privato e individua un eventuale progetto già esistente.
+      prompt: "Identify the intent, retrieve private context and look for an existing project."
       to:
         - stage: research
-          when: La richiesta è informativa o richiede ricerca preliminare.
+          when: The request is informative or requires preliminary research.
         - stage: discovery
-          when: Nuova idea o ripresa del bootstrap di un prodotto.
+          when: Start or resume product setup.
         - stage: triage
-          when: Issue o modifica di un prodotto esistente.
+          when: Issue or change for an existing product.
     research:
       worker: researcher
-      prompt: Analizza in lettura e restituisci al Foreman fonti, vincoli e punti aperti.
+      prompt: "Research in read-only mode. Return sources, constraints and open questions to the Foreman."
       to:
         - stage: discovery
-          when: L'utente ha chiesto di avviare un progetto.
+          when: The user asked to start a project.
         - stage: triage
-          when: L'utente ha chiesto di intervenire sul prodotto esistente.
+          when: The user requested a change to an existing product.
         - stage: end
-          when: Il Foreman ha consegnato la risposta informativa.
+          when: The Foreman delivered the informational response.
     discovery:
       worker: foreman
-      prompt: Segui workflow/bootstrap.yaml. Usa GrillMe per colmare le lacune e presenta obiettivo, destinazione e adattamenti.
+      prompt: "Follow workflow/bootstrap.yaml. Use GrillMe to fill gaps. Present the goal, destination and adaptations."
       gates:
         creation:
-          when: La destinazione e la creazione o adozione del progetto non sono già autorizzate.
-          prompt: Confermi nome, percorso, modalità e perimetro del bootstrap?
-          outputs: approved, revise oppure cancel
+          when: The owner has not yet authorized creating or adopting the destination.
+          prompt: "Do you confirm the name, path, mode and scope?"
+          outputs: "approved, revise or cancel"
       to:
         - stage: end
-          when: Richiesta annullata.
+          when: Request canceled.
         - stage: discovery
-          when: Servono modifiche alla proposta.
+          when: Changes to the proposal are needed.
         - stage: provision
-          when: Il bootstrap della destinazione è autorizzato.
+          when: The owner authorized setup.
     provision:
       worker: foreman
-      prompt: Riconcilia il registro. Crea o adotta il repository locale o privato approvato. Inizializza i file di pianificazione.
+      prompt: Reconcile the registry. Create or adopt the approved local or private repository and initialize planning files.
       to: plan
     plan:
       worker: task-worker
-      prompt: Scrivi brief, architettura, personalizzazioni, milestone e backlog YAML nel prodotto seguendo il contratto di bootstrap.
+      prompt: "Write the brief, architecture, adaptations, milestones and YAML backlog in the product under the bootstrap contract."
       to: plan_review
     plan_review:
       worker: reviewer
-      prompt: Controlla copertura del brief, dipendenze, criteri di uscita e coerenza del profilo con il progetto.
+      prompt: "Check brief coverage, dependencies, exit criteria and profile fit."
       to:
         - stage: plan
-          when: Ci sono lacune da correggere.
+          when: There are gaps to correct.
         - stage: board
-          when: Piano coerente e verificato.
+          when: Consistent and verified plan.
     board:
       worker: foreman
-      prompt: Per GitHub sincronizza board privata, milestone e issue. In locale consegna la board YAML. Verifica gli identificativi e i collegamenti.
+      prompt: "Sync the private GitHub board, milestones and issues or deliver the local YAML board. Verify IDs and links."
       to: handoff
     triage:
       worker: foreman
-      prompt: Recupera issue e piano. Riusa i criteri delle voci generate. Classifica impatto, dipendenze e approvazioni mancanti.
+      prompt: "Retrieve the issue and plan. Reuse generated criteria. Classify impact, dependencies and missing approvals."
       to:
         - stage: handoff
-          when: È richiesto il solo triage oppure l'issue attende l'autorizzazione.
+          when: Only triage is required or the issue awaits authorization.
         - stage: design
-          when: Richiesta di sviluppo da confermare o già autorizzata.
+          when: "Development requested, with approval pending or already granted."
     design:
       worker: foreman
-      prompt: Definisci ambito e criteri con GrillMe se necessario. Applica il profilo del prodotto e pianifica con Superpowers.
+      prompt: Define scope and criteria with GrillMe if necessary. Apply product profile and plan with Superpowers.
       gates:
         development:
-          when: Manca una conferma valida per questa specifica modifica.
-          prompt: Autorizzi lo sviluppo di questa issue con i criteri concordati?
-          outputs: approved, revise oppure cancel
+          when: This change lacks valid approval.
+          prompt: Do you authorize the development of this issue with the agreed criteria?
+          outputs: "approved, revise or cancel"
       to:
         - stage: end
-          when: Sviluppo annullato.
+          when: Development canceled.
         - stage: design
-          when: Richiesta revisione dell'ambito.
+          when: Request for revision of the scope.
         - stage: preview
-          when: Sviluppo autorizzato con modifica visiva.
+          when: Authorized development with visual modification.
         - stage: implement
-          when: Sviluppo autorizzato senza modifiche visive.
+          when: Authorized development without visual changes.
     preview:
       worker: foreman
-      prompt: Mostra il mockup direttamente in chat prima di implementare la modifica visiva.
+      prompt: Show the mockup directly in the chat before implementing the visual modification.
       gates:
         visual:
-          prompt: Approvi il mockup?
-          outputs: approved, revise oppure cancel
+          prompt: Do you approve the mockup?
+          outputs: "approved, revise or cancel"
       to:
         - stage: end
-          when: Modifica annullata.
+          when: Change canceled.
         - stage: preview
-          when: Richiesta revisione del mockup.
+          when: Requested revision of the mockup.
         - stage: implement
-          when: Mockup approvato.
+          when: Mockup approved.
     implement:
       worker: task-worker
-      prompt: Segui workflow/branching.yaml. Lavora da dev nella sandbox del task con clone di Main per Python. Registra ramo, issue, evidenze e sforzo.
+      prompt: "Follow workflow/branching.yaml. Start from dev in the task sandbox. Clone Main for Python. Record branch, issue, evidence and effort."
       to: baseline
     baseline:
       worker: reviewer
-      prompt: Esegui workflow/baseline.yaml sulla proposta. Registra base, revisione, test mirati e suite completa.
+      prompt: "Run workflow/baseline.yaml. Record the base, candidate, targeted tests and full suite."
       to:
         - stage: implement
-          when: Test mancanti, regressione o modifica dei test protetti.
+          when: "Missing tests, regression or modification of the protected tests."
         - stage: handoff
-          when: Controllo impossibile. Registra blocked senza autorizzare consegna o promozione.
+          when: Verification unavailable. Record blocked and prevent delivery and promotion.
         - stage: verify
-          when: Tutti i test richiesti sono verdi sulla stessa revisione.
+          when: All required checks passed on the same revision.
     verify:
       worker: reviewer
-      prompt: Confronta la modifica con i criteri dell'issue, il mockup applicabile e i controlli del profilo. Registra esiti e impedimenti.
+      prompt: "Compare the change with the issue criteria, applicable mockup and profile checks. Record results and blockers."
       to:
         - stage: implement
-          when: Difetti correggibili nel perimetro autorizzato.
+          when: Defects can be fixed within the approved scope.
         - stage: handoff
-          when: Controlli superati o blocco esterno da segnalare.
+          when: Checks passed or an external blocker needs reporting.
     handoff:
       worker: foreman
-      prompt: Consegna riferimenti, esiti, stato e prossima decisione. Aggiorna il contesto privato. Il bootstrap termina con il piano. Segnala esplicitamente gli elementi bloccati.
+      prompt: "Deliver references, results, status and next decision. Update private context. End bootstrap at the plan and identify blocked items."
       to: end

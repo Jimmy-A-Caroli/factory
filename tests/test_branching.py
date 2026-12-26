@@ -11,14 +11,14 @@ def read(name):
     return yaml.safe_load(Path(name).read_text())
 
 
-def check(tmp_path, source, target, *, body="Rif. #14", runs=None, fork=False,
+def check(tmp_path, source, target, *, body="Ref. #14", runs=None, fork=False,
           base_sha=None, head_sha="a" * 40):
     repo = {"full_name": "example/factory"}
     event = {"pull_request": {
         "base": {"ref": target, "repo": repo, "sha": base_sha},
         "head": {"ref": source, "sha": head_sha,
                  "repo": {"full_name": "outside/factory"} if fork else repo},
-        "title": "Cambiamento", "body": body}}
+        "title": "Change", "body": body}}
     payload = tmp_path / "event.json"
     payload.write_text(json.dumps(event))
     results = tmp_path / "runs.json"
@@ -30,17 +30,17 @@ def check(tmp_path, source, target, *, body="Rif. #14", runs=None, fork=False,
 
 
 @pytest.mark.parametrize("source,target,body,allowed", [
-    ("flusso-rami-14", "dev", "Rif. #14", True),
-    ("export-csv-42", "dev", "#42 e #45", True),
+    ("branch-policy-14", "dev", "Ref. #14", True),
+    ("export-csv-42", "dev", "#42 and #45", True),
     ("BUGFIX", "dev", "", False),
     ("bugfix", "dev", "#14", False),
     ("export-csv-42", "dev", "#420", False),
     ("export-csv-0", "dev", "#0", False),
     ("feature/export-csv-42", "dev", "#42", False),
-    ("flusso-rami-14", "main", "#14", False),
+    ("branch-policy-14", "main", "#14", False),
     ("BUGFIX", "main", "#1", False),
     ("main", "dev", "#1", False),
-    ("flusso-rami-14", "BUGFIX", "#14", False),
+    ("branch-policy-14", "BUGFIX", "#14", False),
 ])
 def test_pull_request_route(tmp_path, source, target, body, allowed):
     result = check(tmp_path, source, target, body=body)
@@ -80,10 +80,10 @@ def test_bugfix_must_include_latest_dev(tmp_path):
     git("init", "-q", "-b", "dev")
     git("commit", "-qm", "SETUP: base", "--allow-empty")
     git("branch", "BUGFIX")
-    git("commit", "-qm", "UPDATE: sviluppo", "--allow-empty")
+    git("commit", "-qm", "UPDATE: development", "--allow-empty")
     dev = git("rev-parse", "HEAD")
     git("switch", "-q", "BUGFIX")
-    git("commit", "-qm", "BUGFIX #14: correzione", "--allow-empty")
+    git("commit", "-qm", "BUGFIX #14: correction", "--allow-empty")
     stale = check(tmp_path, "BUGFIX", "dev", base_sha=dev, head_sha=git("rev-parse", "HEAD"))
     assert stale.returncode != 0 and "dev" in stale.stderr
     git("merge", "-q", "--no-edit", "dev")
