@@ -1,11 +1,15 @@
 milestone: M2
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
 base_sha: c303f9da812e420e5695aebb5e908b292752ac2b
-candidate_sha: null
-revision_evidence: See the exact feature, integration and CI revisions on issue 4 to avoid self-reference.
+candidate_sha: 958e3e9b747c613f92d86034284b664d11c55f6f
+integrated_sha: a5967cad496a57231733ed5b01b2c5bf5436ad50
+tests_passed: 228
+verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/52007452159
 entry: memory/decisions/0007-m2-a.yaml
-next_gate: M2-B
-acceptance: pending
+gate: M2-B
+status: Done
+acceptance: approved
+acceptance_record: memory/decisions/0008-m2-b.yaml
 environment: Separate Git clone, task-specific offline Conda Main copy, SQLite and synthetic Ruby M1.
 starting_baseline: 186
 command: bash scripts/task-env.sh m2 run python scripts/baseline.py BASE_SHA

@@ -123,12 +123,12 @@ tasks:
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
     milestone: M2
     type: feature
-    state: review
-    stage: verify
+    state: done
+    stage: handoff
     branch: private-registry-4
     target: dev
     acceptance: [Project isolation, Idempotent enrollment, No publication during outages]
     visual: false
     effort: {estimate: 1440, actual: 12, unit: minutes}
-    memory_refs: [memory/decisions/0007-m2-a.yaml, memory/effort/m2.yaml, memory/runs/m2.yaml]
+    memory_refs: [memory/decisions/0007-m2-a.yaml, memory/decisions/0008-m2-b.yaml, memory/effort/m2.yaml, memory/runs/m2.yaml]
     evidence: [workflow/registry.yaml, workflow/m2-prompt.yaml]

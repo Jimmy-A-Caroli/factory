@@ -221,8 +221,9 @@ milestones:
   recovery: >-
     Return to sequential Foreman coordination with existing IDs and decisions.
 - id: M2
-  status: Review
-  next_gate: M2-B
+  status: Done
+  design: workflow/m2-prompt.yaml
+  assessment: memory/runs/m2.yaml
   title: Separate the private registry from products and the public factory
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
   priority: P0
@@ -272,6 +273,8 @@ milestones:
   - An unavailable registry prevents accidental publication in the factory.
   exit_gate:
     id: M2-B
+    result: approved
+    record: memory/decisions/0008-m2-b.yaml
     decision: Approve isolation between two projects and checkpoint recovery after interruption.
   recovery: >-
     Pause writes, restore the last verified copy and reconcile local events before reactivation.
