@@ -1,4 +1,4 @@
-"""Contratti comuni della factory, verificati senza servizi esterni."""
+"""Check shared Factory contracts offline."""
 from pathlib import Path
 import subprocess
 
@@ -72,11 +72,11 @@ def test_product_bootstrap_preserves_existing_plan(tmp_path):
     plan = product / ".factory"
     assert {p.name for p in plan.iterdir()} == set(read("workflow/bootstrap.yaml")["plan"]["files"])
     brief = plan / "brief.yaml"
-    brief.write_text("problem: prova\n")
+    brief.write_text("problem: sample\n")
     subprocess.run(command, check=True)
-    assert brief.read_text() == "problem: prova\n"
+    assert brief.read_text() == "problem: sample\n"
     result = subprocess.run(["ruby", "scripts/project.rb", "check", str(product)])
-    assert result.returncode != 0  # Piano incompleto.
+    assert result.returncode != 0  # Incomplete plan.
 
 
 @pytest.mark.parametrize("task", ["../escape", "/absolute", "a b"])

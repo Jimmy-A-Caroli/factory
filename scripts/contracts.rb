@@ -84,7 +84,7 @@ module Contracts
         abort "#{PLAN}: #{id} #{field}" unless gate.is_a?(Hash) && gate['id'] == "#{id}-#{suffix}" && present?(gate['decision'])
       end
       index(row['submilestones'], PLAN, id).each do |child, item|
-        abort "#{PLAN}: #{id} sotto-milestone #{child}" unless child.match?(/\A#{Regexp.escape(id)}\.[1-9]\d*\z/)
+        abort "#{PLAN}: #{id} submilestone #{child}" unless child.match?(/\A#{Regexp.escape(id)}\.[1-9]\d*\z/)
         %w[title task proof].each { |key| abort "#{PLAN}: #{child} #{key}" unless present?(item[key]) }
       end
       next unless row.key?('design')

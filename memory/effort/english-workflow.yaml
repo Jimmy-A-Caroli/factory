@@ -7,9 +7,10 @@ cause: Repeated context and release work fall outside the minimal role estimates
 outcome: >-
   Report aggregate counters locally and publish only scenarios. Seven candidate tests and
   185 full-suite tests passed against a6349e9. Same-session review without independent sign-off.
-  Preserve protected test text and presentation assets until separately approved.
+  The owner subsequently approved the presentation, test migration and release. See decision 0006.
 references:
   - https://github.com/Jimmy-A-Caroli/factory/issues/20
   - docs/token-efficiency.md
   - workflow/usage.yaml
   - tests/test_usage.py
+  - memory/decisions/0006-english.yaml
