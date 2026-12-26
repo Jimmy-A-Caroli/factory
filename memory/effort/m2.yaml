@@ -6,7 +6,7 @@ scope: Approximate elapsed time from M2-A observation through adapter developmen
 cause: Reused synthetic M1 execution and existing development workflow. Recovery required additional regression tests.
 outcome: >-
   Send only fixed diagnostics, scoped excerpts and final CI evidence to the conversation.
-  The owner gate and cumulative suite remain mandatory. Record actual remote timing on issue 4.
+  The owner approved the verified offline scope. Issue 4 tracks CI and release timing.
 pilot:
   result: inconclusive
   target_percent: 20
@@ -17,4 +17,4 @@ pilot:
   output: null
   credits_per_accepted_delivery: null
   observed_savings_percent: null
-references: [workflow/usage.yaml, workflow/m2-prompt.yaml, memory/runs/m2.yaml]
+references: [memory/decisions/0008-m2-b.yaml, workflow/usage.yaml, workflow/m2-prompt.yaml, memory/runs/m2.yaml]
