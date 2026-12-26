@@ -1,0 +1,20 @@
+task_id: m2
+stage: verify
+estimated_minutes: 1440
+actual_minutes: 12
+scope: Approximate elapsed time from M2-A observation through adapter development and local review, excluding remote checks.
+cause: Reused synthetic M1 execution and existing development workflow. Recovery required additional regression tests.
+outcome: >-
+  Send only fixed diagnostics, scoped excerpts and final CI evidence to the conversation.
+  The owner gate and cumulative suite remain mandatory. Record actual remote timing on issue 4.
+pilot:
+  result: inconclusive
+  target_percent: 20
+  reason: No paired controlled sessions with comparable cache state and accepted deliveries.
+  matched_pairs: 0
+  fresh_input: null
+  cached_input: null
+  output: null
+  credits_per_accepted_delivery: null
+  observed_savings_percent: null
+references: [workflow/usage.yaml, workflow/m2-prompt.yaml, memory/runs/m2.yaml]

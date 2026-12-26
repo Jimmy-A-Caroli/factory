@@ -1,0 +1,27 @@
+version: 1
+scope: Offline adapter with disposable synthetic data
+identity:
+  project: [id, name, path, mode, repo, origin, visibility, owner, archived]
+  request: [project_id, request_id]
+  execution: [project_id, request_id, run_id]
+  checkpoint: workflow/bootstrap.yaml
+  version: Monotonic per request, independent of source revision
+authority:
+  owner: [read, update, archive, delete, restore]
+  reader: [read]
+  writer: [update]
+  default: deny
+  boundary: Trusted host supplies the owner or a project capability map outside request data.
+  limitation: Processes running as the same OS user share trust.
+privacy:
+  storage: Three distinct private directories outside checkouts on encrypted volumes
+  mode: {directory: "0700", file: "0600"}
+  references: Opaque secret handles only
+  synthetic: Two equal display names with separate opaque project keys and the same request and run suffix
+recovery:
+  verified_daily_copies: 7
+  archive_review_days: 30
+  recovery_point_hours: 24
+  recovery_time_hours: 4
+  authority: owner
+  order: [pause, stage, verify, restore, reconcile, verify_isolation, reactivate]
