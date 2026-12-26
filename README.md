@@ -14,10 +14,11 @@ an architecture proposal and a backlog you can track on GitHub.
 **M0 complete.** The first release checks compatibility with
 [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
 
-**M1 complete.** The local simulation verifies handoffs between four roles,
+**M1 complete.** The [English presentation](docs/m1/factory.pdf) illustrates the four roles and usage estimates.
+The local simulation verifies handoffs between four roles,
 authorization checks and recovery after an interruption.
 
-[Presentation](docs/m1/factory.pdf) · [M1 evidence](memory/runs/m1.yaml) · [Usage scenarios](docs/m1/README.md)
+[M1 evidence](memory/runs/m1.yaml) · [Usage scenarios](docs/m1/README.md)
 
 ## Planning a pilot
 
