@@ -6,20 +6,20 @@ exit_approval: memory/decisions/0003-m0-b.yaml
 base: 4fe6ebb3bce8c2e559e544c76163fa4604c3ba6f
 revision: add64940ca906edd43c8af98275519ea91bdbfab
 pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/13
-clean_checkout: Secondo clone Git e Conda. Suite finale di 78 test superata con stato Git pulito.
+clean_checkout: Second clone Git and Conda. Final suite of 78 tests passed with clean Git status.
 review:
-  type: Revisione statica indipendente di 4fe6ebb..5d7813c, correzioni e test in sessione di sviluppo
+  type: "Independent static review of 4fe6ebb..5d7813c, corrections and tests in development session"
   findings:
-    - Ricercare le fixture per ID dopo il riordino dei task
-    - Respingere scorciatoie da intake a plan
-    - Rilevare filtri sulle classi, deselezioni silenziose e XPASS non rigorosi
-  results: Riprodotti i difetti e ripetuti tutti i test dopo la correzione.
+    - Find fixtures by ID after reordering tasks
+    - Reject shortcuts from intake to plan
+    - "Detect class filters, silent deselection and non-strict XPASS"
+  results: Reproduce defects and repeat all tests after correction.
 environment:
   git: 2.52.0
   ruby: 2.6.10
   conda: 26.11.0
   pytest: 9.2.0
-  isolation: Copia Git dedicata e clone di Main per task. Isolamento OS da verificare in M5.
+  isolation: Dedicated Git Copy and Main clone for task. OS Isolation to check in M5.
 commands:
   - bash scripts/task-env.sh m0 create
   - ruby scripts/validate.rb
@@ -27,41 +27,41 @@ commands:
   - git diff --check 4fe6ebb
 assessment:
   - id: M0.1
-    risk: Deriva degli schemi o dipendenza dalla rete
-    positive: Factory e metadati dei quattro worker con schemi 0.2.0 risolti offline
-    negative: Schema assente, alterato e versione incompatibile
+    risk: Schema drift or network dependency
+    positive: Factory and four worker metadata files with offline schemas pinned to 0.2.0
+    negative: Missing or modified schema and incompatible version
     outcome: passed
     evidence: tests/test_m0_compatibility.py
-    results: 5 test superati
-    limit: Compatibilità di formato, esecuzione Warp esterna non verificata
+    results: 5 tests passed
+    limit: Format compatibility only. External Warp execution unverified.
   - id: M0.2
-    risk: Riferimenti errati o percorsi senza controllo
-    positive: Grafo di 14 fasi con cicli di revisione e vie di uscita
-    negative: M999, task duplicato, criteri vuoti, ciclo, memoria esterna e bypass di Baseline
+    risk: Erroneous references or paths without control
+    positive: Graph of 14 phases with revision cycles and exit routes
+    negative: "M999, duplicated task, empty criteria, cycle, external memory and bypass of Baseline"
     outcome: passed
     evidence: tests/test_m0_references.py
-    results: 28 test superati
-    limit: Le condizioni di routing in linguaggio naturale richiedono review
+    results: 28 tests passed
+    limit: Routing conditions in natural language require review
   - id: M0.3
-    risk: Indebolimento dei gate e perdita di regressioni
-    positive: Controlli aggiuntivi, profili v1 e test integrati su repository temporanea
-    negative: Rimozione e sostituzione dei sei gate, test saltati e regressione dopo promozione
+    risk: Gate weakening and regression loss
+    positive: "Extra checks, v1 profiles and promotion in temporary repositories"
+    negative: "Removal or replacement of six gates, skipped tests and regression after promotion"
     outcome: passed
     evidence: [tests/test_m0_variants.py, tests/test_baseline.py, tests/test_factory.py]
-    results: 24 prove di variante, 13 di Baseline e 8 di struttura. Suite cumulativa di 78 test superata.
-    limit: La pertinenza delle asserzioni richiede revisione
+    results: "24 variant, 13 Baseline and 8 structure tests"
+    limit: Assertions still require relevance review
   - id: M0.3-ci
-    risk: Differenza tra checkout locale e runner GitHub
-    positive: Esecuzione Baseline della PR 13 su Ubuntu, con creazione di Main e clone per il job
-    negative: Nessuna chiusura senza run verde verificabile
+    risk: Difference between local checkout and GitHub runner
+    positive: "PR 13 Baseline execution on Ubuntu, with creation of Main and clone for job"
+    negative: No closure without green run
     outcome: passed
     evidence: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51656250765
-    results: Cinque gruppi mirati superati e 78 test cumulativi verdi sul runner GitHub
-    limit: Il rapporto riguarda la revisione indicata. Verificare sempre lo stato dell'ultimo commit della PR.
+    results: Five targeted groups and all 78 cumulative tests passed on GitHub Actions
+    limit: The report covers the revision indicated. Always check the status of the last PR commit.
   - id: M0.4
-    risk: Stato GitHub non riconciliato
-    positive: Undici coppie ID, titolo e URL verificate su GitHub per M0–M10, nessun duplicato
-    negative: Nessuna chiusura del bootstrap prima della verifica di isolamento OS
+    risk: Unreconciled GitHub state
+    positive: "Eleven ID, title and URL pairs tested on GitHub for M0–M10, no duplicates"
+    negative: Keep bootstrap open until OS isolation is verified
     outcome: passed
     evidence:
       - https://github.com/users/Jimmy-A-Caroli/projects/1
@@ -69,15 +69,15 @@ assessment:
       - https://github.com/Jimmy-A-Caroli/factory/issues/2#issuecomment-8044467685
       - https://github.com/Jimmy-A-Caroli/factory/issues/7
     results: >-
-      Accertate 12 issue aperte con il filtro project:Jimmy-A-Caroli/1. Ogni cronologia
-      riporta aggiunta e variazione di stato. Checklist board della #1 aggiornata dopo la verifica.
+      Verified 12 open issues with project:Jimmy-A-Caroli/1. All histories show addition and status
+      changes. Updated the board checklist on #1 after verification.
     limit: >-
-      La cronologia API conferma le transizioni, senza indicare il nome corrente della colonna.
-      Il bootstrap rimane bloccato dall'isolamento OS in #7.
-privacy: Esaminato il diff pubblicabile per percorsi locali, credenziali e dati prodotto. Fixture sintetiche.
+      The API history confirms transitions without indicating the current column name. The bootstrap
+      remains blocked by OS isolation in #7.
+privacy: "Reviewed the diff for local paths, credentials and product data. Used synthetic fixtures."
 delivery:
   decision: approved
   merge_commit: 611a949754a16008cdddfefae17e50f999f919f8
   issue_status: completed
   post_merge_ci: https://github.com/Jimmy-A-Caroli/factory/actions/runs/51666498920
-  result: 78 test superati su main. Baseline integrata.
+  result: 78 tests passed on main. Integrated baseline.

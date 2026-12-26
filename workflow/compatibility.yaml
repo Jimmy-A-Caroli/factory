@@ -4,7 +4,7 @@ upstream:
   revision: 131a6e04ef01c287967a0470a55a9cf48b05b907
   version: "0.2.0"
   license: MIT
-  paths: Copie integrali di LICENSE e schemas/*.schema.json utilizzate da factory e worker.
+  paths: Complete copies of LICENSE and schemas/*.schema.json used by factory and worker.
   sha256:
     vendor/warp/LICENSE: b6686c85488c50963919885a98bb86ad7e10fe1b60139b98149fe9fad488c7c8
     vendor/warp/common.schema.json: e5cdc4afe10b01338bfb31b0d2f7479155bf660f2011f986f1b62698d7b7d9cb
@@ -17,42 +17,42 @@ families:
     schema: vendor/warp/factory.schema.json
     owner: foreman
     version: "0.2.0"
-    changes: Revisione del grafo e test di raggiungibilità prima dell'integrazione.
+    changes: Review the graph and test reachability before integration.
     compatibility: >-
-      x-codex è locale. codex-local rappresenta il modello della sessione.
-      Il profilo locale richiede un grafo piatto, interamente raggiungibile, con uscita per ogni fase.
+      x-codex is local. codex-local represents the model of the session. The local profile requires a
+      flat graph, entirely accessible, with exit for each phase.
   workers:
     path: workers/*/worker.md
     schema: vendor/warp/worker.schema.json
     owner: foreman
     version: "0.2.0"
-    changes: Validare i metadati e mantenere un solo Foreman.
-    compatibility: Ruoli procedurali in Codex. L'esecuzione autonoma richiede un runtime distinto.
+    changes: Validate metadata and maintain only one Foreman.
+    compatibility: Procedural roles in Codex. Autonomous execution requires a separate runtime.
   workflow:
     path: workflow/*.yaml
-    schema: Contratti locali in scripts/validate.rb
+    schema: Local contracts in scripts/validate.rb
     owner: reviewer
-    version: Per documento, roadmap v2 e gate v1
-    changes: Aggiornare riferimenti e casi di regressione insieme.
-    compatibility: Estensione locale senza interpretazione automatica delle condizioni testuali.
+    version: "Per document, roadmap v2 and gates v1"
+    changes: Update references and regression cases together.
+    compatibility: Local extension without automatic interpretation of textual conditions.
   templates:
     path: templates/catalog.yaml
-    schema: Catalogo locale con profili e famiglie
+    schema: Local catalogue with profiles and families
     owner: task-worker
     version: 1
-    changes: Verificare che ogni modulo dei profili sia una famiglia nota.
-    compatibility: Catalogo proposto in M8, senza generazione eseguibile.
+    changes: Make sure each profile module is a known family.
+    compatibility: "Catalogue proposed in M8, without executable generation."
   profiles:
     path: templates/project/*.yaml
-    schema: Contratto del piano prodotto in scripts/project.rb
+    schema: Product plan contract in scripts/project.rb
     owner: task-worker
     version: 1
-    changes: Aggiungere controlli al profilo mantenendo i gate comuni.
-    compatibility: Modelli incompleti all'origine. Verificare il piano compilato nella destinazione.
+    changes: Add profile controls while keeping common gates.
+    compatibility: Initially incomplete templates. Validate the completed plan at the destination.
   skills:
     path: skills/*/SKILL.md
-    schema: Istruzioni locali Codex
+    schema: Local Codex instructions
     owner: foreman
     version: 1
-    changes: Verificare punto di ingresso e flusso di bootstrap.
-    compatibility: La skill locale non registra trigger di sistema.
+    changes: Check entry point and bootstrap flow.
+    compatibility: The local skill does not register system triggers.

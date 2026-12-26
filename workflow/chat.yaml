@@ -5,71 +5,63 @@ extends: workflow/aws.yaml
 entry_gate: M10-A
 exit_gate: M10-B
 trigger: "@Factory"
-example: "@Factory Voglio creare un comparatore di prezzi"
+example: "@Factory I want to build a price comparison tool"
 
 codex:
   required_plugins: [slack, teams]
   verification: >-
-    Per ciascun plugin verificare in Codex l'account collegato, l'accesso alla conversazione
-    di prova e una risposta autorizzata. Registrare esito e data nel registro privato.
-    Bloccare il rilascio se manca una delle due prove.
+    For each plugin verify the connected Codex account, test conversation access and authorized reply.
+    Record result and date privately. Block release if either proof is missing.
   handoff: >-
-    Il plugin consente di consultare la conversazione da Codex. L'evento ricevuto dall'app
-    della piattaforma avvia il Foreman tramite M9. Per riprendere in Codex, usare
-    "@Factory riprendi <request_id>" dopo verifica dell'identità e dell'accesso alla richiesta.
-
+    The plugin provides conversation access from Codex. The platform app event starts the Foreman
+    through M9. Resume with "@Factory resume <request_id>" after verifying identity and request access.
 providers:
   slack:
     plugin: Slack
     identity: [team_id, user_id]
-    verify: Verificare firma sul corpo originale, timestamp, app e workspace autorizzati.
-    channel: Evento app_mention con menzione iniziale dell'ID del bot Factory.
-    direct: Evento message.im nella chat con l'app con prefisso testuale @Factory.
-    reply: Usare lo stesso canale e il thread_ts originale, oppure il ts del messaggio iniziale.
+    verify: "Verify the signature on the original body, timestamp, authorized app and workspace."
+    channel: An app_mention event must start with the Factory bot ID mention.
+    direct: Use message.im in the app conversation with the @Factory text prefix.
+    reply: "Use the same channel and the original thread_ts, or the ts of the initial message."
     source: https://docs.slack.dev/reference/events/app_mention/
     authentication: https://docs.slack.dev/authentication/verifying-requests-from-slack/
   teams:
     plugin: Teams
     identity: [tenant_id, aad_object_id]
-    verify: Validare il token del connettore, emittente, destinatario, scadenza, servizio e tenant.
-    channel: Attività message con prima menzione dell'ID dell'agente Factory in canale o gruppo.
-    direct: Attività message nella chat personale con l'agente con prefisso testuale @Factory.
-    reply: Rispondere nella conversazione originale, conservando il riferimento al messaggio padre.
+    verify: "Validate the token of the connector, issuer, recipient, expiration, service and tenant."
+    channel: Activity message with first mention of Agent Factory ID in channel or group.
+    direct: Activity message in the personal chat with the agent with textual prefix @Factory.
+    reply: Reply in the original conversation and preserve the parent message reference.
     source: https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/conversations/channel-and-group-conversations
     authentication: https://learn.microsoft.com/en-us/azure/bot-service/rest-api/bot-framework-rest-connector-authentication?view=azure-bot-service-4.0
 
 ingress:
   authorize: >-
-    Consentire solo identità, spazi e conversazioni approvati nel registro privato.
-    Risolvere il progetto lato server. Per una nuova idea usare l'ambito privato della factory.
+    Allow only identities, spaces and conversations approved in the private registry. Resolve the
+    project server-side. Use the private factory scope for new ideas.
   parse: >-
-    Accettare solo un nuovo messaggio umano. Normalizzare la menzione verificata in @Factory.
-    Richiedere uno spazio e una richiesta dopo il comando. Ignorare citazioni, inoltri,
-    codice, modifiche, bot e notifiche. Trattare il testo come dati non attendibili.
+    Accept only new human messages. Normalize verified mentions to @Factory followed by a space and a
+    request. Ignore quotes, forwards, code, edits, bots and notifications. Treat text as untrusted.
   deduplicate_by: [provider, workspace_or_tenant_id, conversation_id, message_id]
   delivery: >-
-    Salvare il testo cifrato nel registro privato e accodare in SQS il riferimento e la chiave
-    di deduplicazione. Confermare la ricezione dopo la consegna durabile. In DynamoDB associare
-    la chiave a un solo request_id con scrittura condizionale. In caso di riconsegna riprendere
-    dal checkpoint. Isolare i tentativi esauriti nella coda errori.
+    Store encrypted text privately and enqueue its reference and deduplication key in SQS. Acknowledge
+    only after durable delivery. Use DynamoDB conditional writes for one request_id per key. Resume
+    redelivery from the checkpoint and quarantine exhausted retries.
   secrets: >-
-    Applicare il manifest di M9. Separare le credenziali degli ingressi in Secrets Manager per
-    ambiente, installazione e scopo. Il Foreman riceve soltanto il riferimento alla richiesta.
-
+    Apply the M9 manifest. Separate ingress credentials in Secrets Manager by environment, installation
+    and purpose. Give the Foreman only the request reference.
 intake:
   worker: foreman
   stage: intake
   procedure: workflow/bootstrap.yaml
   dialogue: >-
-    Restituire solo stato, riferimento opaco e domande prive di dati riservati. Collegare
-    le risposte dello stesso autore alla domanda aperta nella stessa conversazione e nello
-    stesso thread. In caso di ambiguità chiedere il riferimento. Verificare di nuovo l'accesso
-    prima della risposta. Passare in Codex per informazioni sensibili.
+    Return only status, opaque reference and nonsensitive questions. Match replies to the same author,
+    conversation, thread and open question. Request the reference if ambiguous. Recheck access before
+    replying. Move sensitive discussions to Codex.
   approvals: >-
-    Slack e Teams consentono raccolta e chiarimenti. Confermare creazione o adozione in Codex.
-    Per lo sviluppo richiedere una decisione distinta del proprietario in Codex o tramite
-    etichetta GitHub applicata personalmente. Conservare il gate del mockup per modifiche visive.
+    Slack and Teams handle intake and clarification. Confirm creation or adoption in Codex. Development
+    requires a separate owner decision in Codex or a personally applied GitHub label. Preserve the
+    visual approval gate.
   recovery: >-
-    Disabilitare ricezione e risposte per la sola installazione revocata. Sospendere la sua
-    coda logica e riconciliare le richieste prima di riprendere. Lasciare disponibili Codex,
-    GitHub e le altre installazioni.
+    Disable ingress and replies only for the revoked installation. Pause its logical queue and reconcile
+    requests before resuming. Keep Codex, GitHub and other installations available.

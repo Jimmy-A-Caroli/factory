@@ -5,54 +5,53 @@ optional_extensions:
   - milestone: M10
     design: workflow/chat.yaml
     after: M9-B
-    scope: Ingressi Slack e Teams separati dal flusso GitHub. Nessun requisito aggiuntivo per chiudere M9.
+    scope: Slack and Teams inputs separated from the GitHub flow. No additional requirement to close M9.
 scope: >-
-  Centralizzare i servizi della factory su AWS. GitHub resta il punto di collaborazione. Valutare separatamente
-  il trasferimento del codice e del tracker se richiesto.
+  Centralize factory services on AWS. Keep collaboration on GitHub. Evaluate moving code and issue
+  tracking separately if requested.
 architecture:
   ingress: >-
-    Ricezione autenticata degli eventi GitHub, coda SQS con deduplicazione applicativa e coda errori.
-    Riconciliazione periodica per eventi mancanti.
+    Authenticate GitHub events, use SQS with application deduplication and a dead-letter queue.
+    Reconcile missed events periodically.
   orchestration: >-
-    Step Functions Standard coordina le fasi. Il Foreman salva la decisione umana e lega la ripresa alla
-    versione approvata. Verificare timeout e compatibilità di Codex con il runtime scelto.
+    Step Functions Standard coordinates stages. The Foreman records human decisions and binds resumption
+    to the approved version. Verify timeouts and Codex runtime compatibility.
   state: >-
-    DynamoDB per registro, checkpoint e idempotenza con scritture condizionali. S3 privato cifrato per
-    prove e memoria versionata con scadenza.
+    Use DynamoDB conditional writes for registry, checkpoints and idempotency. Use private encrypted S3
+    storage for versioned evidence and memory with expiration.
   execution: >-
-    Task ECS su Fargate per carichi Linux compatibili. Immagini ECR versionate e clone Conda per task.
-    Verificare separatamente dipendenze macOS e modelli di licenza.
+    ECS tasks on Fargate for compatible Linux workloads. Version ECR images and clone Conda per task.
+    Check macOS dependencies and licensing separately.
   monitoring: >-
-    CloudWatch per durata, code e anomalie. CloudTrail per audit degli accessi. Budget per progetto e
-    soglia applicativa di arresto del lavoro.
+    Use CloudWatch for duration, queues and anomalies, CloudTrail for access audits, project budgets and
+    an application stop threshold.
 secrets:
   service: >-
-    AWS Secrets Manager centralizzato. Un manifest per richiesta associa solo i riferimenti necessari
-    a uno specifico ruolo temporaneo.
+    Central AWS Secrets Manager. Each request manifest maps only required references to a specific
+    temporary role.
   shared_scope: factory/<project_id>/<environment>/<purpose>
   request_scope: factory/<project_id>/<environment>/requests/<request_id>/<purpose>
   identity: >-
-    L’orchestratore fidato convalida progetto, ambiente, richiesta e ruolo. Usa ARN espliciti e condizioni
-    IAM sui tag. Impedisci al worker di cambiare i tag o le policy.
+    The trusted orchestrator validates project, environment, request and role. Use explicit ARNs and IAM
+    tag conditions. Prevent workers from changing tags and policies.
   access: >-
-    Recupero al momento dell’uso nel processo autorizzato. Escludere valori da prompt, variabili di pipeline,
-    log, repository e artefatti. Per accesso tra account coordinare policy della risorsa, ruolo IAM e
-    chiave KMS gestita dal cliente.
+    Retrieve secrets at point of use in the authorized process. Exclude values from prompts, pipeline
+    variables, logs, repositories and artifacts. Coordinate resource policy, IAM role and
+    customer-managed KMS key for cross-account access.
   lifecycle: >-
-    Riutilizzare i riferimenti durevoli entro il progetto. Per credenziali temporanee preferire ruoli
-    a breve durata. Se serve un segreto dedicato, registrare scadenza, revocare alla fonte e programmare
-    la cancellazione con recupero. Provare la rotazione e il rinnovo della cache.
+    Reuse durable references within the project. Prefer short-lived roles. For dedicated secrets record
+    expiration, revoke at source and schedule recoverable deletion. Test rotation and cache renewal.
   negative_cases:
-  - progetto differente
-  - ambiente differente
-  - richiesta scaduta
-  - ruolo non autorizzato
-  - revoca durante il run
+  - different project
+  - different environment
+  - request expired
+  - Unauthorized role
+  - revocation during the run
 gates:
-- Architettura e budget prima di creare risorse
-- Pilota con dati sintetici e scritture uniche
-- Prova di revoca, ripristino, deduplicazione e rispetto dei costi
-- Approvazione per ogni gruppo migrato e verifica finale prima della dismissione locale
+- Architecture and budget before creating resources
+- Synthetic pilot with exactly one write per operation
+- "Revocation, recovery, deduplication and cost compliance test"
+- Approval for each migrated group and final verification before local decommissioning
 sources:
 - https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
 - https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access-abac.html

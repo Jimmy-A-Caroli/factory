@@ -1,12 +1,12 @@
 id: 0001
-title: Ambienti di sviluppo per task
+title: Development environments for tasks
 status: accepted
-context: Ogni richiesta Python richiede un ambiente dedicato.
-decision: Miniforge in $HOME/miniforge3 e ambiente Main dichiarato in environment.yml. Ogni task clona Main con conda create --copy in .factory-env/<task-id>.
+context: Each Python request requires a dedicated environment.
+decision: Miniforge in $HOME/miniforge3. Define Main in environment.yml and clone it via conda create --copy into .factory-env/<task-id>.
 limitations:
-  - Conda condivide il sistema operativo e non costituisce isolamento OS.
-  - Il runtime standalone richiesto resta da definire e verificare.
-  - Conda è stato installato e la clonazione del task bootstrap è stata verificata.
+  - Conda shares the operating system and does not constitute OS isolation.
+  - The standalone runtime required remains to be defined and checked.
+  - Conda has been installed and the cloning of the bootstrap task has been verified.
 references:
   - workflow/tasks.yaml
   - scripts/task-env.sh

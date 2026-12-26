@@ -26,10 +26,10 @@ examples:
     role: "foreman"
     stage: "intake"
     intent: "change"
-    objective: "Filtro autore"
+    objective: "Author Filter"
     revision: "demo-v1"
-    input: "stimolo"
-    output: "intento"
+    input: "stimulus"
+    output: "intent"
     references: ["demo/brief"]
     permissions: []
     max_cost: 12
@@ -41,10 +41,10 @@ examples:
     role: "researcher"
     stage: "research"
     intent: "change"
-    objective: "Filtro autore"
+    objective: "Author Filter"
     revision: "demo-v1"
-    input: "domanda tecnica"
-    output: "fonti"
+    input: "technical question"
+    output: "sources"
     references: ["demo/brief"]
     permissions: ["read"]
     max_cost: 2
@@ -56,10 +56,10 @@ examples:
     role: "foreman"
     stage: "triage"
     intent: "change"
-    objective: "Filtro autore"
+    objective: "Author Filter"
     revision: "demo-v1"
-    input: "fonti"
-    output: "impatto"
+    input: "sources"
+    output: "impact"
     references: ["demo/brief"]
     permissions: ["read"]
     max_cost: 12
@@ -71,10 +71,10 @@ examples:
     role: "foreman"
     stage: "design"
     intent: "change"
-    objective: "Filtro autore"
+    objective: "Author Filter"
     revision: "demo-v1"
-    input: "criteri"
-    output: "piano autorizzato"
+    input: "criteria"
+    output: "Authorized plan"
     references: ["demo/brief"]
     permissions: ["read"]
     max_cost: 12
@@ -86,10 +86,10 @@ examples:
     role: "task-worker"
     stage: "implement"
     intent: "change"
-    objective: "Filtro autore"
+    objective: "Author Filter"
     revision: "demo-v1"
-    input: "ambito approvato"
-    output: "diff e test"
+    input: "approved scope"
+    output: "diff and test"
     references: ["demo/brief"]
     permissions: ["write_task","test"]
     max_cost: 3
@@ -101,10 +101,10 @@ examples:
     role: "reviewer"
     stage: "baseline"
     intent: "change"
-    objective: "Filtro autore"
+    objective: "Author Filter"
     revision: "demo-v1"
-    input: "diff e test"
-    output: "risultato"
+    input: "diff and test"
+    output: "result"
     references: ["demo/brief"]
     permissions: ["test"]
     max_cost: 6

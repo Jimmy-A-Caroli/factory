@@ -2,30 +2,30 @@ version: 1
 gates:
   - id: creation
     stage: discovery
-    required_when: Creazione o adozione ancora da confermare
+    required_when: Creation or adoption still to be confirmed
     outcomes: [approved, revise, cancel]
   - id: development
     stage: design
-    required_when: Sviluppo della specifica issue ancora da autorizzare
+    required_when: Development of the specific issue still to be authorised
     outcomes: [approved, revise, cancel]
   - id: visual
     stage: preview
-    required_when: Modifica visiva
-    evidence: Mockup visibile nella chat
+    required_when: Visual change
+    evidence: Mockup visible in the chat
     outcomes: [approved, revise, cancel]
   - id: planning
     stage: plan_review
     kind: technical
-    evidence: Piano verificato e profilo applicato
+    evidence: Verified plan and applied profile
     outcomes: [passed, failed]
   - id: baseline
     stage: baseline
     kind: technical
-    required_when: Ogni proposta di codice, inclusa ogni correzione successiva
-    evidence: Revisione base, revisione candidata, test nuovi e risultato della suite cumulativa
+    required_when: "Each code proposal, including any subsequent correction"
+    evidence: "Base revision, candidate, new tests and cumulative suite result"
     outcomes: [passed, failed, blocked]
   - id: verification
     stage: verify
     kind: technical
-    evidence: Risultati dei controlli pertinenti
+    evidence: Results of relevant checks
     outcomes: [passed, failed, blocked]

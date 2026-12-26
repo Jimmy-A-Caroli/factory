@@ -3,11 +3,9 @@ stage: design
 estimated_minutes: null
 actual_minutes: 3
 cause: >-
-  Redazione e verifica del piano M10 dopo la ricerca dei plugin. La pubblicazione
-  della issue ha richiesto il modulo GitHub per un errore 403 del connettore.
+  Publishing the issue required the GitHub form after the connector returned 403.
 outcome: >-
-  Distinti accesso da Codex e ricezione delle menzioni. Definite prove separate
-  per Slack e Teams. Il tempo osservato riguarda la pianificazione, con pilota da eseguire.
+  Distinguished Codex access from mention delivery. Defined separate Slack and Teams tests.
 references:
   - workflow/chat.yaml
   - workflow/milestones.yaml

@@ -38,7 +38,7 @@ def by_id(data, field, key):
     (GRAPH, "unknown", lambda d: d["blueprint"]["stages"]["design"].update(worker="unknown")),
     (GRAPH, "nowhere", lambda d: d["blueprint"]["stages"]["plan"].update(to="nowhere")),
     (GRAPH, "orphan", lambda d: d["blueprint"]["stages"].update(
-        orphan=dict(worker="foreman", prompt="prova", to="end"))),
+        orphan=dict(worker="foreman", prompt="sample", to="end"))),
     (GRAPH, "handoff", lambda d: d["blueprint"]["stages"]["handoff"].update(to="handoff")),
     (GRAPH, "implement", lambda d: d["blueprint"]["stages"]["implement"].update(to="verify")),
     (GRAPH, "verify", lambda d: d["blueprint"]["stages"]["triage"]["to"].append(

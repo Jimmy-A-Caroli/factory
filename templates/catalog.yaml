@@ -3,7 +3,7 @@ version: 1
 milestone: M8
 status: planned
 existing: >-
-  templates/project contiene i quattro modelli del piano. Le famiglie qui elencate sono proposte da realizzare.
+  templates/project contains four planning templates. These additional families are proposed.
 manifest:
   required:
   - id
@@ -20,23 +20,22 @@ manifest:
   - migration
   - rollback
   resolution: >-
-    Calcolare le dipendenze in ordine topologico. Bloccare conflitti di versione o percorso. Mostrare
-    file creati, conservati e in conflitto prima dell’applicazione.
+    Resolve dependencies in topological order. Block version or path conflicts. Preview created,
+    preserved and conflicting files before applying.
   versions: >-
-    Fissare versione e impronta dei moduli nel prodotto. Conservare il manifesto precedente e la migrazione
-    inversa.
+    Pin module versions and digests in the product. Keep the previous manifest and reverse migration.
   approval: >-
-    La selezione si registra nel piano. La generazione di codice richiede M5 e autorizzazione di sviluppo.
-    Per modifiche visive mostrare il mockup in chat e attenderne l’approvazione.
+    Record selection in the plan. Code generation requires M5 and development approval. Show visual
+    mockups in chat and wait for approval.
   security: >-
-    Nessun segreto precompilato. Richiedere solo riferimenti e permessi minimi. Usare dati sintetici per
-    gli esempi.
+    No embedded secrets. Request only necessary references and minimum permissions. Use synthetic
+    examples.
   release: >-
-    Un responsabile verifica prove, licenze e compatibilità, pubblica la versione e definisce la finestra
-    di supporto. Per il ritiro indicare sostituto e migrazione.
+    The owner verifies evidence, licensing and compatibility, publishes the version and defines the
+    support window. Document replacement and migration when retiring it.
 profiles:
 - id: web-product
-  scenario: Comparatore di prezzi con importazione periodica
+  scenario: Price comparison with periodic import
   modules:
   - architecture
   - web-app
@@ -50,10 +49,9 @@ profiles:
   - telemetry
   - runbook
   proof: >-
-    Importare due istantanee, identificare la stessa variante, rendere visibili valuta e aggiornamento
-    e provare il rollback.
+    Import two snapshots, match the same variant, show currency and freshness and test rollback.
 - id: knowledge-assistant
-  scenario: Assistente interno con fonti aziendali autorizzate
+  scenario: Internal assistant with authorized corporate sources
   modules:
   - architecture
   - worker
@@ -72,123 +70,122 @@ profiles:
   - telemetry
   - runbook
   proof: >-
-    Una risposta cita una fonte autorizzata. La stessa domanda da un profilo senza accesso non espone
-    il documento.
+    The same question from a profile without access does not expose the document.
 - id: cloud
-  scenario: Estensione facoltativa dopo approvazione del pilota AWS
+  scenario: Optional extension after approval of AWS pilot
   modules:
   - iac
   - telemetry
   - runbook
-  proof: Ripristino con isolamento dei riferimenti ai segreti e verifica dei costi.
+  proof: Restore with isolated secret references and verified costs.
 families:
 - id: frontend
   family: Frontend
   owner: UI
-  deliverable: Routing, componenti, configurazione API e stati di caricamento, vuoto ed errore
-  proof: Navigazione da tastiera e confronto con mockup approvato su due larghezze
+  deliverable: "Routing, components, API configuration and loading, empty and error states"
+  proof: Keyboard navigation and comparison against the approved mockup at two widths
 - id: backend
-  family: Backend e API
+  family: Backend and API
   owner: Backend
-  deliverable: Schema API, validazione, autorizzazioni, persistenza e migrazioni
-  proof: Contratto verificato, accesso negato a un altro tenant e migrazione reversibile
+  deliverable: "API schema, validation, permissions, persistence and migration"
+  proof: "Verified contract, denied access to another tenant and reversible migration"
 - id: web-app
-  family: Applicazione web
-  owner: Prodotto
-  deliverable: Composizione frontend e backend, sessione, configurazione e rilascio
-  proof: Percorso completo con utente autenticato, errore e recupero
+  family: Web Application
+  owner: Product
+  deliverable: "Frontend and backend composition, sessions, configuration and release"
+  proof: "Complete path with authenticated user, error and recovery"
 - id: design-system
   family: Design system
   owner: Design
-  deliverable: Token, componenti, temi e regole di accessibilità
-  proof: Stati di focus, contrasto e varianti responsive documentati
+  deliverable: "Tokens, components, themes and accessibility rules"
+  proof: "Documented focus states, contrast and responsive variants"
 - id: skill
-  family: Skill Codex
+  family: Codex skill
   owner: AI
-  deliverable: SKILL.md, trigger, esclusioni, risorse e metadati di interfaccia
-  proof: Un caso attiva la skill, una citazione non la attiva
+  deliverable: "SKILL.md, triggers, exclusions, resources and interface metadata"
+  proof: "A case activates skill, a quote does not activate it"
 - id: mcp-server
-  family: Server MCP
-  owner: Integrazioni
-  deliverable: Contratti di tool e risorse, trasporto, identità, timeout e gestione errori
-  proof: Elenco e chiamata tool con client di prova, rifiuto della mutazione senza permesso
+  family: MCP Server
+  owner: Integrations
+  deliverable: "Contracts of tools and resources, transport, identity, timeout and error management"
+  proof: List and invoke tools with a test client. Reject unauthorized writes.
 - id: worker
-  family: Worker e agente
+  family: Worker and Agent
   owner: AI
-  deliverable: Ruolo, strumenti consentiti, input, output, budget e condizioni di arresto
-  proof: Un input fuori ambito ritorna al Foreman senza effetti
+  deliverable: "Role, allowed tools, input, output, budget and shutdown conditions"
+  proof: Out of scope input returns to Foreman without effects
 - id: blueprint
-  family: Blueprint e orchestrazione
-  owner: Piattaforma
-  deliverable: Fasi, routing, checkpoint, gate e versioni delle varianti
-  proof: Ripresa dopo una pausa senza duplicare effetti
+  family: Blueprint and orchestration
+  owner: Platform
+  deliverable: "Steps, routing, checkpoints, gates and variants"
+  proof: Resumption after a break without duplicating effects
 - id: prompts
-  family: Prompt strutturati
+  family: Structured Prompts
   owner: AI
-  deliverable: Variabili tipizzate, schema di risposta e versioni
-  proof: Risposta malformata intercettata e regressioni confrontate
+  deliverable: "Typed variables, response schema and versions"
+  proof: Reject malformed responses and compare regression results
 - id: model-gateway
-  family: Accesso ai modelli
-  owner: Piattaforma
-  deliverable: Provider, limiti di costo, fallback autorizzati e classi di dati ammesse
-  proof: Un guasto non trasferisce dati a un provider escluso
+  family: Access to models
+  owner: Platform
+  deliverable: "Providers, cost limits, authorized fallbacks and permitted data classes"
+  proof: Failures never send data to excluded providers
 - id: data
-  family: Pipeline dati
-  owner: Dati
-  deliverable: Fonti autorizzate, schema, qualità, provenienza e riavvio
-  proof: Reimportazione senza duplicati e record non validi isolati
+  family: Data pipeline
+  owner: Data
+  deliverable: "Authorized sources, schema, quality, provenance and restart"
+  proof: Reimport without duplicates and invalid records isolated
 - id: rag
-  family: Ricerca documentale e RAG
-  owner: Dati
-  deliverable: Indicizzazione, permessi, citazioni e rimozione dei documenti
-  proof: Una fonte revocata scompare dai risultati e dalle risposte
+  family: Document retrieval and RAG
+  owner: Data
+  deliverable: "Indexing, permissions, citations and document removal"
+  proof: A revoked source disappears from the results and answers
 - id: evals
-  family: Valutazioni e benchmark
-  owner: Qualità
-  deliverable: Casi sintetici, baseline, rubriche, soglie di qualità, latenza e costo
-  proof: Una regressione nota impedisce la promozione
+  family: Evaluations and benchmarks
+  owner: Quality
+  deliverable: "Synthetic cases, baseline, rubrics, quality thresholds, latency and cost"
+  proof: A known regression blocks promotion
 - id: guardrails
-  family: Sicurezza AI e dati
-  owner: Sicurezza
-  deliverable: Classificazione, filtri, conferme per azioni sensibili e registro depurato
-  proof: Il testo di una fonte esterna non concede permessi a un tool
+  family: AI security and data
+  owner: Security
+  deliverable: "Classification, filtering, sensitive action confirmation and redacted logs"
+  proof: The text of an external source does not grant permission to a tool
 - id: connectors
-  family: Connettori ed eventi
-  owner: Integrazioni
-  deliverable: Webhook, verifica origine, retry, deduplicazione e coda errori
-  proof: Stesso evento ricevuto due volte con un solo risultato
+  family: Connectors and events
+  owner: Integrations
+  deliverable: "Webhooks, source verification, retries, deduplication and dead-letter queue"
+  proof: Same event received twice with only one result
 - id: jobs
-  family: Elaborazioni asincrone
+  family: Asynchronous processing
   owner: Backend
-  deliverable: Job schedulati, annullamento, checkpoint e limiti di concorrenza
-  proof: Un job interrotto riprende dalla prima unità incompleta
+  deliverable: "Scheduled jobs, cancellation, checkpoints and concurrency limits"
+  proof: An interrupted job resumes at the first incomplete unit
 - id: dev-environment
-  family: Sandbox di sviluppo
-  owner: Piattaforma
-  deliverable: Checkout dedicato, manifest Conda, vincoli di risorse e pulizia
-  proof: Due task concorrenti mantengono dati e dipendenze separati
+  family: Development Sandbox
+  owner: Platform
+  deliverable: "Dedicated checkout, Conda manifest, resource limits and cleanup"
+  proof: Two competing tasks keep separate data and dependencies
 - id: ci
-  family: CI e rilascio
+  family: CI and release
   owner: DevOps
-  deliverable: Controlli PR, prove, artefatti versionati e rollback
-  proof: Rilascio difettoso bloccato con ripristino dimostrato
+  deliverable: "PR controls, tests, versioned artifacts and rollback"
+  proof: Failed release blocked with tested recovery
 - id: iac
-  family: Infrastruttura come codice
+  family: Infrastructure as code
   owner: Cloud
-  deliverable: Moduli ambiente, ruoli, rete, riferimenti ai segreti e budget
-  proof: Piano ripetibile e nessun valore di segreto nel codice
+  deliverable: "Environment modules, roles, network, secret references and budgets"
+  proof: Repeatable plan and no secret value in code
 - id: telemetry
-  family: Osservabilità e costi
-  owner: Operazioni
-  deliverable: Metriche per run, log filtrati, allarmi e soglie di spesa
-  proof: Un superamento simulato è attribuito alla richiesta corretta
+  family: Observability and cost
+  owner: Operations
+  deliverable: "Per-run metrics, filtered logs, alerts and spending thresholds"
+  proof: Attribute a simulated overrun to the correct request
 - id: runbook
-  family: Runbook e incidenti
-  owner: Operazioni
-  deliverable: Responsabili, diagnosi, ripristino e retrospettiva
-  proof: Simulazione con tempi e responsabile del recupero registrati
+  family: Runbooks and incidents
+  owner: Operations
+  deliverable: "Ownership, diagnosis, restoration and retrospective"
+  proof: Simulation with recorded times and a recovery owner
 - id: architecture
-  family: Documentazione e decisioni
-  owner: Architettura
-  deliverable: Brief, componenti, flussi, vincoli e alternative motivate
-  proof: Ogni decisione critica ha responsabile, conseguenza e criterio di revisione
+  family: Documentation and decisions
+  owner: Architecture
+  deliverable: "Brief, components, flows, constraints and rationale for alternatives"
+  proof: "Every critical decision has an owner, consequences and a review criterion"

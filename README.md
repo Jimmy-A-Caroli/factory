@@ -1,23 +1,29 @@
 # Factory
 
-Factory aiuta a trasformare un’idea in un progetto software con Codex.
-Puoi partire da una nuova repository o lavorare su un progetto esistente.
+Factory helps turn an idea into a software project with Codex. Start a new
+repository or plan changes to an existing one.
 
-> @Factory Voglio creare un comparatore di prezzi
+> @Factory I want to build a price comparison tool.
 
-Per questo esempio, Factory ti aiuta a scegliere quali prodotti confrontare,
-da quali fonti ottenere i prezzi e come riconoscere le varianti dello stesso
-articolo. Il risultato è un piano con obiettivi, architettura e attività
-tracciabili su GitHub.
+Factory helps you decide which products to compare, where to get prices and
+how to match variants of the same item. The result is a project brief,
+an architecture proposal and a backlog you can track on GitHub.
 
-## Stato del progetto
+## Project status
 
-**M0 completata.** La prima versione include i controlli di compatibilità
-con [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
+**M0 complete.** The first release checks compatibility with
+[Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
 
-**M1 completata.** La simulazione locale verifica i passaggi tra quattro ruoli,
-le autorizzazioni e la ripresa di una richiesta interrotta.
+**M1 complete.** The [English presentation](docs/m1/factory.pdf) illustrates the four roles and usage estimates.
+The local simulation verifies handoffs between four roles,
+authorization checks and recovery after an interruption.
 
-[Presentazione PDF](docs/m1/factory.pdf) · [Utilizzo e stime di capacità](docs/m1/README.md) · [Prove di M1](memory/runs/m1.yaml)
+[M1 evidence](memory/runs/m1.yaml) · [Usage scenarios](docs/m1/README.md)
 
-[Roadmap](workflow/milestones.yaml) · [Board GitHub](https://github.com/users/Jimmy-A-Caroli/projects/1) · [Guida operativa](OPERATIONS.md)
+## Planning a pilot
+
+Use the [token efficiency guide](docs/token-efficiency.md) to compare a
+minimal estimate with the cost of replaying context. The offline calculator
+separates fresh input, cached input and output for a local session.
+
+[Roadmap](workflow/milestones.yaml) · [GitHub board](https://github.com/users/Jimmy-A-Caroli/projects/1) · [Operating guide](OPERATIONS.md)

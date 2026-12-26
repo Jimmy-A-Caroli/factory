@@ -1,8 +1,8 @@
 project_id: demo
 request_id: R-04
 revision: base
-objective: Filtro per autore
-stimulus: Aggiungi il filtro per autore al catalogo esistente
+objective: Filter by author
+stimulus: Add an author filter to the existing catalog
 origin: direct
 intent: change
 visual: false
@@ -11,17 +11,17 @@ decisions:
     scope: development
     project_id: demo
     request_id: R-04
-    objective: Filtro per autore
+    objective: Filter by author
     revision: base
     actor: owner
     decision: approved
     evidence: synthetic/chat
     timestamp: "2026-12-25T00:00:00Z"
-    reason: Prova sintetica della revisione
+    reason: Synthetic review exercise
 reviews:
   - base: base
     candidate: v1
-    criteria: Ricerca anche cognomi composti
+    criteria: Include compound surnames in search
     artifacts: filter
     review_type: same_session
     suite: passed
@@ -29,14 +29,14 @@ reviews:
     evidence: synthetic/test/1
     finding:
       reference: filter:3
-      impact: Autore assente
-      steps: Cerca De Luca
+      impact: Missing author
+      steps: Search for De Luca
       expected: De Luca
-      observed: Nessun risultato
-      fix: Conservare il cognome completo
+      observed: No results
+      fix: Keep the full surname
   - base: base
     candidate: v2
-    criteria: Ricerca anche cognomi composti
+    criteria: Include compound surnames in search
     artifacts: filter
     review_type: same_session
     suite: passed

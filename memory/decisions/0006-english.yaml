@@ -1,0 +1,17 @@
+id: english-workflow-20
+actor: Jimmy-A-Caroli
+decision: approved
+scope:
+  - Publish the three English M1 slides and translated local calculator.
+  - Translate protected test text and matching diagnostics for issue 20.
+  - Merge PR 21 into dev and release dev to main after successful checks.
+  - Close issue 20, update memory and board and retire english-workflow-20.
+evidence: Direct owner decision in the Codex conversation following draft PR 21
+migration:
+  source_tree: 9c4dee5a6e718cedfda983aec566b2a6f845af9b
+  migration_runner: scripts/baseline.py
+  restriction: Only the five listed destination blobs qualify against the M1 tests tree.
+  checks: tests/test_translation.py
+references:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/20
+  - https://github.com/Jimmy-A-Caroli/factory/pull/21

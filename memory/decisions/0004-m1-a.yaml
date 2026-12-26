@@ -1,11 +1,11 @@
 id: M1-A
 actor: Jimmy-A-Caroli
 timestamp: "2026-12-25T19:34:49Z"
-time_basis: Prima osservazione UTC della conferma in chat
+time_basis: First UTC observation of the chat confirmation
 revision: 8b561d7afe2c094075451dd7a665b439c6c025bd
 decision: approved
-scope: M1.1–M1.4, matrice e limiti, issue 3, Projects, push, PR e merge su dev a controlli verdi
-reason: Coordinamento verificabile e consumi contenuti, con sei passaggi di review per tre cicli completi.
+scope: "M1.1–M1.4, matrix and limits, issue 3, Projects, push, PR and merge into dev after checks pass"
+reason: Verifiable coordination with bounded usage and six reviewer calls for three full cycles.
 excludes: [M1-B, closure, release, M2, M3]
 evidence:
   - https://github.com/Jimmy-A-Caroli/factory/issues/3#issuecomment-8074733153

@@ -1,4 +1,4 @@
-"""Ciclo della Baseline in repository temporanee, senza toccare la cronologia reale."""
+"""Exercise the Baseline in temporary repositories with isolated history."""
 from pathlib import Path
 import subprocess
 import sys
@@ -39,10 +39,10 @@ def test_promotion_and_regression(repo):
     assert "test_" in run(repo, False)
     candidate = repo / "tests/test_new.py"
     candidate.write_text("from app import extra\ndef test_extra(): assert extra == 2\n")
-    assert "Baseline verde" in run(repo, True)
+    assert "Baseline passed" in run(repo, True)
     git(repo, "add", "app.py", "tests/test_new.py")
-    git(repo, "commit", "-qm", "FEATURE: estensione")
-    assert "Baseline verde" in run(repo, True, "HEAD^")
+    git(repo, "commit", "-qm", "FEATURE: extension")
+    assert "Baseline passed" in run(repo, True, "HEAD^")
     app.write_text("value = 1\nextra = 3\n")
     (repo / "tests/test_next.py").write_text("def test_next(): assert True\n")
     assert "test_extra" in run(repo, False)
@@ -84,7 +84,7 @@ def test_docs_only_still_runs_suite(repo):
 
 def test_empty_suite_is_not_green(repo):
     git(repo, "rm", "-q", "tests/test_old.py")
-    git(repo, "commit", "-qm", "SETUP: fixture vuota")
+    git(repo, "commit", "-qm", "SETUP: empty fixture")
     run(repo, False)
 
 
@@ -92,7 +92,7 @@ def test_class_filter_cannot_hide_previous_test(repo):
     (repo / "tests/test_class.py").write_text(
         "class TestOld:\n    def test_value(self):\n        import app\n        assert not hasattr(app, 'bug')\n")
     git(repo, "add", "tests/test_class.py")
-    git(repo, "commit", "-qm", "SETUP: prova classe")
+    git(repo, "commit", "-qm", "SETUP: class test")
     (repo / "pytest.ini").write_text("[pytest]\npython_classes = Never\n")
     (repo / "tests/test_new.py").write_text("def test_new(): pass\n")
     (repo / "app.py").write_text("value = 1\nbug = True\n")

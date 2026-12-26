@@ -23,20 +23,20 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Recupera la prova CI del commit di dev
+      - name: Fetch CI evidence for the dev commit
         if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'dev'
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/baseline.yml/runs?event=push&branch=dev&head_sha=$HEAD_SHA" > "$RUNNER_TEMP/dev-runs.json"
-      - name: Verifica ramo, issue e direzione della PR
+      - name: Verify branch, issue and PR direction
         if: github.event_name == 'pull_request'
         run: ruby scripts/check-branch.rb "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/dev-runs.json"
-      - name: Prepara Main e clona la sandbox
+      - name: Prepare Main and clone the sandbox
         run: |
           echo "$CONDA/bin" >> "$GITHUB_PATH"
           "$CONDA/bin/conda" env create --file environment.yml
           CONDA_EXE="$CONDA/bin/conda" bash scripts/task-env.sh ci-baseline create
-      - name: Verifica test mirati e Baseline cumulativa
+      - name: Run targeted tests and cumulative Baseline
         run: bash scripts/task-env.sh ci-baseline run python scripts/baseline.py "$BASE_SHA"
