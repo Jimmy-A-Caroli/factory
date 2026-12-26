@@ -1,0 +1,22 @@
+id: M2-B
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-26T20:59:22Z"
+time_basis: First UTC observation of direct owner confirmation in Codex
+decision: approved
+scope: >-
+  Accept M2.1 through M2.4 and C1 through C3 on the verified dev revision.
+  Close issue 4, update memory, roadmap and board, then release dev to main after passing checks.
+revision: a5967cad496a57231733ed5b01b2c5bf5436ad50
+reason: Project isolation and checkpoint recovery passed the agreed offline exercises.
+tests_passed: 228
+limits:
+  - Synthetic local records and simulated effects only.
+  - Live enrollment and production recovery require separate authority.
+  - The efficiency pilot remains inconclusive.
+evidence:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/4
+  - https://github.com/Jimmy-A-Caroli/factory/issues/4#issuecomment-8103120054
+  - https://github.com/Jimmy-A-Caroli/factory/pull/23
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52007080507
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52007452159
+  - memory/runs/m2.yaml

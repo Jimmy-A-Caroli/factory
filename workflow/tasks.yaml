@@ -119,3 +119,16 @@ tasks:
     effort: {estimate: 1440, actual: 11, unit: minutes}
     memory_refs: [memory/decisions/0004-m1-a.yaml, memory/decisions/0005-m1-b.yaml, memory/effort/m1.yaml, memory/runs/m1.yaml]
     evidence: [workflow/execution.yaml]
+  - id: m2
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
+    milestone: M2
+    type: feature
+    state: done
+    stage: handoff
+    branch: private-registry-4
+    target: dev
+    acceptance: [Project isolation, Idempotent enrollment, No publication during outages]
+    visual: false
+    effort: {estimate: 1440, actual: 12, unit: minutes}
+    memory_refs: [memory/decisions/0007-m2-a.yaml, memory/decisions/0008-m2-b.yaml, memory/effort/m2.yaml, memory/runs/m2.yaml]
+    evidence: [workflow/registry.yaml, workflow/m2-prompt.yaml]

@@ -20,6 +20,11 @@ authorization checks and recovery after an interruption.
 
 [M1 evidence](memory/runs/m1.yaml) · [Usage scenarios](docs/m1/README.md)
 
+**M2 accepted.** The offline registry passed project isolation and checkpoint
+recovery tests at [a5967ca](https://github.com/Jimmy-A-Caroli/factory/commit/a5967cad496a57231733ed5b01b2c5bf5436ad50). The exercises cover scoped
+access and recovery after interruption. The pilot uses disposable synthetic
+records. See the [assessment](memory/runs/m2.yaml) and [operating guide](OPERATIONS.md#m2-offline-registry).
+
 ## Planning a pilot
 
 Use the [token efficiency guide](docs/token-efficiency.md) to compare a
