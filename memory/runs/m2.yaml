@@ -1,0 +1,59 @@
+milestone: M2
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/4
+base_sha: c303f9da812e420e5695aebb5e908b292752ac2b
+candidate_sha: null
+revision_evidence: See the exact feature, integration and CI revisions on issue 4 to avoid self-reference.
+entry: memory/decisions/0007-m2-a.yaml
+next_gate: M2-B
+acceptance: pending
+environment: Separate Git clone, task-specific offline Conda Main copy, SQLite and synthetic Ruby M1.
+starting_baseline: 186
+command: bash scripts/task-env.sh m2 run python scripts/baseline.py BASE_SHA
+review: Static review in a separate context within the same session, followed by local regression tests.
+assessment:
+  - id: M2.1
+    result: passed
+    expected: Scope data and permissions by opaque project ID.
+    observed: Equal display names and repeated request and run suffixes remained isolated. Denied reads and updates failed.
+    evidence: [tests/test_m2_identity.py, tests/test_m2_resume.py, workflow/registry.yaml]
+  - id: M2.2
+    result: passed
+    expected: Keep identity on authorized moves and block ambiguous adoption.
+    observed: Two enrollments returned one key. Pending links survived a move. Transfer invalidated prior authority.
+    evidence: [tests/test_m2_adoption.py]
+  - id: M2.3
+    result: passed
+    expected: Resume from committed state with scoped replay and version checks.
+    observed: A fresh process resumed after simulated provisioning. One writer committed and one was stale.
+    evidence: [tests/test_m2_resume.py]
+  - id: M2.4
+    result: passed
+    expected: Keep outages private and restore a verified snapshot.
+    observed: >-
+      Nine daily exercises retained seven copies. Read-only, missing and corrupt storage blocked delivery.
+      A restarted owner restored, replayed one intent and replayed zero on repetition.
+      An erased entry remained absent. A disposable marker leak was detected including binary history.
+    evidence: [tests/test_m2_privacy.py]
+  - id: C1
+    result: passed
+    expected: Read a single project.
+    observed: An unrelated project grant could not read the second record.
+    evidence: [tests/test_m2_identity.py]
+  - id: C2
+    result: passed
+    expected: Reuse the registered ID.
+    observed: Two barrier-synchronized connections produced one project row.
+    evidence: [tests/test_m2_adoption.py]
+  - id: C3
+    result: passed
+    expected: Fail closed during registry outages.
+    observed: A recording sink received zero calls in all three fault modes. A failed outbox blocked the event.
+    evidence: [tests/test_m2_privacy.py]
+limitations:
+  - Disposable local fixtures only. Same-user processes and host-provided grants share trust.
+  - Simulated effects only. A production integration would require external effect reconciliation.
+  - Local marker scan includes a rendered status and synthetic CI, board and issue buffers. No private markers sent to GitHub.
+  - Encryption, scheduling, production restoration times and operating system isolation require separate evidence.
+  - Pilot measurements remain inconclusive. See memory/effort/m2.yaml.
+recovery: Pause, restore from the latest verified copy, reconcile and explicitly activate after verification.
+references: [OPERATIONS.md, scripts/registry.py, scripts/recovery.py, workflow/m2-prompt.yaml]

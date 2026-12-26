@@ -1,0 +1,16 @@
+id: M2-A
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-26T20:40:40Z"
+time_basis: First UTC observation of direct owner approval in Codex
+decision: approved
+revision: c303f9da812e420e5695aebb5e908b292752ac2b
+scope: >-
+  Approve five proposed decisions and synthetic offline work through M2-B.
+  Owner-controlled local SQLite outside repositories on private encrypted storage,
+  separate outbox, owner-only permissions, seven daily backups, 30-day archive
+  review, owner deletion with restore protection. Owner authorizes real recovery.
+objectives: {recovery_point_hours: 24, recovery_time_hours: 4}
+permissions: [issue_4, board, feature_push, pull_request, checked_dev_merge]
+excludes: [real_enrollment, real_deletion, production_restore, acceptance, closure, main_release, M3]
+reason: Keep operational records private while proving recovery and isolation offline.
+evidence: ["Owner confirmation in direct chat", "https://github.com/Jimmy-A-Caroli/factory/issues/4", workflow/m2-prompt.yaml]

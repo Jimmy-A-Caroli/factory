@@ -1,0 +1,15 @@
+task_id: m2-prompt
+stage: design
+estimated_minutes: 10
+actual_minutes: 4
+scope: Issue 4 analysis, execution prompt and offline contract checks only.
+cause: M1 run IDs are request-local. A durable registry must scope retries and preserve recovery evidence.
+outcome: >-
+  Proposed M2-A choices and four work packages. Contract tests initially failed with
+  the prompt missing. The owner decision on registry operations remains pending.
+  The token reduction target is a pilot hypothesis. Prompt preparation excludes M2 delivery.
+references:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/4
+  - workflow/m2-prompt.yaml
+  - tests/test_m2_prompt.py
+  - workflow/usage.yaml
