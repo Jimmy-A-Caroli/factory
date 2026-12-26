@@ -20,6 +20,10 @@ authorization checks and recovery after an interruption.
 
 [M1 evidence](memory/runs/m1.yaml) · [Usage scenarios](docs/m1/README.md)
 
+**M2 under review.** Offline tests exercise a private project registry, scoped
+access and recovery after interruption. The pilot uses disposable synthetic
+records. See the [assessment](memory/runs/m2.yaml) and [operating guide](OPERATIONS.md#m2-offline-registry).
+
 ## Planning a pilot
 
 Use the [token efficiency guide](docs/token-efficiency.md) to compare a
