@@ -155,8 +155,21 @@ def test_create_scope_cannot_authorize_adoption_or_existing_history(db, roots, s
     target = Path(scope.destination)
     decision = consent(scope)
     target.mkdir(mode=0o700)
-    for name in ("README.md", "untracked.txt", "CONTRIBUTING.md"):
+    import subprocess
+
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=Fixture",
+                                        "-c", "user.email=fixture@example.invalid",
+                                        "-c", "commit.gpgsign=false", *args], cwd=target)
+
+    git("init", "-q", "-b", "main")
+    for name in ("README.md", "CONTRIBUTING.md"):
         (target / name).write_bytes(b"fixture")
+    git("add", "README.md", "CONTRIBUTING.md")
+    git("commit", "-qm", "SETUP Populate the disposable fixture")
+    (target / "untracked.txt").write_bytes(b"local only")
+    (target / "README.md").write_bytes(b"pending local edit")
+    history = git("rev-list", "--all", "--parents")
     before = inspect_checkout(target)
     existing = dict(digest=digest(before), origin=None, contribution_rules_checked=True)
     adopt = replace(scope, operation="adopt", permissions=("inspect",), inventory_digest=digest(before))
@@ -166,6 +179,7 @@ def test_create_scope_cannot_authorize_adoption_or_existing_history(db, roots, s
     with pytest.raises(Blocked):
         check(db, roots, adopt, consent(adopt), existing=existing | {"origin": "unknown"})
     assert before == inspect_checkout(target)
+    assert history == git("rev-list", "--all", "--parents")
 
 
 def test_open_parent_and_missing_inventory_are_not_verified(db, roots, scope):
