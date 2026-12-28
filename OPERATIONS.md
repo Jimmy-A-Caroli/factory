@@ -302,3 +302,40 @@ The [offline rehearsal](scripts/delivery.py) uses a paginated synthetic adapter.
 Check every previously observed effect again before dispatch. Retry only after
 authoritative absence. Unknown identity or unverifiable workflow filters must
 block live acceptance. Keep the fixture out of the live publishing path.
+
+## Recheck a private planning board
+
+Start in the trusted host with the current scoped decision and private log.
+Verify actor, plan revision, repository and Project node identities. Stop on
+revocation, drift or incomplete pages. Filter API output in the host. Never copy
+the private inventory, links or settings captures to Factory, CI or PRs.
+
+1. Reopen confirmed intents under the original project and request. Compare all
+   open and closed issues, including the last page. Exclude pull requests.
+   Match the scoped marker with the issue node, milestone, title and criteria.
+   On an ambiguous response, read the effect before considering another write.
+2. Check private repository and Project ownership, the reciprocal link, Board
+   layout and status options. Join issue nodes to active items, dependencies
+   and planned statuses. Check origin, default branch, every permanent ref
+   and the commit tree against the reviewed delivery. Preserve closed history.
+3. For the pilot, open the private Project's Workflows menu. Select Auto-add to
+   project, edit the source repository and apply the exact open-issue filter in
+   [the project policy](workflow/github.yaml). Save and turn on the workflow.
+   Existing membership alone cannot verify future enrollment.
+   [GitHub configuration guide](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically)
+4. Obtain an owner observation of the selected source, filter and enabled
+   workflow in the private channel. Bind it to the observed Project, repository
+   and workflow node IDs. Read the enabled state again. The host passes the
+   pinned scope, REST repository, GraphQL Project and observation to
+   [verify_board](scripts/private_board.py). The observation uses project,
+   repository, workflow and filter keys. Missing evidence blocks acceptance.
+   Keep the private observation outside product and Factory files.
+5. On an authorized settings change, compare the new inventory to the prior
+   checkpoint and allow only the confirmed workflow delta. Repeat with API
+   writes denied in a new process. Compare complete inventories again. A new
+   issue, permission change, changed tip or ambiguous match requires review.
+   Give the owner the first eligible issue and remaining gates privately.
+
+The authenticated pilot host runs separately under scoped creation authority.
+The repository checks readback and rehearses recovery offline. The checks
+grant no permission to create resources or start development.
