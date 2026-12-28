@@ -3,10 +3,10 @@ issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
 base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
 entry: memory/decisions/0009-m3-a.yaml
 status: In Progress
-pending: creation
+pending: private_destination_consent
 acceptance: pending
 environment: Isolated checkout and task-specific offline Conda Main clone. Storage encryption checked on the host. OS isolation is a separate capability.
-review: Same-session code inspection and synthetic checks. Live adapter and destination receipts pending.
+review: Same-session planning review. The live private pilot and M3-B are pending.
 initial_suite: 229
 discovery_suite: 247
 consent_suite: 274
@@ -21,6 +21,49 @@ gate_rehearsal:
     until proof of absence. Stale versions and damaged records failed closed.
     These exercises used a private temporary SQLite ledger with an offline M2 host.
   references: [scripts/intents.py, tests/test_m3_intent.py]
+local_exercise:
+  candidate: 03c4e9516683d65fc9148f40f03c63f616cc1a2e
+  approval: Direct decision on one exact local creation proposal after M3-A. Scoped receipt held privately.
+  inputs: Synthetic only. Neither paths nor private IDs belong in this record.
+  structural_checks: [init, check, delivery]
+  negative_controls:
+    - Both validators rejected a three-item dependency cycle.
+    - The structural check accepted an incomplete design. The technical review rejected the missing tradeoff.
+  recovery: >-
+    The initial empty profile raised a missing field error. An interrupted diagnostic
+    assertion was reconciled against the completed template receipt without regeneration.
+    The trusted host compared the full approved scope with the direct decision again
+    in a new process. Factory checkout exclusions and private registry roots are separate.
+  review_binding: >-
+    Technical review passed on the exact corrected document fingerprint.
+    The private receipt also binds raw file bytes, commit history and repository identity.
+  comparison:
+    before: {files: 5, commits: 2, milestones: 2, issues: 3, remotes: 0}
+    after: {files: 5, commits: 2, milestones: 2, issues: 3, remotes: 0}
+    changed_files: 0
+    added_commits: 0
+    changed_refs: 0
+    new_publications: 0
+    candidate_count: 1
+    product_code_started: false
+    network: Denied by the OS sandbox during the fresh-process replay.
+    write_protection: Product checkout read-only during repeat, ledger compared before and after.
+    proof: Same profile, issue identities, content fingerprints, receipts and commit chain.
+  limits: >-
+    The owner authorized one fresh local pilot. No populated product was adopted.
+    The private target needs its own fresh confirmation. The host combines M2 and
+    offline intent checks for synthetic data. No production effectiveness claim.
+  references: [scripts/project.rb, scripts/plan_review.py, tests/test_m3_plan.py, tests/test_m3_delivery.py]
+local_suite:
+  new_plan_tests: 14
+  new_delivery_tests: 37
+  cumulative: 331
+  classification: Local observations and offline effects. See issue 5 for exact CI references.
+offline_exercise:
+  interruption: {confirmed: 2, remaining: 1, new_on_resume: 1, new_on_repeat: 0}
+  result: passed
+  limit: Fake only. No private GitHub observation or live publication.
+  privacy: A previous membership vanished during a test. Readback now checks every prior effect before dispatch.
 assessment:
   - id: M3.1
     result: passed
@@ -33,14 +76,14 @@ assessment:
   - id: M3.2
     result: blocked
     observed: >-
-      Offline denial, inventory and consent cases passed. The trusted host must confirm
-      each destination before any product write. Read-only prechecks do not enroll.
-    recovery: Obtain direct scoped consent, verify private storage and recheck identity at dispatch.
+      The scoped local decision passed. Origin, file inventory and denial tests passed offline.
+      Each additional destination requires its own live confirmation.
+    recovery: Wait for scoped authority on the next product. Recheck destination identity and scope immediately before dispatch.
     evidence: [tests/test_m3_creation.py, scripts/bootstrap.py]
-  - {id: M3.3, result: blocked, cause: Product planning follows destination confirmation}
-  - {id: M3.4, result: blocked, cause: Delivery requires a reviewed plan}
-  - {id: C1, result: blocked, cause: Await real retry and repeat counts}
-  - {id: C2, result: blocked, cause: Await actual backlog and handoff}
+  - {id: M3.3, result: blocked, cause: Local plan delivered. Private profile still pending}
+  - {id: M3.4, result: blocked, cause: Offline replay passed. Authenticated private readback pending}
+  - {id: C1, result: blocked, cause: Private retry and repeat counts still required}
+  - {id: C2, result: blocked, cause: Local handoff passed. Private backlog pending}
   - {id: C3, result: blocked, cause: Await private authenticated readback}
 limits:
   - M2 maintains the authority boundary. Its simulator cannot certify external effects.

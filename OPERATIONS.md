@@ -277,3 +277,28 @@ before retrying. Ambiguous results stay pending. A confirmed effect is terminal.
 Recheck owner consent, current target and revision for each attempt. The checksum
 detects accidental edits. Same-user processes share authority. Restoring an older
 copy requires manual reconciliation against the live inventory before writes.
+
+### Review a local planning handoff
+
+1. Recheck the approved revision, canonical path and exact action scope against
+   the trusted private receipt. Verify owner permissions, encrypted storage,
+   checkpoint access and repository identity before effects. Refuse adoption on
+   any conflict. Compare existing files, including untracked content, before writing.
+2. Run the existing Ruby check, then use [plan review](scripts/plan_review.py) on
+   the four files returned by load_plan. Keep references private. Identify missing
+   choices by field. A duplicate key, symlink, attempted gate replacement,
+   unverifiable acceptance statement or unresolved dependency blocks delivery.
+   Review the technical reasoning against the concrete scenario separately.
+3. Save the exact approved plan fingerprint and evidence privately. Verify the
+   selected issue has an eligible status and all predecessors are Done. Run Ruby
+   delivery and verify_local with the saved fingerprint. Keep development approval
+   separate even for the first unblocked issue.
+4. Reopen in a fresh process with network access disabled. Compare tracked and
+   untracked bytes, history, transaction receipts and IDs before and after. On
+   mismatch preserve the work and stop. Return the README, plan, first candidate
+   and remaining decisions privately. Publish counts only.
+
+The [offline rehearsal](scripts/delivery.py) uses a paginated synthetic adapter.
+Check every previously observed effect again before dispatch. Retry only after
+authoritative absence. Unknown identity or unverifiable workflow filters must
+block live acceptance. Keep the fixture out of the live publishing path.
