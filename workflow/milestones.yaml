@@ -279,6 +279,10 @@ milestones:
   recovery: >-
     Pause writes, restore the last verified copy and reconcile local events before reactivation.
 - id: M3
+  status: In Progress
+  assessment: memory/runs/m3.yaml
+  next_gate: creation
+  design: workflow/m3-prompt.yaml
   title: Take @Factory from idea to repository with plan and board
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
   priority: P0
@@ -296,6 +300,8 @@ milestones:
     feature.
   entry_gate:
     id: M3-A
+    result: approved
+    record: memory/decisions/0009-m3-a.yaml
     decision: Approve both pilots and the authorized private test destination.
   submilestones:
   - id: M3.1

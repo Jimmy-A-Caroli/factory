@@ -233,3 +233,47 @@ any retry. Stop on unknown outcomes. The simulator performs no external writes.
   scoped readers verify both positive and negative lookups before resuming work.
   Record durations, counts and fixed outcomes only. Keep the private diagnostic
   record separate from the public assessment.
+
+## M3 intake and creation review
+
+Follow [the contract](workflow/m3-prompt.yaml) in order. The Foreman supplies trusted
+origin and intent and calls `discover` in [bootstrap.py](scripts/bootstrap.py) for
+synthetic price matching. Pass private answers from the same project and request.
+Group missing fields. A completed brief is a proposal. A change to the objective
+or destination invalidates earlier consent.
+
+Build one immutable Proposal per target with the authenticated actor, project and
+request, objective, verified revision, mode, owner, canonical path, create or adopt
+operation, exact permissions and plan digest. For adoption also bind the file
+inventory and immutable remote ID if present. Present the proposed scope privately.
+The owner can approve, revise or cancel each proposal separately. Wait before
+directory creation, cloning, product writes or record enrollment.
+
+The trusted host provides a current direct decision through the receipt callback,
+independent of issue content. Match approval against the digest and verify the
+current revision. The host checks evidence, identity and revocation privately.
+Use the private M2 capability map and scoped read transaction. Require owner-only,
+non-overlapping canonical storage outside checkouts. Local review makes no remote
+calls. For GitHub pass a complete authorized inventory with verified facts.
+Unknown inventory, inconsistent identities and duplicate matches block work.
+
+The precheck is read-only. Recheck before each effect under exclusive control.
+Save intent and read back effects in the private store before proceeding.
+Inspection of an existing checkout grants no edit rights. Stop for a new decision
+on unexpected files or changed rules. No live pilot has been certified at this stage.
+
+### Pending operations
+
+The [intent log](scripts/intents.py) exercises pre-enrollment failures with a
+trusted offline owner. Keep its directory separate from the M2 roots and
+repositories. Pass opaque project, request, run and operation keys, the proposal
+digest and an expected version. Generate references and any credentials outside
+the model. Reopen using the original root. A missing log blocks resumption.
+
+Write intent, claim the dispatch and commit before sending an effect. On restart
+use the same action key across run IDs. A dispatched action requires an authorized
+read. Confirm a unique match or record authoritative absence with an opaque proof
+before retrying. Ambiguous results stay pending. A confirmed effect is terminal.
+Recheck owner consent, current target and revision for each attempt. The checksum
+detects accidental edits. Same-user processes share authority. Restoring an older
+copy requires manual reconciliation against the live inventory before writes.

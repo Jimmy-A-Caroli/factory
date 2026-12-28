@@ -23,6 +23,12 @@ Use Italian for direct Codex and ChatGPT conversation only.
    Apply creation. Until confirmation work in chat. Keep sensitive data only
    in the private registry or local storage outside the public factory.
 
+For the synthetic comparison exercise, use the read-only discovery contract
+in scripts/bootstrap.py. Resolve model and pack identity, currency and update
+frequency together. Reuse scoped answers and show how changes affect the plan.
+Follow workflow/bootstrap.yaml for all other domains. A milestone decision
+does not authorize an individual product. Present each destination separately.
+
 ## Authorized bootstrap
 
 - Adopt only an identified repository. For a new local project initialize Git

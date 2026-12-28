@@ -7,6 +7,12 @@ intake:
   - "Look for an existing project. Propose a name, path, destination and adaptations."
   - Just ask the missing information that changes the decision. Group independent questions.
   - "Summarize the choices. Wait for the confirmation of creation or adoption, then prepare the plan in the product."
+discovery:
+  source: Direct user input recognized by the host. A quoted command stays inert.
+  fixture: Synthetic price comparison
+  fields: [audience, problem, first_scenario, data, exclusions, constraints, variant, currency, cadence]
+  resume: Reuse scoped responses. Invalidate affected decisions on revision or scope changes.
+  handoff: Present rationale and the exact operation, destination and permissions before creation.
 destinations:
   local: Dedicated local Git repository with a YAML backlog. Record GitHub as optional and absent.
   github-private: "Owner’s private GitHub repository, local clone and linked private Project."

@@ -1,0 +1,13 @@
+task_id: m3
+stage: discovery
+estimated_minutes: 2400
+actual_minutes: 10
+scope: Planning adapter and two authorized synthetic pilots through owner review.
+cause: M1 uses simulated effects. M2 approved offline fixtures. Delivery now requires live evidence.
+outcome: >-
+  Ten minutes through pre-creation checkpoint tests, excluding future gate waits.
+  Corrected checkout inventory assumptions and added a guard for unavailable remote discovery.
+  Detected a damaged effect record in a failing test and added per-row checksums.
+  Reused prior choices and filtered diagnostics. Offline evidence remains distinct from pilot results.
+measurement: {matched_pairs: 0, credits_per_delivery: null, savings_percent: null, result: inconclusive}
+references: [memory/decisions/0009-m3-a.yaml, workflow/m3-prompt.yaml, workflow/usage.yaml]
