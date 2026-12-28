@@ -25,10 +25,11 @@ recovery tests at [a5967ca](https://github.com/Jimmy-A-Caroli/factory/commit/a59
 access and recovery after interruption. The pilot uses disposable synthetic
 records. See the [assessment](memory/runs/m2.yaml) and [operating guide](OPERATIONS.md#m2-offline-registry).
 
-**M3 awaits a Project settings check.** The offline and private pilots each
-produced a plan with two milestones and three issues. After an interruption,
-the private pilot added only the missing third issue. A repeat made zero
-writes. Verification of automatic enrollment for future open issues is pending.
+**M3 is ready for owner review.** Each pilot produced a plan with two
+milestones and three issues. The private pilot resumed after two confirmed
+issues and created just the third. A repeat made zero writes. GitHub confirmed
+the enabled workflow and the owner confirmed the open-issue filter. Each plan
+identifies one issue for a separate development decision.
 
 [Planning assessment](memory/runs/m3.yaml) · [Board verification](OPERATIONS.md#recheck-a-private-planning-board)
 
