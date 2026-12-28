@@ -1,0 +1,21 @@
+id: M3-A
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-28T00:05:53Z"
+time_basis: First UTC observation of direct owner approval in Codex
+decision: approved
+revision: 682327f93844df1bd63ea570c2a150d9a0d54998
+reason: The owner confirmed all five proposals for the planning and recovery exercises.
+scope:
+  - Two synthetic pilots using a comparable price scenario. One offline and one private on GitHub.
+  - A populated adoption fixture also requires its own destination confirmation.
+  - Planning documents, repository initialization, private Project settings, two milestones and three open issues.
+  - Separate owner-only encrypted storage outside checkouts with archive review within 30 days of M3-B.
+  - No incremental spending. Retain resources for owner review. Only the owner decides removal.
+permissions: [issue_5, board, feature_push, pull_request, checked_dev_integration]
+limits:
+  - Each product needs destination-specific confirmation before any creation or adoption.
+  - No real inputs, production enrollment, feature development, resource deletion or publication of private evidence.
+  - Stop before M3-B acceptance, issue closure, main release and M4.
+evidence:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/5#issuecomment-8133918044
+  - workflow/m3-prompt.yaml

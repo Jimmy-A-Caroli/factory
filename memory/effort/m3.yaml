@@ -1,0 +1,21 @@
+task_id: m3
+stage: verify
+estimated_minutes: 2400
+actual_minutes: 70
+scope: Planning adapter and two authorized synthetic pilots through owner review.
+cause: M1 uses simulated effects. M2 approved offline fixtures. Delivery now requires live evidence.
+outcome: >-
+  Approximate active minutes. Intake 10, local planning 15, private enrollment and
+  recovery 19, readback and assessment 18. Excludes owner waits and hosted checks.
+  Pause after two confirmations avoided a new inventory write on both earlier issues.
+  Replay performed 77 filtered authenticated reads and zero writes. Use the narrow
+  board query first when resuming. Another full write replay is unnecessary.
+  The local replay verified no new product writes. A filtered availability query
+  and schema check identified a live automation evidence gap before enrollment.
+  Corrected checkout inventory assumptions and added a guard for unavailable remote discovery.
+  Detected a damaged effect record in a failing test and added per-row checksums.
+  About eight additional active minutes for owner evidence binding, read-only comparisons
+  and review. The board follow-up used 81 authenticated reads with writes denied.
+  Reused prior choices and filtered diagnostics. Offline evidence remains distinct from pilot results.
+measurement: {matched_pairs: 0, credits_per_delivery: null, savings_percent: null, result: inconclusive}
+references: [memory/decisions/0009-m3-a.yaml, workflow/m3-prompt.yaml, workflow/usage.yaml]
