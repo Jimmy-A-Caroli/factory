@@ -25,9 +25,11 @@ recovery tests at [a5967ca](https://github.com/Jimmy-A-Caroli/factory/commit/a59
 access and recovery after interruption. The pilot uses disposable synthetic
 records. See the [assessment](memory/runs/m2.yaml) and [operating guide](OPERATIONS.md#m2-offline-registry).
 
-**M3 in progress.** [Discovery and consent checks](OPERATIONS.md#m3-intake-and-creation-review)
-cover a synthetic example and interruption handling. Each destination requires
-a separate owner decision before provisioning. [Review the pilot evidence](memory/runs/m3.yaml).
+**M3 in progress.** The [planning assessment](memory/runs/m3.yaml) records
+the offline handoff and a fresh-process replay. See the [review procedure](OPERATIONS.md#review-a-local-planning-handoff)
+to check a candidate without starting development. Live private delivery awaits
+a separate owner decision.
+
 
 ## Planning a pilot
 
