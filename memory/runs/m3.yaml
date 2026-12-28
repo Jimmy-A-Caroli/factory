@@ -2,13 +2,13 @@ milestone: M3
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
 base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
 entry: memory/decisions/0009-m3-a.yaml
-status: Blocked
-pending: private_project_auto_add
+status: Review
+pending: M3-B
 candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
-verification: Same-session technical review. Read-only gate checks are tracked separately on PR 26.
+verification: Same-session technical review. Exact PR and integration checks are tracked on issue 5.
 acceptance: pending
 environment: Isolated checkout and task-specific offline Conda Main clone. Storage encryption checked on the host. OS isolation is a separate capability.
-review: Same-session review of both pilots. Independent review and M3-B pending.
+review: Same-session review against issue 5. No independent review. Owner acceptance pending.
 initial_suite: 229
 discovery_suite: 247
 consent_suite: 274
@@ -113,15 +113,15 @@ assessment:
     base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
     candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
     pilot: both
-    result: blocked
+    result: passed
     command: Fresh local process and authenticated private host restart with the original project and request.
     expected: Resume only the missing issue, verify references and confirm scoped open-issue automation.
     observed: >-
       Local handoff stable. Private restart retained both confirmed nodes and created only the third.
-      The read-only repeat preserved the inventory. Automatic enrollment remains unverified.
+      Owner-confirmed auto-add scope matched policy. Two write-denied inventories matched.
     evidence: [tests/test_m3_delivery.py, scripts/private_board.py, OPERATIONS.md]
-    limitation: Existing membership was reconciled directly. The workflow list omits repository filters.
-    recovery: Resume from the board settings checkpoint. Preserve every delivered resource.
+    limitation: Current membership was checked live. No new issue was created to test a future event.
+    recovery: Rebind scoped evidence if settings change and reconcile membership before attempting writes.
   - id: C1
     base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
     candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
@@ -129,7 +129,7 @@ assessment:
     result: passed
     command: Reopen the private ledger in a fresh process and compare complete inventories before and after.
     expected: Zero additional effects, unchanged files, identities, fields and refs.
-    observed: Two identical local handoffs. Authenticated repeat performed 77 reads and zero writes. No duplicates.
+    observed: Two identical local handoffs. Initial authenticated repeat performed 77 reads and zero writes. No duplicates.
     evidence: [scripts/intents.py, tests/test_m3_delivery.py]
     limitation: Equality covers the observed revision and available workflow metadata.
     recovery: Reconcile uncertain effects by authenticated identity before retrying.
@@ -148,22 +148,49 @@ assessment:
     base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
     candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
     pilot: github-private
-    result: blocked
+    result: passed
     command: Authenticated REST repository, GraphQL Project and Git readback plus owner workflow observation.
     expected: Private ownership, correct links, Board, statuses, branch tips, open-issue automation and matching membership.
     observed: >-
       Owner and visibility matched. Three branch tips and the reviewed tree matched. One private
-      Board with six statuses linked each open issue exactly once. Six enabled workflows were
-      visible. No auto-add workflow or verified repository and filter observation was available.
+      Board with six statuses linked each open issue exactly once. The owner confirmed the corrected
+      predicate directly. The authenticated check matched the linked repository and one enabled
+      workflow. Removing only its metadata reproduced the previous inventory fingerprint.
     evidence: [scripts/private_board.py, tests/test_m3_private.py, workflow/github.yaml]
-    limitation: The authenticated interface exposes enabled state but cannot confirm the selected repository and filter.
-    recovery: Owner enables the scoped workflow. Bind private settings evidence to its enabled node and repeat the readback.
+    limitation: API readback verifies workflow identity and state. Source selection came from the owner view and the corrected predicate from direct chat.
+    recovery: On drift, preserve all effects and repeat the scoped owner and API checks.
 follow_up:
   candidate_tests: 120
   targeted_creation_and_board: 47
   cumulative: 349
   check: Guard rejected missing live filter evidence after verifying authenticated linkage and privacy.
-  result: Blocked on the scoped workflow. See issue 5 for subsequent revisions and CI.
+  result: The pre-change check correctly blocked. The scoped recheck passed after owner confirmation.
+board_recheck:
+  verifier_sha: c8b2f5268c94d0001b9163f1c2da274e281bee8e
+  checks:
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52369024567
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52368758158
+  source: direct_owner_statement
+  owner_filter: "is:issue is:open"
+  owner_evidence: Private source selection and enabled workflow observed in the initial owner view. The owner then confirmed the corrected predicate in chat.
+  previous_result: The earlier predicate excluded unlabeled issues. The scoped guard rejected it.
+  authenticated_workflow_matches: 1
+  enabled: true
+  only_workflow_changed: true
+  stable_inventory: true
+  authenticated_reads: 81
+  writes: 0
+  recovery: >-
+    The trusted host checked the original private receipt, exact plan, membership, tips,
+    dependencies and tree. The sole workflow change accounts for the complete difference
+    from the archived inventory. A second process compared the refreshed inventory before
+    and after reconciliation with writes denied. Both fingerprint pairs matched.
+  limitation: No filter text in API data. No probe issue or future event was generated.
+  handoff: Candidate issue only. The owner decides separately on acceptance and development.
+  assessment_check: tests/test_m3_assessment.py
+  checks_local: {new_files: 8, candidates: 121, cumulative: 350, yaml: 58, stages: 14}
+  review_type: Same-session review of consent scope, inventory equality, failure handling and gate consistency.
+  conclusion: Seven technical criteria passed. Stop at the M3-B owner decision.
 private_exercise:
   consent: Direct creation decision on the scoped private pilot. Receipt held outside Git.
   observed_at: "2026-12-28T00:51:42Z"
@@ -182,13 +209,12 @@ private_exercise:
   candidate_checks:
     - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52197038202
     - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52197450288
-  blocker_owner: Project owner
-  next_read: Recheck the enabled workflow, private source selection and exact open-issue predicate. Rebaseline metadata after the authorized settings change.
+  next_read: Compare changed settings and content to the last stable inventory before any further effect.
   product_code_started: false
 limits:
-  - The pilot SHA identifies the common planning revision. See issue 5 for subsequent verification-only changes.
+  - Each row names the pilot planning revision. The board recheck pins the later verifier and its CI. Issue 5 tracks the current assessment revision.
   - The host performed live provisioning. The repository provides checks and offline fixtures. No unattended publication was assessed.
   - A populated checkout test grants no adoption authority over an actual repository.
   - No matched credit or token result is available. Measurements are inconclusive.
-  - M3-B, checked integration, closure and release are separate.
+  - This assessment supports the M3-B question. Owner acceptance, closure and release are separate.
 references: [workflow/m3-prompt.yaml, memory/effort/m3.yaml]

@@ -279,9 +279,9 @@ milestones:
   recovery: >-
     Pause writes, restore the last verified copy and reconcile local events before reactivation.
 - id: M3
-  status: Blocked
+  status: Review
   assessment: memory/runs/m3.yaml
-  next_gate: private_project_auto_add
+  next_gate: M3-B
   design: workflow/m3-prompt.yaml
   title: Take @Factory from idea to repository with plan and board
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/5

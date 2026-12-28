@@ -324,8 +324,10 @@ the private inventory, links or settings captures to Factory, CI or PRs.
    Existing membership alone cannot verify future enrollment.
    [GitHub configuration guide](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically)
 4. Obtain an owner observation of the selected source, filter and enabled
-   workflow in the private channel. Bind it to the observed Project, repository
-   and workflow node IDs. Read the enabled state again. The host passes the
+   workflow in the private channel. A direct owner statement can update the
+   filter for a previously observed source. Record its provenance separately
+   from the authenticated enabled state. Bind the observation to the observed
+   Project, repository and workflow node IDs. Read the enabled state again. The host passes the
    pinned scope, REST repository, GraphQL Project and observation to
    [verify_board](scripts/private_board.py). The observation uses project,
    repository, workflow and filter keys. Missing evidence blocks acceptance.
