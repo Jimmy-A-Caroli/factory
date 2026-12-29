@@ -1,0 +1,25 @@
+id: M3-B
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-29T09:10:24Z"
+time_basis: UTC recording of the direct owner decision in Codex
+decision: approved
+revision: bf2d332b61ffc3ed8194b35bd647e9960cb1b667
+reason: >-
+  The owner accepted both synthetic planning deliveries on verified dev after all
+  seven criteria passed, including recovery, duplicate prevention and private linkage.
+pilots: [local, github-private]
+scope: Both plans, backlogs, planning boards, recovery exercise and first eligible issues.
+permissions:
+  - Close issue 5 and synchronize memory, roadmap, task and Factory board.
+  - Release verified dev to main through a pull request after all checks pass.
+tests_passed: 350
+limits:
+  - Planning only. Product development and M4 require separate decisions.
+  - Owner confirmation supplied the exact filter text. No future event was triggered.
+  - Retain both pilots for the owner. Review archiving within 30 days under M3-A.
+evidence:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/5
+  - https://github.com/Jimmy-A-Caroli/factory/pull/26
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186
+  - memory/runs/m3.yaml
+  - memory/decisions/0009-m3-a.yaml

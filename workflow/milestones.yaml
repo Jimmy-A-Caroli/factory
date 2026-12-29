@@ -279,9 +279,8 @@ milestones:
   recovery: >-
     Pause writes, restore the last verified copy and reconcile local events before reactivation.
 - id: M3
-  status: Review
+  status: Done
   assessment: memory/runs/m3.yaml
-  next_gate: M3-B
   design: workflow/m3-prompt.yaml
   title: Take @Factory from idea to repository with plan and board
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
@@ -336,6 +335,8 @@ milestones:
   - Remote checks verify privacy and associations beyond URL syntax.
   exit_gate:
     id: M3-B
+    result: approved
+    record: memory/decisions/0010-m3-b.yaml
     decision: "Accept local and private deliveries with plan, board and first candidate issue."
   recovery: >-
     Resume at the first missing artifact. Stop reconciliation on multiple matches and preserve

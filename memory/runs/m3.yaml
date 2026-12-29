@@ -2,13 +2,27 @@ milestone: M3
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
 base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
 entry: memory/decisions/0009-m3-a.yaml
-status: Review
-pending: M3-B
+status: Done
+gate: M3-B
+acceptance_record: memory/decisions/0010-m3-b.yaml
+reviewed_sha: d97172cdac8b097e40150429d5b6bc5df63a000c
+integrated_sha: bf2d332b61ffc3ed8194b35bd647e9960cb1b667
+tests_passed: 350
 candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
-verification: Same-session technical review. Exact PR and integration checks are tracked on issue 5.
-acceptance: pending
+verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186
+acceptance: approved
 environment: Isolated checkout and task-specific offline Conda Main clone. Storage encryption checked on the host. OS isolation is a separate capability.
-review: Same-session review against issue 5. No independent review. Owner acceptance pending.
+review: Same-session technical review and direct owner acceptance. No independent review.
+integration:
+  pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/26
+  tree: 530808e39dd4fa943ad508f56fa4595f8d83d3e9
+  comparison: The reviewed head and the dev merge have the same tree.
+  candidate_checks:
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372250842
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372219693
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372169516
+  delivery_tests: {new_files: 8, candidates: 121, cumulative: 350}
+  consistency_check: tests/test_m3_acceptance.py
 initial_suite: 229
 discovery_suite: 247
 consent_suite: 274
@@ -190,7 +204,7 @@ board_recheck:
   assessment_check: tests/test_m3_assessment.py
   checks_local: {new_files: 8, candidates: 121, cumulative: 350, yaml: 58, stages: 14}
   review_type: Same-session review of consent scope, inventory equality, failure handling and gate consistency.
-  conclusion: Seven technical criteria passed. Stop at the M3-B owner decision.
+  conclusion: All seven technical criteria passed. The owner accepted both planning deliveries at M3-B.
 private_exercise:
   consent: Direct creation decision on the scoped private pilot. Receipt held outside Git.
   observed_at: "2026-12-28T00:51:42Z"
@@ -216,5 +230,5 @@ limits:
   - The host performed live provisioning. The repository provides checks and offline fixtures. No unattended publication was assessed.
   - A populated checkout test grants no adoption authority over an actual repository.
   - No matched credit or token result is available. Measurements are inconclusive.
-  - This assessment supports the M3-B question. Owner acceptance, closure and release are separate.
-references: [workflow/m3-prompt.yaml, memory/effort/m3.yaml]
+  - The owner authorized closure and a checked release separately from planning acceptance.
+references: [workflow/m3-prompt.yaml, memory/decisions/0010-m3-b.yaml, memory/effort/m3.yaml]
