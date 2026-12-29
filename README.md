@@ -25,6 +25,14 @@ recovery tests at [a5967ca](https://github.com/Jimmy-A-Caroli/factory/commit/a59
 access and recovery after interruption. The pilot uses disposable synthetic
 records. See the [assessment](memory/runs/m2.yaml) and [operating guide](OPERATIONS.md#m2-offline-registry).
 
+**M3 accepted.** Both the offline and private GitHub pilots produced a brief,
+an architecture proposal and a backlog with two milestones and three issues.
+After an interruption, the private pilot added only the missing third issue.
+A repeat made zero writes. Each plan identifies one candidate for a separate
+development decision.
+
+[M3-B](memory/decisions/0010-m3-b.yaml) · [Verified revision](https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186) · [Planning assessment](memory/runs/m3.yaml) · [Board verification](OPERATIONS.md#recheck-a-private-planning-board)
+
 ## Planning a pilot
 
 Use the [token efficiency guide](docs/token-efficiency.md) to compare a

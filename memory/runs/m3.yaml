@@ -1,0 +1,234 @@
+milestone: M3
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/5
+base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+entry: memory/decisions/0009-m3-a.yaml
+status: Done
+gate: M3-B
+acceptance_record: memory/decisions/0010-m3-b.yaml
+reviewed_sha: d97172cdac8b097e40150429d5b6bc5df63a000c
+integrated_sha: bf2d332b61ffc3ed8194b35bd647e9960cb1b667
+tests_passed: 350
+candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186
+acceptance: approved
+environment: Isolated checkout and task-specific offline Conda Main clone. Storage encryption checked on the host. OS isolation is a separate capability.
+review: Same-session technical review and direct owner acceptance. No independent review.
+integration:
+  pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/26
+  tree: 530808e39dd4fa943ad508f56fa4595f8d83d3e9
+  comparison: The reviewed head and the dev merge have the same tree.
+  candidate_checks:
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372250842
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372219693
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372169516
+  delivery_tests: {new_files: 8, candidates: 121, cumulative: 350}
+  consistency_check: tests/test_m3_acceptance.py
+initial_suite: 229
+discovery_suite: 247
+consent_suite: 274
+gate_rehearsal:
+  targeted: {plan_contract: 3, discovery: 15, creation: 29, private_intent: 4}
+  cumulative: 280
+  command: bash scripts/task-env.sh m3 run python scripts/baseline.py BASE_SHA
+  baseline_reference: base_sha
+  owner_boundary: Creation waits for the exact target and current direct decision.
+  verified: >-
+    A fresh process read an unresolved dispatch. A second dispatch remained blocked
+    until proof of absence. Stale versions and damaged records failed closed.
+    These exercises used a private temporary SQLite ledger with an offline M2 host.
+  references: [scripts/intents.py, tests/test_m3_intent.py]
+local_exercise:
+  initial_candidate: 03c4e9516683d65fc9148f40f03c63f616cc1a2e
+  approval: Direct decision on one exact local creation proposal after M3-A. Scoped receipt held privately.
+  inputs: Synthetic only. Neither paths nor private IDs belong in this record.
+  structural_checks: [init, check, delivery]
+  negative_controls:
+    - Both validators rejected a three-item dependency cycle.
+    - The structural check accepted an incomplete design. The technical review rejected the missing tradeoff.
+  recovery: >-
+    The initial empty profile raised a missing field error. An interrupted diagnostic
+    assertion was reconciled against the completed template receipt without regeneration.
+    The trusted host compared the full approved scope with the direct decision again
+    in a new process. Factory checkout exclusions and private registry roots are separate.
+  review_binding: >-
+    Technical review passed on the exact corrected document fingerprint.
+    The private receipt also binds raw file bytes, commit history and repository identity.
+  comparison:
+    before: {files: 5, commits: 2, milestones: 2, issues: 3, remotes: 0}
+    after: {files: 5, commits: 2, milestones: 2, issues: 3, remotes: 0}
+    changed_files: 0
+    added_commits: 0
+    changed_refs: 0
+    new_publications: 0
+    candidate_count: 1
+    product_code_started: false
+    network: Denied by the OS sandbox during the fresh-process replay.
+    write_protection: Product checkout read-only during repeat, ledger compared before and after.
+    proof: Same profile, issue identities, content fingerprints, receipts and commit chain.
+  limits: >-
+    The owner authorized one fresh local pilot. No populated product was adopted.
+    The host combines M2 and offline intent checks for synthetic data. No production effectiveness claim.
+  references: [scripts/project.rb, scripts/plan_review.py, tests/test_m3_plan.py, tests/test_m3_delivery.py]
+local_suite:
+  new_plan_tests: 14
+  new_delivery_tests: 37
+  cumulative: 331
+  classification: Local observations and offline effects. See issue 5 for exact CI references.
+offline_exercise:
+  interruption: {confirmed: 2, remaining: 1, new_on_resume: 1, new_on_repeat: 0}
+  result: passed
+  limit: Fake only. No private GitHub observation or live publication.
+  privacy: A previous membership vanished during a test. Readback now checks every prior effect before dispatch.
+assessment:
+  - id: M3.1
+    base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+    candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+    pilot: both
+    command: pytest tests/test_m3_discovery.py
+    expected: Recover confirmed choices and ask only unresolved questions.
+    limitation: Synthetic intake and same-session review.
+    recovery: Reopen only the affected decision on drift.
+    result: passed
+    observed: >-
+      A synthetic household comparison identified item identity, currency and freshness
+      as independent constraints. Direct project intake proposed a profile. Quoted
+      examples produced no effects. Resume preserved prior choices within the request.
+      The two modes test equivalent requirements with separate identities.
+    evidence: [tests/test_m3_discovery.py, workflow/bootstrap.yaml, skills/factory/SKILL.md]
+  - id: M3.2
+    base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+    candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+    pilot: both
+    result: passed
+    command: pytest tests/test_m3_creation.py
+    expected: Separate current creation decisions. Deny implicit adoption and preserve existing files.
+    observed: >-
+      Two distinct approvals bound to separate identities and scopes. Verified the authenticated
+      private owner and destination. Cancellation and stale decisions had zero effects in fixtures.
+      The follow-up disposable Git test retained tracked changes, untracked bytes and ancestry.
+    limitation: The Git test inspects a synthetic fixture only. Neither pilot adopted an existing product.
+    recovery: Revalidate owner, binding, target and file inventory on resume. Stop on any drift.
+    evidence: [tests/test_m3_creation.py, scripts/bootstrap.py]
+  - id: M3.3
+    base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+    candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+    pilot: both
+    result: passed
+    command: ruby scripts/project.rb check PRODUCT_ROOT and scripts.plan_review.assess on the exact documents
+    expected: Four reviewed planning files with observable criteria, acyclic dependencies and a candidate.
+    observed: >-
+      Both structural checks passed. Technical review covered interfaces, risks, trade-offs,
+      dependencies and test strategy. It rejected a missing trade-off and a cyclic plan.
+      Both approved profiles retained common gates and the same three logical issue keys.
+    evidence: [tests/test_m3_plan.py, scripts/plan_review.py, scripts/project.rb]
+    limitation: Same-session planning review. A passing plan confers no development rights.
+    recovery: Reassess the exact changed documents before further effects.
+  - id: M3.4
+    base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+    candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+    pilot: both
+    result: passed
+    command: Fresh local process and authenticated private host restart with the original project and request.
+    expected: Resume only the missing issue, verify references and confirm scoped open-issue automation.
+    observed: >-
+      Local handoff stable. Private restart retained both confirmed nodes and created only the third.
+      Owner-confirmed auto-add scope matched policy. Two write-denied inventories matched.
+    evidence: [tests/test_m3_delivery.py, scripts/private_board.py, OPERATIONS.md]
+    limitation: Current membership was checked live. No new issue was created to test a future event.
+    recovery: Rebind scoped evidence if settings change and reconcile membership before attempting writes.
+  - id: C1
+    base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+    candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+    pilot: both
+    result: passed
+    command: Reopen the private ledger in a fresh process and compare complete inventories before and after.
+    expected: Zero additional effects, unchanged files, identities, fields and refs.
+    observed: Two identical local handoffs. Initial authenticated repeat performed 77 reads and zero writes. No duplicates.
+    evidence: [scripts/intents.py, tests/test_m3_delivery.py]
+    limitation: Equality covers the observed revision and available workflow metadata.
+    recovery: Reconcile uncertain effects by authenticated identity before retrying.
+  - id: C2
+    base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+    candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+    pilot: both
+    result: passed
+    command: Compare planning YAML with authenticated issue, dependency, milestone and Project inventories.
+    expected: One unblocked planning candidate, observable criteria and no product development.
+    observed: Three open issues, two milestones, two dependency edges and one eligible candidate in each plan.
+    evidence: [scripts/plan_review.py, tests/test_m3_plan.py]
+    limitation: Planning only. All development decisions remain separate.
+    recovery: Stop at the first changed dependency, criterion or assignment.
+  - id: C3
+    base_sha: 682327f93844df1bd63ea570c2a150d9a0d54998
+    candidate_sha: 601ec002ee5061ae98d7fe12073629ba137aec57
+    pilot: github-private
+    result: passed
+    command: Authenticated REST repository, GraphQL Project and Git readback plus owner workflow observation.
+    expected: Private ownership, correct links, Board, statuses, branch tips, open-issue automation and matching membership.
+    observed: >-
+      Owner and visibility matched. Three branch tips and the reviewed tree matched. One private
+      Board with six statuses linked each open issue exactly once. The owner confirmed the corrected
+      predicate directly. The authenticated check matched the linked repository and one enabled
+      workflow. Removing only its metadata reproduced the previous inventory fingerprint.
+    evidence: [scripts/private_board.py, tests/test_m3_private.py, workflow/github.yaml]
+    limitation: API readback verifies workflow identity and state. Source selection came from the owner view and the corrected predicate from direct chat.
+    recovery: On drift, preserve all effects and repeat the scoped owner and API checks.
+follow_up:
+  candidate_tests: 120
+  targeted_creation_and_board: 47
+  cumulative: 349
+  check: Guard rejected missing live filter evidence after verifying authenticated linkage and privacy.
+  result: The pre-change check correctly blocked. The scoped recheck passed after owner confirmation.
+board_recheck:
+  verifier_sha: c8b2f5268c94d0001b9163f1c2da274e281bee8e
+  checks:
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52369024567
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52368758158
+  source: direct_owner_statement
+  owner_filter: "is:issue is:open"
+  owner_evidence: Private source selection and enabled workflow observed in the initial owner view. The owner then confirmed the corrected predicate in chat.
+  previous_result: The earlier predicate excluded unlabeled issues. The scoped guard rejected it.
+  authenticated_workflow_matches: 1
+  enabled: true
+  only_workflow_changed: true
+  stable_inventory: true
+  authenticated_reads: 81
+  writes: 0
+  recovery: >-
+    The trusted host checked the original private receipt, exact plan, membership, tips,
+    dependencies and tree. The sole workflow change accounts for the complete difference
+    from the archived inventory. A second process compared the refreshed inventory before
+    and after reconciliation with writes denied. Both fingerprint pairs matched.
+  limitation: No filter text in API data. No probe issue or future event was generated.
+  handoff: Candidate issue only. The owner decides separately on acceptance and development.
+  assessment_check: tests/test_m3_assessment.py
+  checks_local: {new_files: 8, candidates: 121, cumulative: 350, yaml: 58, stages: 14}
+  review_type: Same-session review of consent scope, inventory equality, failure handling and gate consistency.
+  conclusion: All seven technical criteria passed. The owner accepted both planning deliveries at M3-B.
+private_exercise:
+  consent: Direct creation decision on the scoped private pilot. Receipt held outside Git.
+  observed_at: "2026-12-28T00:51:42Z"
+  time_basis: UTC timestamp of the scoped receipt
+  resources: {private_repositories: 1, private_projects: 1, milestones: 2, issues: 3, items: 3}
+  interruption: {confirmed: 2, created_after_restart: 1, new_on_repeat: 0}
+  replay: {authenticated_reads: 77, remote_writes: 0, board_writes: 0, same_inventory: true}
+  history: {commits: 2, files: 5, permanent_refs: 3, feature_branches: 0}
+  first_candidate: One open Ready issue with no dependencies. Private owner handoff only.
+  procedure: >-
+    The trusted host used a separately authorized connector and private intent log.
+    It reconciled an uncertain item acknowledgement by reading membership before resuming.
+    Verified private owner, associated repository, item status, dependencies, open and closed
+    issue inventory, planning checks, exact branch tips and published tree. The next process
+    restricted Git and API operations to reads. Private receipts and identifiers stay outside Factory.
+  candidate_checks:
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52197038202
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52197450288
+  next_read: Compare changed settings and content to the last stable inventory before any further effect.
+  product_code_started: false
+limits:
+  - Each row names the pilot planning revision. The board recheck pins the later verifier and its CI. Issue 5 tracks the current assessment revision.
+  - The host performed live provisioning. The repository provides checks and offline fixtures. No unattended publication was assessed.
+  - A populated checkout test grants no adoption authority over an actual repository.
+  - No matched credit or token result is available. Measurements are inconclusive.
+  - The owner authorized closure and a checked release separately from planning acceptance.
+references: [workflow/m3-prompt.yaml, memory/decisions/0010-m3-b.yaml, memory/effort/m3.yaml]

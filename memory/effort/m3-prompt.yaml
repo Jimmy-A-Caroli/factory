@@ -1,0 +1,17 @@
+task_id: m3-prompt
+stage: design
+estimated_minutes: 15
+actual_minutes: 6
+scope: Issue 5 analysis, execution contract and local prompt checks only.
+cause: >-
+  The existing offline registry and URL checks leave live privacy and replay
+  unverified. Prompt checks first failed on the missing plan, then on template order.
+outcome: >-
+  Plan two authorized pilots, scoped creation decisions, restart after two issues
+  and a separate M3-B review. Reuse scoped evidence. No matched usage pilot yet.
+references:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/5
+  - workflow/m3-prompt.yaml
+  - tests/test_m3_prompt.py
+  - workflow/usage.yaml
+  - memory/decisions/0008-m2-b.yaml

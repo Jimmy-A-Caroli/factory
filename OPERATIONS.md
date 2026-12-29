@@ -233,3 +233,118 @@ any retry. Stop on unknown outcomes. The simulator performs no external writes.
   scoped readers verify both positive and negative lookups before resuming work.
   Record durations, counts and fixed outcomes only. Keep the private diagnostic
   record separate from the public assessment.
+
+## M3 intake and creation review
+
+[M3-B](memory/decisions/0010-m3-b.yaml) accepts the two planning handoffs on
+[verified dev](https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186).
+See the [seven criteria](memory/runs/m3.yaml) for delivery, recovery and
+the distinction between owner-supplied settings and live readback. A first
+eligible issue requires its own development decision. Keep private records
+in owner storage and review archiving within 30 days of acceptance.
+
+Follow [the contract](workflow/m3-prompt.yaml) in order. The Foreman supplies trusted
+origin and intent and calls `discover` in [bootstrap.py](scripts/bootstrap.py) for
+synthetic price matching. Pass private answers from the same project and request.
+Group missing fields. A completed brief is a proposal. A change to the objective
+or destination invalidates earlier consent.
+
+Build one immutable Proposal per target with the authenticated actor, project and
+request, objective, verified revision, mode, owner, canonical path, create or adopt
+operation, exact permissions and plan digest. For adoption also bind the file
+inventory and immutable remote ID if present. Present the proposed scope privately.
+The owner can approve, revise or cancel each proposal separately. Wait before
+directory creation, cloning, product writes or record enrollment.
+
+The trusted host provides a current direct decision through the receipt callback,
+independent of issue content. Match approval against the digest and verify the
+current revision. The host checks evidence, identity and revocation privately.
+Use the private M2 capability map and scoped read transaction. Require owner-only,
+non-overlapping canonical storage outside checkouts. Local review makes no remote
+calls. For GitHub pass a complete authorized inventory with verified facts.
+Unknown inventory, inconsistent identities and duplicate matches block work.
+
+The precheck is read-only. Recheck before each effect under exclusive control.
+Save intent and read back effects in the private store before proceeding.
+Inspection of an existing checkout grants no edit rights. Stop for a new decision
+on unexpected files or changed rules. No live pilot has been certified at this stage.
+
+### Pending operations
+
+The [intent log](scripts/intents.py) exercises pre-enrollment failures with a
+trusted offline owner. Keep its directory separate from the M2 roots and
+repositories. Pass opaque project, request, run and operation keys, the proposal
+digest and an expected version. Generate references and any credentials outside
+the model. Reopen using the original root. A missing log blocks resumption.
+
+Write intent, claim the dispatch and commit before sending an effect. On restart
+use the same action key across run IDs. A dispatched action requires an authorized
+read. Confirm a unique match or record authoritative absence with an opaque proof
+before retrying. Ambiguous results stay pending. A confirmed effect is terminal.
+Recheck owner consent, current target and revision for each attempt. The checksum
+detects accidental edits. Same-user processes share authority. Restoring an older
+copy requires manual reconciliation against the live inventory before writes.
+
+### Review a local planning handoff
+
+1. Recheck the approved revision, canonical path and exact action scope against
+   the trusted private receipt. Verify owner permissions, encrypted storage,
+   checkpoint access and repository identity before effects. Refuse adoption on
+   any conflict. Compare existing files, including untracked content, before writing.
+2. Run the existing Ruby check, then use [plan review](scripts/plan_review.py) on
+   the four files returned by load_plan. Keep references private. Identify missing
+   choices by field. A duplicate key, symlink, attempted gate replacement,
+   unverifiable acceptance statement or unresolved dependency blocks delivery.
+   Review the technical reasoning against the concrete scenario separately.
+3. Save the exact approved plan fingerprint and evidence privately. Verify the
+   selected issue has an eligible status and all predecessors are Done. Run Ruby
+   delivery and verify_local with the saved fingerprint. Keep development approval
+   separate even for the first unblocked issue.
+4. Reopen in a fresh process with network access disabled. Compare tracked and
+   untracked bytes, history, transaction receipts and IDs before and after. On
+   mismatch preserve the work and stop. Return the README, plan, first candidate
+   and remaining decisions privately. Publish counts only.
+
+The [offline rehearsal](scripts/delivery.py) uses a paginated synthetic adapter.
+Check every previously observed effect again before dispatch. Retry only after
+authoritative absence. Unknown identity or unverifiable workflow filters must
+block live acceptance. Keep the fixture out of the live publishing path.
+
+## Recheck a private planning board
+
+Start in the trusted host with the current scoped decision and private log.
+Verify actor, plan revision, repository and Project node identities. Stop on
+revocation, drift or incomplete pages. Filter API output in the host. Never copy
+the private inventory, links or settings captures to Factory, CI or PRs.
+
+1. Reopen confirmed intents under the original project and request. Compare all
+   open and closed issues, including the last page. Exclude pull requests.
+   Match the scoped marker with the issue node, milestone, title and criteria.
+   On an ambiguous response, read the effect before considering another write.
+2. Check private repository and Project ownership, the reciprocal link, Board
+   layout and status options. Join issue nodes to active items, dependencies
+   and planned statuses. Check origin, default branch, every permanent ref
+   and the commit tree against the reviewed delivery. Preserve closed history.
+3. For the pilot, open the private Project's Workflows menu. Select Auto-add to
+   project, edit the source repository and apply the exact open-issue filter in
+   [the project policy](workflow/github.yaml). Save and turn on the workflow.
+   Existing membership alone cannot verify future enrollment.
+   [GitHub configuration guide](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically)
+4. Obtain an owner observation of the selected source, filter and enabled
+   workflow in the private channel. A direct owner statement can update the
+   filter for a previously observed source. Record its provenance separately
+   from the authenticated enabled state. Bind the observation to the observed
+   Project, repository and workflow node IDs. Read the enabled state again. The host passes the
+   pinned scope, REST repository, GraphQL Project and observation to
+   [verify_board](scripts/private_board.py). The observation uses project,
+   repository, workflow and filter keys. Missing evidence blocks acceptance.
+   Keep the private observation outside product and Factory files.
+5. On an authorized settings change, compare the new inventory to the prior
+   checkpoint and allow only the confirmed workflow delta. Repeat with API
+   writes denied in a new process. Compare complete inventories again. A new
+   issue, permission change, changed tip or ambiguous match requires review.
+   Give the owner the first eligible issue and remaining gates privately.
+
+The authenticated pilot host runs separately under scoped creation authority.
+The repository checks readback and rehearses recovery offline. The checks
+grant no permission to create resources or start development.
