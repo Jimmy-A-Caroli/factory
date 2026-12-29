@@ -236,6 +236,13 @@ any retry. Stop on unknown outcomes. The simulator performs no external writes.
 
 ## M3 intake and creation review
 
+[M3-B](memory/decisions/0010-m3-b.yaml) accepts the two planning handoffs on
+[verified dev](https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186).
+See the [seven criteria](memory/runs/m3.yaml) for delivery, recovery and
+the distinction between owner-supplied settings and live readback. A first
+eligible issue requires its own development decision. Keep private records
+in owner storage and review archiving within 30 days of acceptance.
+
 Follow [the contract](workflow/m3-prompt.yaml) in order. The Foreman supplies trusted
 origin and intent and calls `discover` in [bootstrap.py](scripts/bootstrap.py) for
 synthetic price matching. Pass private answers from the same project and request.

@@ -1,7 +1,7 @@
 task_id: m3
-stage: verify
+stage: handoff
 estimated_minutes: 2400
-actual_minutes: 70
+actual_minutes: 75
 scope: Planning adapter and two authorized synthetic pilots through owner review.
 cause: M1 uses simulated effects. M2 approved offline fixtures. Delivery now requires live evidence.
 outcome: >-
@@ -17,5 +17,7 @@ outcome: >-
   About eight additional active minutes for owner evidence binding, read-only comparisons
   and review. The board follow-up used 81 authenticated reads with writes denied.
   Reused prior choices and filtered diagnostics. Offline evidence remains distinct from pilot results.
+  Estimate five additional active minutes for acceptance reconciliation and review.
+  Exclude CI waits. Track the release head and subsequent checks on issue 5.
 measurement: {matched_pairs: 0, credits_per_delivery: null, savings_percent: null, result: inconclusive}
-references: [memory/decisions/0009-m3-a.yaml, workflow/m3-prompt.yaml, workflow/usage.yaml]
+references: [memory/decisions/0009-m3-a.yaml, memory/decisions/0010-m3-b.yaml, workflow/m3-prompt.yaml, workflow/usage.yaml]
