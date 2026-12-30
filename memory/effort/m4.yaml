@@ -1,0 +1,19 @@
+task_id: m4
+stage: implement
+estimated_minutes: 1920
+actual_minutes: 28
+scope: Factory triage collection, deduplication, scoped consent and reconciliation through technical review.
+cause: M3 verified planning. Monitoring, owner proof and Mac recovery require a separate scoped adapter.
+outcome: >-
+  Offline steps reached the private host readiness check. Account, destination, effect and Mac
+  limits stay independent. Exclude hosted CI and owner waits from active minutes.
+time_basis: Rounded active wall minutes at the host checkpoint. Exclude owner waits and hosted CI.
+usage:
+  four_stage_baselines: [372, 392, 426, 446]
+  accepted_comparison_pairs: 0
+  fresh_input: null
+  cached_input: null
+  output: null
+  savings: inconclusive
+measurement: {accepted_cases: null, baseline_credits: null, optimized_credits: null, observed_saving_percent: null}
+references: [memory/decisions/0011-m4-a.yaml, workflow/m4-prompt.yaml, workflow/usage.yaml]

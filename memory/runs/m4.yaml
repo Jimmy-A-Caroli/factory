@@ -1,0 +1,41 @@
+milestone: M4
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
+base_sha: 4019907e8a6ab54f165242a588f24a2d358b2b8d
+entry: memory/decisions/0011-m4-a.yaml
+status: In Progress
+checkpoint: M4.4
+gate: M4-B
+acceptance: pending
+environment: Separate checkout with dedicated offline Conda Main clone on macOS arm64.
+preflight:
+  start_total: 351
+  verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/52489226508
+  owner_receipt: Direct scoped owner confirmation in Codex. Private bindings are external.
+  schedule: Disabled until owner starts a bounded run.
+  branch: github-triage-6
+  starting_point: The Factory tracked issue 6 in Backlog with zero comments and no development label events. No open PRs.
+references: [workflow/m4-prompt.yaml, workflow/triage.yaml, memory/effort/m4.yaml]
+offline:
+  review: Sequential implementation and technical review in one session. Independent human review is pending.
+  base_accepted: 351
+  steps:
+    - {id: M4.1, initial_failure: missing_collector, targeted: 16, cumulative: 372, correction: Separate advisory lock and SQLite handles.}
+    - {id: M4.2, initial_failure: missing_classifier, targeted: 20, cumulative: 392, negative: Reject forged plan provenance.}
+    - {id: M4.3, initial_failure: missing_authority, targeted: 34, cumulative: 426, negative: Reject untrusted actor history.}
+    - {id: M4.4, initial_failure: missing_projection, targeted: 33, negative: Preserve conflicting operator changes.}
+  review_findings:
+    - A GraphQL union returned empty objects for unrelated field kinds. Select a discriminator and require complete field lists.
+    - The first item mutation returned an uncertain acknowledgement. Independent scoped inventory found one matching member. No retry.
+    - The private capability host is outside Git. CI covers the injected engine and synthetic adapter responses.
+  oracle: {events: 8, tasks: 2, ready_by_prefix: [0, 0, 0, 0, 1, 1, 1, 0], ready_transitions: 1, product_executions: 0}
+  limits: The eight-event tape measures retained synthetic source history. The provider can coalesce edits between reads.
+live:
+  enrollment: Confirmed private scope, one linked member, two synthetic issues, two field receipts and development label identity.
+  start: pending_owner
+  owner_application: pending
+  owner_removal: pending
+  recovery: pending
+  stop_verification: pending
+  schedule: Disabled. Require a separate direct start within the existing receipt.
+  review: Keep all seven final results pending until revision-matched evidence is available.
+resume: Owner starts the local rehearsal. Verify the initial readback before requesting any label action.

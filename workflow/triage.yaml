@@ -1,0 +1,44 @@
+version: 1
+milestone: M4
+contract: workflow/m4-prompt.yaml
+binding: memory/decisions/0011-m4-a.yaml
+enabled: false
+repositories: []
+writes: false
+timer: {enabled: false, per_user: true, interval_seconds: 300, max_seconds: 3600, startup: explicit}
+scan:
+  overlap_seconds: 120
+  audit_seconds: 86400
+  states: [open, closed]
+  max_pages: 1000
+  host_fixture_limits: {issues: 2, items: 1, events_per_issue: 100, fields: 100, item_values: 50}
+  incomplete: freeze
+  model_calls: 0
+authority:
+  gate: development
+  label: null
+  owner: null
+  proof: [owner_chat, owner_label_event]
+  fallback: blocked
+  execute: false
+  isolation: M5-B
+projection:
+  membership: prelinked
+  create_issues: false
+  create_items: false
+  permitted_fields: [Status, Stage]
+  statuses: {backlog: Backlog, ready: Ready, in_progress: In Progress, review: Review, done: Done, blocked: Blocked}
+  writable_states: [backlog, ready, blocked]
+  stage: Triage
+  routes:
+    bug: {type: Bug, priority: normal}
+    feature: {type: Feature, priority: normal}
+    hotfix: {type: Hotfix, priority: urgent}
+    context: {type: Context, priority: normal}
+  ambiguous_result: read_back_or_freeze
+recovery:
+  owner: foreman
+  commands: [status, once, dry-run, replay, pause, resume, stop]
+  rollback: stop
+  preserve: [inventory, inbox, cursor, permissions, effects]
+  resume: Check original scope and deadline, reconcile unresolved effects and replay without writes.

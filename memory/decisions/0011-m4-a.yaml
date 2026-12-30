@@ -1,0 +1,26 @@
+id: M4-A
+actor: Jimmy-A-Caroli
+timestamp: "2026-12-30T22:52:42Z"
+time_basis: First recorded UTC observation of the direct owner decision in this Codex session
+revision: 4019907e8a6ab54f165242a588f24a2d358b2b8d
+decision: approved
+reason: The owner confirmed all seven proposals on verified dev for issue 6 and the live private synthetic rehearsal.
+scope:
+  - Factory implementation and offline proof in an isolated checkout with a dedicated Conda Main clone.
+  - One synthetic owner-only private repository and one private linked Project, separately pinned in private storage.
+  - A dedicated development label, two synthetic issues, scope edits, closure, reopening, one linked item and scoped Status and Stage updates.
+  - Direct host-authenticated owner chat or verified personal labeling by the immutable owner on an exact issue scope.
+  - Bounded user-started Mac rehearsal with manual owner labeling and removal. The owner can stop it immediately.
+  - Private encrypted owner-only registry, queue and evidence outside checkouts with M2 retention.
+  - Authorized issue 6 and board updates, feature push, PR and checked integration into dev.
+polling: {interval_seconds: 300, duration_minutes: 60, enabled_on_approval: false, persistent: false}
+limits:
+  - Stop before owner acceptance at M4-B. No issue closure, main release, product execution, M5 work or recurring schedule.
+  - No credential expansion, payment, resource deletion, cross-project enrollment or production inputs.
+  - No development grant on a milestone decision. Label and scheduler activation require separate live owner actions.
+  - Keep all private coordinates, live actor IDs and receipts outside Factory.
+evidence:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/6
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/52489226508
+  - workflow/m4-prompt.yaml
+  - memory/decisions/0010-m3-b.yaml
