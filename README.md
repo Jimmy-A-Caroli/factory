@@ -33,6 +33,10 @@ development decision.
 
 [M3-B](memory/decisions/0010-m3-b.yaml) · [Verified revision](https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186) · [Planning assessment](memory/runs/m3.yaml) · [Board verification](OPERATIONS.md#recheck-a-private-planning-board)
 
+**M4 in progress.** The offline triage pilot recovers interrupted scans and
+tracks issue-level consent. The [Mac rehearsal](OPERATIONS.md#rehearse-on-an-enrolled-mac)
+requires an explicit start. [Evidence and remaining checks](memory/runs/m4.yaml)
+
 ## Planning a pilot
 
 Use the [token efficiency guide](docs/token-efficiency.md) to compare a
