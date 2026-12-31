@@ -342,7 +342,7 @@ milestones:
     Resume at the first missing artifact. Stop reconciliation on multiple matches and preserve
     resources.
 - id: M4
-  status: In Progress
+  status: Review
   assessment: memory/runs/m4.yaml
   design: workflow/m4-prompt.yaml
   next_gate: M4-B
@@ -355,7 +355,8 @@ milestones:
   - 3
   - 5
   baseline: >-
-    The board adds open issues. Mac monitoring and restart catch-up remain pending.
+    Recovery, consent withdrawal and scoped field readback passed the bounded rehearsal.
+    Scheduling is stopped. M4-B remains subject to owner acceptance.
   goal: >-
     Collect every linked product issue, reuse plan criteria and require verifiable approval before
     development.

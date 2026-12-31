@@ -389,7 +389,13 @@ Use chat while stopped. Reconcile by immutable identity before resuming.
 Never resend an uncertain mutation on the basis of an empty response.
 
 The pilot scans both complete synthetic timelines, including closed issues.
-A partial page blocks the scan. Count only retained history, including the latest
+A partial page blocks the scan. The collector compares previously retained
+provider event IDs with the current history. If an event disappears, it freezes
+the queue before promoting the cursor. A later edit can supersede an edit timestamp
+derived from the issue snapshot. The owner must resolve a missing timeline event.
+Queue reads and board decisions expire one poll after the last verified observation.
+
+Count only retained history, including the latest
 observed edit stamp. GitHub may collapse earlier edits between scans.
 A material change invalidates scope even if the gate is still present.
 The owner personally adds the agreed label after the pending scope is shown,
