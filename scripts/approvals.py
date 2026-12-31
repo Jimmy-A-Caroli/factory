@@ -7,6 +7,8 @@ import json
 from scripts.registry import digest, encode, require, token
 from scripts.triage import reconcile_tasks
 
+POLL_SECONDS = 300
+
 
 @dataclass(frozen=True)
 class Authority:
@@ -199,7 +201,8 @@ def read_queue(journal, context, *, now):
     if not current(journal, context, now):
         return []
     with journal.transaction() as db:
-        if journal.get(db, "frozen", True) or journal.get(db, "through", 0) > now:
+        age = now - journal.get(db, "through", 0)
+        if journal.get(db, "frozen", True) or not 0 <= age < POLL_SECONDS:
             return []
         rows = db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='decisions'").fetchone()
         if not rows:

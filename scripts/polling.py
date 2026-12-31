@@ -194,6 +194,15 @@ def observe(link, source, start, previous, prior, full):
     yield found, facts
 
 
+def check_history(db, facts):
+    """The source must return the complete retained timeline on every scan."""
+    # The host also derives edit observations from the latest edit timestamp.
+    # Those snapshots can be superseded, unlike immutable provider events.
+    for eid, record in db.execute("SELECT eid,record FROM inbox"):
+        if eid not in facts:
+            require(json.loads(record).get("kind") in (None, "edited"), "history_gap")
+
+
 def collect(journal, source, now, *, overlap=120, interrupt=None, dry_run=False, full=False):
     """One complete interval, including closed issues and timeline observations."""
     through = second(now)
@@ -217,6 +226,7 @@ def collect(journal, source, now, *, overlap=120, interrupt=None, dry_run=False,
         with journal.transaction(write=not dry_run) as db:
             require(journal.get(db, "through", 0) == stats["through"], "race")
             added = 0
+            check_history(db, facts)
             for key, (node, stamp, raw) in sorted(facts.items(), key=lambda pair: pair[1][1]):
                 prior = db.execute("SELECT record FROM inbox WHERE eid=?", (key,)).fetchone()
                 require(prior is None or prior[0] == raw, "effect")

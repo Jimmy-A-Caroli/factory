@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import json
 
-from scripts.approvals import current, publishable
+from scripts.approvals import POLL_SECONDS, current, publishable
 from scripts.polling import SourceFailure, collect, run_once
 from scripts.registry import Blocked, digest, require
 
@@ -42,7 +42,7 @@ def verify(journal, task, host, facts, now):
             and host.owner == facts["owner"] and host.label == facts["label"]
             and task["authority"] == digest(facts) and task["execute"] is False
             and task["state"] in STATUS and task["stage"] == "triage"
-            and 0 <= now - task["observed"] < 300, "stale")
+            and 0 <= now - task["observed"] < POLL_SECONDS, "stale")
     with journal.transaction() as db:
         require(not journal.get(db, "frozen") and not journal.get(db, "paused"), "paused")
         row = db.execute("SELECT payload FROM decisions WHERE issue=? AND verified=?",
