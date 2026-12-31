@@ -348,3 +348,76 @@ the private inventory, links or settings captures to Factory, CI or PRs.
 The authenticated pilot host runs separately under scoped creation authority.
 The repository checks readback and rehearses recovery offline. The checks
 grant no permission to create resources or start development.
+
+## M4 local GitHub triage
+
+[Policy](workflow/triage.yaml) starts disabled. A private host injects the authenticated
+reader and a separate two-field writer. The offline role in workflow/execution.yaml
+retains read access only. Ordinary checkouts, CI and product repositories have no enrollment.
+The private host owns credentials, FileVault verification, the scoped M2 binding,
+its key, the process lock and the short-lived Mac authorization. It lives outside Git.
+The GitHub connector cannot attest the full item schema and actor timeline in one
+scoped read. The enrolled host uses authenticated GraphQL with private keychain access.
+
+### Rehearse on an enrolled Mac
+
+Use the absolute path supplied in the private owner channel as `$HOST`. Run the pinned
+Conda interpreter from the dedicated task environment. A checkout alone cannot enable
+the pilot. Verify host permissions, receipt expiry, private repository and private
+Project membership, identity, exact label and field IDs with `"$HOST" check`. Only the
+owner starts the window. `scripts.triage_host.rehearsal_plist` constructs a user agent
+with immediate first run, 300-second interval and no keep-alive. The private control
+directory holds the plist. Bootstrap it in the current GUI domain only. Keep it
+outside login startup folders. Reject repeat starts, overlapping polls and clock drift.
+
+| Host operation | Effect |
+| --- | --- |
+| `start` | Spend a single owner start receipt for up to 60 minutes. |
+| `status` | Check timer, window and last aggregate observation without polling. |
+| `once` | Recheck the same scope during the window in a fresh process. |
+| `dry-run` / `replay` | Compare an overlapping interval or full inventory without advancing the cursor or writing to GitHub. |
+| `pause` | Fence writes, freeze grants and retain pending changes for the offline drill. |
+| `resume` | Within the original window, recheck authority and catch up from disk. |
+| `stop` | Fence access immediately, unload the user agent and retain evidence. Check status again. |
+
+After expiry, reject all polling and effects. Verify unload with status and stop
+locally if the Mac went to sleep. A new enrollment requires separate consent.
+Keep the private ledger for the approved M2 retention period. On access loss,
+partial history, unexpected issue, schema drift, unresolved intent or human edit,
+freeze the queue. The Foreman records the blocker, deadline and next safe read.
+Use chat while stopped. Reconcile by immutable identity before resuming.
+Never resend an uncertain mutation on the basis of an empty response.
+
+The pilot scans both complete synthetic timelines, including closed issues.
+A partial page blocks the scan. The collector compares previously retained
+provider event IDs with the current history. If an event disappears, it freezes
+the queue before promoting the cursor. A later edit can supersede an edit timestamp
+derived from the issue snapshot. The owner must resolve a missing timeline event.
+Queue reads and board decisions expire one poll after the last verified observation.
+
+Count only retained history, including the latest
+observed edit stamp. GitHub may collapse earlier edits between scans.
+A material change invalidates scope even if the gate is still present.
+The owner personally adds the agreed label after the pending scope is shown,
+then removes it after authenticated Ready readback. Only a new event from the
+pinned owner on that unchanged scope can grant label consent. A trusted direct chat
+receipt is a separate host input. The rehearsal uses the label path. A context
+issue is informational and a hotfix changes priority only.
+
+The host projects only the first prelinked member. The marker on a plan issue
+requires a trusted M3 receipt. The two synthetic classifications come from enrollment.
+Type stays in private task state. Only Status and Stage may change. Stage remains
+Triage. Ready is inert. Closed items become Blocked and reopening requires fresh
+triage. Preserve other fields. Verify one member and read back every effect.
+M5-B and separate product authorization are required before execution.
+
+### Verify offline
+
+Use the dedicated task environment and the immutable approved dev base.
+Run each M4 pytest file listed by [the contract](workflow/m4-prompt.yaml),
+then run `bash scripts/task-env.sh m4 run python scripts/baseline.py "$BASE_SHA"`.
+The two-issue replay interrupts a process on a tied page, reopens the ledger,
+checks eight prefixes, repeats the window and separately observes coalesced history.
+CI uses synthetic responses only. Keep actor identifiers, timestamps, receipts,
+raw payloads, logs and coordinates in owner-only storage. Record aggregate evidence
+in [the run](memory/runs/m4.yaml).

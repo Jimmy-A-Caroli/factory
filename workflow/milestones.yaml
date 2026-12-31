@@ -342,6 +342,10 @@ milestones:
     Resume at the first missing artifact. Stop reconciliation on multiple matches and preserve
     resources.
 - id: M4
+  status: Review
+  assessment: memory/runs/m4.yaml
+  design: workflow/m4-prompt.yaml
+  next_gate: M4-B
   title: Automate GitHub triage and development approvals
   issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
   priority: P1
@@ -351,12 +355,15 @@ milestones:
   - 3
   - 5
   baseline: >-
-    The board adds open issues. Mac monitoring and restart catch-up remain pending.
+    Recovery, consent withdrawal and scoped field readback passed the bounded rehearsal.
+    Scheduling is stopped. M4-B remains subject to owner acceptance.
   goal: >-
     Collect every linked product issue, reuse plan criteria and require verifiable approval before
     development.
   entry_gate:
     id: M4-A
+    result: approved
+    record: memory/decisions/0011-m4-a.yaml
     decision: "Agree on polling interval, enabled repositories, development label and authorized identity."
   submilestones:
   - id: M4.1

@@ -1,0 +1,28 @@
+task_id: m4
+stage: verify
+estimated_minutes: 1920
+actual_minutes: 46
+scope: Factory triage collection, deduplication, scoped consent and reconciliation through technical review.
+cause: M3 verified planning. Monitoring, owner proof and Mac recovery require a separate scoped adapter.
+outcome: >-
+  The Mac caught up from a retained cursor. The owner applied and removed the scoped
+  label. The two review regressions now block stale or incomplete authority. Pilot stopped.
+time_basis: Rounded active minutes through the review checkpoint. Exclude hosted CI and owner waits.
+usage:
+  observed_tool_runs: null
+  technical_review_minutes: null
+  corrective_findings: 2
+  stage_and_review_totals: [372, 392, 426, 446, 459, 463, 464]
+  zero_call_paths: {empty_poll: 0, duplicate: 0, known_plan: 0, ci_wait: 0}
+  proof: Deterministic fixtures with model import and external-effect sentinels. Hosted CI wait uses a shell watcher.
+  live_work: {bounded_sessions: 2, completed_scans: 9, active_scan_seconds: 51, product_runs: 0}
+  local_replay: {cycles: 9, source_page_reads: 36, remote_requests: 0, effect_differences: 0}
+  cost_basis: No paired usage samples or attributed bill. Leave tokens, percentiles and credits unset.
+  four_stage_baselines: [372, 392, 426, 446]
+  accepted_comparison_pairs: 0
+  fresh_input: null
+  cached_input: null
+  output: null
+  savings: inconclusive
+measurement: {accepted_cases: null, baseline_credits: null, optimized_credits: null, observed_saving_percent: null}
+references: [memory/decisions/0011-m4-a.yaml, workflow/m4-prompt.yaml, workflow/usage.yaml]
