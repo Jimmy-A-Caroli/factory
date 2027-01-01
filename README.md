@@ -33,6 +33,13 @@ development decision.
 
 [M3-B](memory/decisions/0010-m3-b.yaml) · [Verified revision](https://github.com/Jimmy-A-Caroli/factory/actions/runs/52372810186) · [Planning assessment](memory/runs/m3.yaml) · [Board verification](OPERATIONS.md#recheck-a-private-planning-board)
 
+**M4 accepted.** All seven triage checks passed. In the private Mac pilot,
+the owner’s approval moved one issue to Ready. Removing it returned the same
+issue to Backlog and cleared the queue. Polling is off by default. Product
+execution still requires M5-B and separate approval.
+
+[M4-B](memory/decisions/0012-m4-b.yaml) · [Verified revision](https://github.com/Jimmy-A-Caroli/factory/actions/runs/53036339385) · [Seven checks](memory/runs/m4.yaml) · [Mac recovery](OPERATIONS.md#rehearse-on-an-enrolled-mac)
+
 ## Planning a pilot
 
 Use the [token efficiency guide](docs/token-efficiency.md) to compare a

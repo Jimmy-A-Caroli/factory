@@ -1,0 +1,235 @@
+milestone: M4
+issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
+base_sha: 4019907e8a6ab54f165242a588f24a2d358b2b8d
+entry: memory/decisions/0011-m4-a.yaml
+status: Done
+gate: M4-B
+acceptance_record: memory/decisions/0012-m4-b.yaml
+reviewed_sha: 884de21e3b28c70e6ddeb3d01e76884ed8c5c455
+integrated_sha: a1992ec5a2f0ab9cbb27b9446948ab8dd22b73ac
+candidate_sha: cdfe1252c9866ebedd2e6d6065f81b6493df2f5e
+tests_passed: 464
+verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/53036339385
+acceptance: approved
+review: Sequential technical review in one session and direct owner acceptance on verified dev. No independent review.
+integration:
+  pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/29
+  tree: 65287c4d1aa927a280392e317b96fecdea051983
+  comparison: The reviewed PR head and the dev merge have identical trees.
+  candidate_checks:
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/53035892804/job/164223324703
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/53035871687/job/164223254124
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/53035767670/job/164222901711
+  consistency_check: tests/test_m4_acceptance.py
+  owner_evidence: https://github.com/Jimmy-A-Caroli/factory/issues/6#issuecomment-8289051650
+  release_evidence: Track the acceptance PR and subsequent dev, release and main checks on issue 6.
+environment: Separate checkout with dedicated offline Conda Main clone on macOS arm64.
+preflight:
+  start_total: 351
+  verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/52489226508
+  owner_receipt: Direct scoped owner confirmation in Codex. Private bindings are external.
+  schedule: Explicit start only. Two bounded sessions ended. Enrollment defaults to disabled.
+  branch: github-triage-6
+  starting_point: The Factory tracked issue 6 in Backlog with zero comments and no development label events. No open PRs.
+references: [workflow/m4-prompt.yaml, workflow/triage.yaml, memory/effort/m4.yaml]
+offline:
+  review: Sequential implementation, fault diagnosis and technical review in one session. No independent review.
+  base_accepted: 351
+  steps:
+    - {id: M4.1, initial_failure: missing_collector, targeted: 16, cumulative: 372, correction: Separate advisory lock and SQLite handles.}
+    - {id: M4.2, initial_failure: missing_classifier, targeted: 20, cumulative: 392, negative: Reject forged plan provenance.}
+    - {id: M4.3, initial_failure: missing_authority, targeted: 34, cumulative: 426, negative: Reject untrusted actor history.}
+    - {id: M4.4, initial_failure: missing_projection, targeted: 33, cumulative: 446, expanded: 459, negative: Preserve conflicting operator changes.}
+  review_findings:
+    - A GraphQL union returned empty objects for unrelated field kinds. Select a discriminator and require complete field lists.
+    - The first item mutation returned an uncertain acknowledgement. Scoped inventory found one matching member. No retry.
+    - The private capability host is outside Git. CI covers the injected engine and synthetic adapter responses.
+  oracle: {events: 8, tasks: 2, ready_by_prefix: [0, 0, 0, 0, 1, 1, 1, 0], ready_transitions: 1, product_executions: 0}
+  limits: The eight-event tape measures retained synthetic source history. The provider can coalesce edits between reads.
+  corrections:
+    - {case: Missing prior label event, red: Unverified approval retained, green: history_gap, negative: Freeze before cursor promotion.}
+    - {case: Quiet scan, red: Eligibility outlived one poll, green: Expire after 300 seconds, negative: Reject stale handoff.}
+    - {case: Recovery fixture, red: Duplicate state keyword, green: Pass the closed state as an override.}
+  verification:
+    review_failures_reproduced: 2
+    new_test_files: 6
+    reviewer_findings: [missing_owner_history, stale_local_grant]
+    first_review: {targeted_failures: 2, targeted_passes: 2}
+    recovery_control: {attempts: 2, initial_error: Duplicate state value in the sleep test, correction: Override the source state once.}
+    review_cases: 5
+    totals: [459, 463, 464]
+    original_cases: 351
+    new_cases: 113
+    validation: 65 YAML contracts and references
+    accepted_branch: dev
+    test_entry: Dedicated M4 Conda clone with pytest. Each command below runs inside that environment.
+    full_command: python scripts/baseline.py 4019907e8a6ab54f165242a588f24a2d358b2b8d
+    validation_command: ruby scripts/validate.rb
+live:
+  enrollment: Owner-only synthetic repository and linked private Project. Two pinned issues and one existing member.
+  status: stopped
+  owner_starts: 2
+  interval_seconds: 300
+  overlap_seconds: 120
+  maximum_seconds_per_start: 3600
+  automatic_renewals: 0
+  idle_agent_loaded: false
+  paused: true
+  private_checkpoint: healthy
+  start_guard: Second launch refused during the first window. A separate direct one-use recovery start preserved the first checkpoint.
+  receipt: Direct owner starts and owner-reported label changes in Codex. The host checked the immutable actor and label for both events.
+  effect_limit: Only the linked member received Status and Stage changes. Type remained local.
+  authenticated_status_order: [Backlog, Blocked, Backlog, Ready, Backlog]
+  stage: Triage
+  pilot_reads:
+    committed_scans: 9
+    timer_ticks: 2
+    process_restarts_after_pause: 1
+    unchanged_commits: 4
+    verified_records: 14
+    timeline_events: 7
+    snapshot_versions: 7
+    retained_source_gaps: 0
+    outstanding_changes: 0
+    oldest_pending_seconds: null
+    oldest_offline_change_at_readback_seconds: 25
+    catch_up_seconds: [25, 22]
+    personal_application_seconds: 43
+    personal_removal_seconds: 45
+    elapsed_scan_seconds: 51
+    field_writes: 6
+    ready_transitions: 1
+    ready_after_removal: 0
+    unauthorized_actions: 0
+    product_executions: 0
+    live_write_replays: 0
+    remote_request_total: null
+  timing: >-
+    Catch-up uses source timestamps to the first successful private readback.
+    Owner checkpoints used explicit single scans within the same window. These
+    durations measure this exercise rather than a five-minute service guarantee.
+  rollback:
+    sequence: [pause, replay, resume, replay, pause, stop, status, ledger_integrity_check]
+    stop_command: '"$CONTROL/run" stop'
+    health_command: '"$CONTROL/run" status'
+    control: Use the enrolled owner-only directory provided privately through the host.
+    result: >-
+      The first window expired before the owner label test. The next explicit
+      window recovered the same ledger. Final status showed the agent unloaded,
+      scope paused and the window inactive. The private queue and cursor survived.
+    follow_up: Require new authority and a fresh host pin on code drift. Reconcile read-only first.
+evidence_binding:
+  live_sha: 33ec2d06363dd153151c83c9c4a62f9db4741b94
+  rehearsal_ci: https://github.com/Jimmy-A-Caroli/factory/actions/runs/52861405918/job/163643587987
+  candidate_sha: cdfe1252c9866ebedd2e6d6065f81b6493df2f5e
+  pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/29
+  issue_record: https://github.com/Jimmy-A-Caroli/factory/issues/6
+  binding: >-
+    The seven cases bind the implementation and regression tests to the recorded
+    candidate. The next two commits changed documentation and evidence only.
+    The technical review, push check and tree comparison bind the owner decision
+    to the exact integrated dev revision. The private Mac replay uses retained input.
+  replay: >-
+    The live run used the earlier pinned host. On the corrected engine a separate
+    private ledger replayed all nine retained scans through an in-memory board.
+    All counts, states and effects matched. Dropping the owner withdrawal froze
+    grants. The replay made 36 local page reads and zero remote requests.
+    The host remained stopped. No live write was repeated.
+  risks:
+    - Only the explicitly enrolled synthetic scope has live evidence. Polling remains disabled by default.
+    - Provider history may lose intermediate edits. Missing immutable events block promotion of the cursor.
+    - Signed chat inputs require the trusted host. The owner exercised the label channel on GitHub.
+    - Verification and review were performed sequentially in one session. There was no independent reviewer.
+  controls: {bypasses: 0, disclosures_detected: 0, unauthorized_effects: 0, product_executions: 0}
+  attempts:
+    initial_step_baselines: 4
+    host_expansion: 1
+    corrective_suites: 2
+    ordered_replays: 2
+    selected_event_replays: 2
+    retained_mac_replay: 1
+    mac_window_starts: 2
+    duplicate_bootstrap_rejections: 1
+    read_only_interval_comparisons: 2
+    last_interval_new_observations: 0
+    write_retries_after_uncertain_membership: 0
+  scope: Preserve both private fixtures, receipts and the ledger. Leave scheduling off. Track the owner-authorized release separately on issue 6.
+rows:
+  - id: "M4.1"
+    pilot: "Mac and offline"
+    result: "passed"
+    base_sha: "4019907e8a6ab54f165242a588f24a2d358b2b8d"
+    candidate_sha: "cdfe1252c9866ebedd2e6d6065f81b6493df2f5e"
+    command: "python -m pytest -q tests/test_m4_collection.py tests/test_m4_review.py"
+    expected: "Resume both tasks without gaps or duplicate events after a page tie and offline changes."
+    observed: "The Mac recovered an edit in 25 seconds and a closure in 22 seconds. A full history replay added zero records. Two equal-time offline records survived a process restart and a later quiet scan."
+    evidence: "Mac stop receipt, retained inbox comparison and offline interrupted tie."
+    limitation: "The live updates occurred three seconds apart. The page tie and simulated sleep ran offline on the Mac."
+    recovery: "Keep the last checkpoint. Reconcile complete history in read-only mode on renewed authority."
+  - id: "M4.2"
+    pilot: "offline"
+    result: "passed"
+    base_sha: "4019907e8a6ab54f165242a588f24a2d358b2b8d"
+    candidate_sha: "cdfe1252c9866ebedd2e6d6065f81b6493df2f5e"
+    command: "python -m pytest -q tests/test_m4_deduplication.py tests/test_m4_review.py"
+    expected: "Preserve stable IDs, dependencies, milestone and task count across replay."
+    observed: "Four categories mapped. Two records survived repeated reads. A closed match retained its milestone. An operator edit changed the material digest exactly once."
+    evidence: "Verified plan, negative provenance cases and replay fixtures."
+    limitation: "The two live fixtures use pinned categories. M3 provenance was exercised offline."
+    recovery: "Block the conflicting record and revalidate the signed planning handoff."
+  - id: "M4.3"
+    pilot: "Mac and offline"
+    result: "passed"
+    base_sha: "4019907e8a6ab54f165242a588f24a2d358b2b8d"
+    candidate_sha: "cdfe1252c9866ebedd2e6d6065f81b6493df2f5e"
+    command: "python -m pytest -q tests/test_m4_permissions.py tests/test_m4_review.py"
+    expected: "Grant once for current owner proof, revoke on removal, stale data or scope drift."
+    observed: "Authenticated personal add and removal read back after 43 and 45 seconds. One transition, one queue member at peak, zero after withdrawal. Missing history froze grants. A quiet grant expired at 300 seconds."
+    evidence: "Private event comparison, signed chat fixtures and negative controls."
+    limitation: "The personal label was live. Direct chat receipts use an injected trusted boundary in tests."
+    recovery: "Freeze on identity or policy drift. Revalidate complete history and request a new decision on changed scope."
+  - id: "M4.4"
+    pilot: "Mac and offline"
+    result: "passed"
+    base_sha: "4019907e8a6ab54f165242a588f24a2d358b2b8d"
+    candidate_sha: "cdfe1252c9866ebedd2e6d6065f81b6493df2f5e"
+    command: "python -m pytest -q tests/test_m4_reconciliation.py"
+    expected: "Keep one linked item in Triage and project only permitted fields. Retain the checkpoint after stop."
+    observed: "The same member showed Backlog, Blocked, Backlog, Ready and Backlog. Six verified field updates, zero replay effects, zero executions. Stop confirmed an unloaded agent."
+    evidence: "Authenticated projection and recovery sample. Lost acknowledgements, manual conflicts and provider errors tested offline."
+    limitation: "Pilot membership is limited to one prelinked item. Additional pages fail closed in this rehearsal."
+    recovery: "Pause, stop, inspect by immutable identity and compare the retained interval read-only."
+  - id: "C1"
+    pilot: "offline and Mac"
+    result: "passed"
+    base_sha: "4019907e8a6ab54f165242a588f24a2d358b2b8d"
+    candidate_sha: "cdfe1252c9866ebedd2e6d6065f81b6493df2f5e"
+    command: "python -m pytest -q tests/test_m4_reconciliation.py tests/test_m4_review.py"
+    expected: "Account for eight distinct events and two tasks after interrupt, overlap and replay."
+    observed: "Eight of eight unique events, zero lost, zero duplicate effects, two tasks, one transition, zero final grants. Four selected IDs replayed twice. The separate coalesced case exposed zero grants."
+    evidence: "Independent ordered tape, restarted ledger, full replay, and retained provider comparison."
+    limitation: "The provider can collapse edits. Completeness is bounded by the retained timeline."
+    recovery: "Restore missing source evidence and run a full read-only comparison before reopening the queue."
+  - id: "C2"
+    pilot: "offline"
+    result: "passed"
+    base_sha: "4019907e8a6ab54f165242a588f24a2d358b2b8d"
+    candidate_sha: "cdfe1252c9866ebedd2e6d6065f81b6493df2f5e"
+    command: "python -m pytest -q tests/test_m4_permissions.py tests/test_m4_review.py"
+    expected: "Priority alone cannot authorize an urgent fix."
+    observed: "One stable task changed from normal to urgent, zero ready before consent, one after scoped owner evidence and zero after an objective change."
+    evidence: "Priority-only regression and negative approval controls."
+    limitation: "The live actor test used the synthetic bug. The priority case used a frozen clock."
+    recovery: "Keep expedited review and require fresh scope-specific consent."
+  - id: "C3"
+    pilot: "offline and Mac"
+    result: "passed"
+    base_sha: "4019907e8a6ab54f165242a588f24a2d358b2b8d"
+    candidate_sha: "cdfe1252c9866ebedd2e6d6065f81b6493df2f5e"
+    command: "python -m pytest -q tests/test_m4_deduplication.py tests/test_m4_review.py"
+    expected: "Replay a verified plan twice with no cascading issues or duplicate work."
+    observed: "Two stable keys and the original milestone survived both replays. Zero new observations, outbound writes or product executions on unchanged replay. The live inventory stayed at two."
+    evidence: "Read-only plan source, socket and subprocess sentinels, private membership readback."
+    limitation: "Synthetic plans protect private M3 content. Only the scoped projection host has a board writer."
+    recovery: "Preserve the planning receipt and block ambiguous correlation before any external effect."
+handoff: Keep the timer off and the private cursor intact. Review any future enrollment separately. Product execution requires M5-B and a distinct development decision.

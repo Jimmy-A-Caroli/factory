@@ -1,0 +1,21 @@
+task_id: m4-prompt
+stage: design
+estimated_minutes: 15
+actual_minutes: 15
+scope: Issue 6 analysis, proposed execution contract and offline prompt checks only.
+cause: >-
+  Open-issue enrollment does not prove offline delivery or owner authority. A
+  polling snapshot can hide label removal and reapplication between reads.
+outcome: >-
+  Four work packages, seven assessment rows, two owner gates and an eight-event
+  oracle. Red checks exposed the missing contract and a misplaced work key.
+  M4-A remains pending. No scheduler, repository, task or pilot was activated.
+  Zero-call paths and matched offline trials are specified. No usage savings measured.
+measurement: {matched_pairs: 0, observed_saving_percent: null, result: inconclusive}
+references:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/6
+  - workflow/milestones.yaml
+  - workflow/m4-prompt.yaml
+  - tests/test_m4_prompt.py
+  - workflow/usage.yaml
+  - memory/decisions/0010-m3-b.yaml

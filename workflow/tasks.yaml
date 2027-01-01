@@ -145,3 +145,26 @@ tasks:
     effort: {estimate: 2400, actual: 75, unit: minutes}
     memory_refs: [memory/decisions/0009-m3-a.yaml, memory/decisions/0010-m3-b.yaml, memory/effort/m3.yaml, memory/runs/m3.yaml]
     evidence: [workflow/bootstrap.yaml, workflow/m3-prompt.yaml, scripts/plan_review.py, scripts/delivery.py, scripts/private_board.py, tests/test_m3_assessment.py, tests/test_m3_acceptance.py]
+  - id: m4
+    issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
+    milestone: M4
+    type: feature
+    state: done
+    stage: handoff
+    branch: github-triage-6
+    target: dev
+    acceptance: [Offline recovery, Hotfix approval, No cascading issue creation]
+    visual: false
+    effort: {estimate: 1920, actual: 51, unit: minutes}
+    memory_refs: [memory/decisions/0011-m4-a.yaml, memory/decisions/0012-m4-b.yaml, memory/effort/m4.yaml, memory/runs/m4.yaml]
+    evidence:
+      - workflow/m4-prompt.yaml
+      - workflow/triage.yaml
+      - tests/test_m4_prompt.py
+      - tests/test_m4_collection.py
+      - tests/test_m4_deduplication.py
+      - tests/test_m4_permissions.py
+      - tests/test_m4_reconciliation.py
+      - tests/test_m4_review.py
+      - tests/test_m4_acceptance.py
+      - memory/runs/m4.yaml
