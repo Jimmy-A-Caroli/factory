@@ -149,14 +149,14 @@ tasks:
     issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
     milestone: M4
     type: feature
-    state: review
-    stage: verify
+    state: done
+    stage: handoff
     branch: github-triage-6
     target: dev
     acceptance: [Offline recovery, Hotfix approval, No cascading issue creation]
     visual: false
-    effort: {estimate: 1920, actual: 46, unit: minutes}
-    memory_refs: [memory/decisions/0011-m4-a.yaml, memory/effort/m4.yaml, memory/runs/m4.yaml]
+    effort: {estimate: 1920, actual: 51, unit: minutes}
+    memory_refs: [memory/decisions/0011-m4-a.yaml, memory/decisions/0012-m4-b.yaml, memory/effort/m4.yaml, memory/runs/m4.yaml]
     evidence:
       - workflow/m4-prompt.yaml
       - workflow/triage.yaml
@@ -166,4 +166,5 @@ tasks:
       - tests/test_m4_permissions.py
       - tests/test_m4_reconciliation.py
       - tests/test_m4_review.py
+      - tests/test_m4_acceptance.py
       - memory/runs/m4.yaml
