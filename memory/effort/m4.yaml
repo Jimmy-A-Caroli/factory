@@ -1,13 +1,16 @@
 task_id: m4
-stage: verify
+stage: handoff
 estimated_minutes: 1920
-actual_minutes: 46
-scope: Factory triage collection, deduplication, scoped consent and reconciliation through technical review.
+actual_minutes: 51
+scope: Factory triage collection, deduplication, scoped consent and reconciliation through owner acceptance.
 cause: M3 verified planning. Monitoring, owner proof and Mac recovery require a separate scoped adapter.
 outcome: >-
   The Mac caught up from a retained cursor. The owner applied and removed the scoped
   label. The two review regressions now block stale or incomplete authority. Pilot stopped.
-time_basis: Rounded active minutes through the review checkpoint. Exclude hosted CI and owner waits.
+  The owner approved M4-B for seven passing criteria and verified withdrawal.
+  Acceptance reconciliation and technical review added about five active minutes.
+  Follow the release and its hosted verifications on issue 6.
+time_basis: Rounded active minutes through the owner decision and reconciliation. Exclude hosted CI and owner waits.
 usage:
   observed_tool_runs: null
   technical_review_minutes: null
@@ -25,4 +28,4 @@ usage:
   output: null
   savings: inconclusive
 measurement: {accepted_cases: null, baseline_credits: null, optimized_credits: null, observed_saving_percent: null}
-references: [memory/decisions/0011-m4-a.yaml, workflow/m4-prompt.yaml, workflow/usage.yaml]
+references: [memory/decisions/0011-m4-a.yaml, memory/decisions/0012-m4-b.yaml, workflow/m4-prompt.yaml, workflow/usage.yaml]

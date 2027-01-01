@@ -1,0 +1,28 @@
+id: M4-B
+actor: Jimmy-A-Caroli
+timestamp: "2027-01-01T19:29:55Z"
+time_basis: First recorded UTC observation of the direct owner decision in this Codex session.
+decision: approved
+revision: a1992ec5a2f0ab9cbb27b9446948ab8dd22b73ac
+reason: >-
+  The owner accepted all seven criteria on dev a1992ec and the verified Mac
+  withdrawal. Removing the personal approval returned the linked issue to
+  Backlog at Triage with zero ready entries.
+pilots: [offline, github-private]
+scope: Collection, offline recovery, deduplication, identity verification, revocation and board reconciliation.
+permissions:
+  - Close issue 6 as completed and synchronize Factory memory, roadmap, task and board.
+  - Integrate acceptance evidence through a checked pull request into dev.
+  - Open a dev to main pull request and merge it after all checks pass.
+tests_passed: 464
+limits:
+  - Keep the private pilot stopped. Scheduling, enrollment and further fixture writes need fresh authorization.
+  - This decision grants no issue-level development permission. M5 and product execution remain separate.
+  - Retain the protected cursor and evidence under M2. Publish only aggregate results and public Factory references.
+evidence:
+  - https://github.com/Jimmy-A-Caroli/factory/issues/6
+  - https://github.com/Jimmy-A-Caroli/factory/issues/6#issuecomment-8289051650
+  - https://github.com/Jimmy-A-Caroli/factory/pull/29
+  - https://github.com/Jimmy-A-Caroli/factory/actions/runs/53036339385
+  - memory/runs/m4.yaml
+  - memory/decisions/0011-m4-a.yaml

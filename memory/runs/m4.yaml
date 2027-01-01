@@ -2,10 +2,27 @@ milestone: M4
 issue: https://github.com/Jimmy-A-Caroli/factory/issues/6
 base_sha: 4019907e8a6ab54f165242a588f24a2d358b2b8d
 entry: memory/decisions/0011-m4-a.yaml
-status: Review
-checkpoint: M4-B
+status: Done
 gate: M4-B
-acceptance: pending
+acceptance_record: memory/decisions/0012-m4-b.yaml
+reviewed_sha: 884de21e3b28c70e6ddeb3d01e76884ed8c5c455
+integrated_sha: a1992ec5a2f0ab9cbb27b9446948ab8dd22b73ac
+candidate_sha: cdfe1252c9866ebedd2e6d6065f81b6493df2f5e
+tests_passed: 464
+verification: https://github.com/Jimmy-A-Caroli/factory/actions/runs/53036339385
+acceptance: approved
+review: Sequential technical review in one session and direct owner acceptance on verified dev. No independent review.
+integration:
+  pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/29
+  tree: 65287c4d1aa927a280392e317b96fecdea051983
+  comparison: The reviewed PR head and the dev merge have identical trees.
+  candidate_checks:
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/53035892804/job/164223324703
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/53035871687/job/164223254124
+    - https://github.com/Jimmy-A-Caroli/factory/actions/runs/53035767670/job/164222901711
+  consistency_check: tests/test_m4_acceptance.py
+  owner_evidence: https://github.com/Jimmy-A-Caroli/factory/issues/6#issuecomment-8289051650
+  release_evidence: Track the acceptance PR and subsequent dev, release and main checks on issue 6.
 environment: Separate checkout with dedicated offline Conda Main clone on macOS arm64.
 preflight:
   start_total: 351
@@ -108,9 +125,10 @@ evidence_binding:
   pull_request: https://github.com/Jimmy-A-Caroli/factory/pull/29
   issue_record: https://github.com/Jimmy-A-Caroli/factory/issues/6
   binding: >-
-    The seven rows use the immutable source and test commit. The publishing
-    commits add owner-safe evidence and documentation. Record the exact PR head,
-    verified tree, integrated dev SHA and CI links on issue 6 after readback.
+    The seven cases bind the implementation and regression tests to the recorded
+    candidate. The next two commits changed documentation and evidence only.
+    The technical review, push check and tree comparison bind the owner decision
+    to the exact integrated dev revision. The private Mac replay uses retained input.
   replay: >-
     The live run used the earlier pinned host. On the corrected engine a separate
     private ledger replayed all nine retained scans through an in-memory board.
@@ -135,7 +153,7 @@ evidence_binding:
     read_only_interval_comparisons: 2
     last_interval_new_observations: 0
     write_retries_after_uncertain_membership: 0
-  scope: Preserve both private fixtures, receipts and the ledger. Leave scheduling off. Await separate acceptance, closure and release decisions.
+  scope: Preserve both private fixtures, receipts and the ledger. Leave scheduling off. Track the owner-authorized release separately on issue 6.
 rows:
   - id: "M4.1"
     pilot: "Mac and offline"
@@ -214,4 +232,4 @@ rows:
     evidence: "Read-only plan source, socket and subprocess sentinels, private membership readback."
     limitation: "Synthetic plans protect private M3 content. Only the scoped projection host has a board writer."
     recovery: "Preserve the planning receipt and block ambiguous correlation before any external effect."
-resume: Verify the exact integrated tree and push CI on the tracking issue. Request owner acceptance for that revision.
+handoff: Keep the timer off and the private cursor intact. Review any future enrollment separately. Product execution requires M5-B and a distinct development decision.
